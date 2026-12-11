@@ -1,0 +1,31 @@
+# CLOJ - local ignores (not uploaded to git)
+
+# Backup files
+*.backup
+*~
+
+# Compiled binaries (rebuild with make)
+judge/dispatcher
+judge/judge
+polygon/polygon
+polygon/judge
+
+# Runtime-generated judge data
+# NOTE: sample test data already tracked in judge/data/ stays tracked;
+# this only prevents new runtime data from being added by accident.
+judge/data/
+judge/run/
+judge/etc/judge.pid
+
+# Dispatcher runtime symlinks -> /dev/shm/.../judge/run/N/
+# (judge/0 is tracked upstream; tracked files are unaffected by ignores)
+judge/[1-9]
+judge/[1-9][0-9]
+judge/[1-9][0-9][0-9]
+
+# Local secrets - never commit real credentials.
+# Files already tracked upstream must also be untracked with
+# `git rm --cached` before the first push to a personal remote.
+config/db.php
+judge/config.ini
+polygon/config.ini

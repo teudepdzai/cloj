@@ -23,9 +23,9 @@ $status = $model->getRunStatus();
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?= Html::csrfMetaTags() ?>
-    <title><?= Html::encode($this->title) ?></title>
+    <title><?= Html::encode($this->title) ?> - CLOJ</title>
     <?php $this->head() ?>
-    <link rel="shortcut icon" href="<?= Yii::getAlias('@web') ?>/images/favicon.ico">
+    <link rel="shortcut icon" href="<?= Yii::getAlias('@web') ?>/images/logo.svg">
     <style>
         .progress-bar {
             transition: none !important;
@@ -42,11 +42,11 @@ $status = $model->getRunStatus();
                 <div class="logo pull-left">
                     <div class="pull-left">
                         <a class="navbar-brand" href="/site/index">
-                            <img src="<?= Yii::getAlias('@web') ?>/images/logo.png" >
+                            <img src="<?= Yii::getAlias('@web') ?>/images/logo.svg" style="width:auto;height:62px" alt="CLOJ">
                         </a>
                     </div>
                     <div class="brand">
-                        Online Judge    
+                        <img src="<?= Yii::getAlias('@web') ?>/images/cloj-wordmark.png" alt="CLOJ" style="height: 44px; width: auto; vertical-align: middle;">
                     </div>
                 </div>
                 <div class="pull-right">
@@ -81,7 +81,6 @@ $status = $model->getRunStatus();
         ],
     ];
     if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => '<span class="glyphicon glyphicon-new-window"></span> ' . Yii::t('app', 'Signup'), 'url' => ['/site/signup']];
         $menuItems[] = ['label' => '<span class="glyphicon glyphicon-log-in"></span> ' . Yii::t('app', 'Login'), 'url' => ['/site/login']];
     } else {
         if (Yii::$app->user->identity->isAdmin()) {
@@ -222,12 +221,16 @@ $status = $model->getRunStatus();
 
 <footer class="footer">
     <div class="text-center">
-        <p><b>Greenhat Online Judge - Power by Viet Thien Tran - Base on <a href="http://www.hustoj.org">HUSTOJ</a></b></p>
-        <p class="text-info">Follow me at:   
-        <a href="https://facebook.com/vietthientran.301"><img src="<?= Yii::getAlias('@web') ?>/images/facebook.ico"> Facebook   |   </a>
-        <a href="https://www.youtube.com/channel/UCKenIExlFhPC0_ZC3kluKqQ"><img src="<?= Yii::getAlias('@web') ?>/images/youtube.ico"> Youtube   |   </a>
-        <a href="https://www.github.com/VietThienTran"><img src="<?= Yii::getAlias('@web') ?>/images/github.ico"> Github </a>
+        <p style="margin-bottom: 4px"><b>CLOJ - Cat Linh Online Judge</b> &middot; Sản phẩm của THCS Cát Linh &middot; Shoutout Thầy Phươngvip</p>
+        <p class="text-info" style="margin-bottom: 4px">
+            Kết nối với chúng tôi:
+            <a href="https://www.facebook.com/nguyen.trung.hieu.738369/"><img src="<?= Yii::getAlias('@web') ?>/images/facebook.ico" style="height:16px;vertical-align:middle"> Facebook</a>
+            &nbsp;&nbsp;
+            <a href="https://discord.gg/VsMXm7jZW"><img src="<?= Yii::getAlias('@web') ?>/images/discord.svg" style="height:16px;vertical-align:middle"> Discord</a>
+            &nbsp;&nbsp;
+            <a href="https://thcscatlinh.edu.vn/"><img src="<?= Yii::getAlias('@web') ?>/images/school-logo.png" style="height:18px;vertical-align:middle"> Website trường</a>
         </p>
+        <p class="text-muted" style="font-size: 12px; margin-bottom: 0">Nền tảng mã nguồn mở <a href="http://www.hustoj.org">HUSTOJ</a></p>
     </div>
 </footer>
 <?php $this->endBody() ?>

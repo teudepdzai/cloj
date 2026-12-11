@@ -21,7 +21,7 @@ int LANG_CV[256] = {0,1,2,3,5,8,9,10,11,12,13,14,16,20,21,39,56,59,63,89,99,158,
 	SYS_write, SYS_mprotect, SYS_munmap, SYS_brk, SYS_arch_prctl, SYS_pread64, SYS_open, SYS_writev,
         SYS_time, SYS_futex, SYS_set_thread_area, SYS_access, SYS_clock_gettime, SYS_exit_group, SYS_mq_open,
         SYS_ioprio_get, SYS_unshare, SYS_set_robust_list, SYS_splice, SYS_close, SYS_stat, SYS_fstat, SYS_execve,
-        SYS_uname, SYS_lseek, SYS_readlink, SYS_mmap, SYS_sysinfo, 0 };
+        SYS_uname, SYS_lseek, SYS_readlink, SYS_readlinkat, SYS_mmap, SYS_sysinfo, 0 };
 
 //java
 int LANG_JV[256] = {
@@ -29,7 +29,7 @@ int LANG_JV[256] = {
         SYS_brk, SYS_rt_sigaction, SYS_rt_sigprocmask, SYS_prctl, SYS_arch_prctl, SYS_ioctl, SYS_pread64, SYS_open,
         SYS_futex, SYS_set_thread_area, SYS_access, SYS_getdents64, SYS_set_tid_address, SYS_pipe, SYS_exit_group,
         SYS_openat, SYS_set_robust_list, SYS_close, SYS_prlimit64, SYS_dup2, SYS_getpid, SYS_stat, SYS_fstat, SYS_clone,
-        SYS_execve, SYS_lstat, SYS_wait4, SYS_uname, SYS_fcntl, SYS_getcwd, SYS_lseek, SYS_readlink, SYS_mmap,
+        SYS_execve, SYS_lstat, SYS_wait4, SYS_uname, SYS_fcntl, SYS_getcwd, SYS_lseek, SYS_readlink, SYS_readlinkat, SYS_mmap,
         SYS_getrlimit, 0 };
 
 //python
@@ -38,14 +38,14 @@ int LANG_YV[256] = {0,2,3,4,5,6,8,9,10,11,12,13,14,16,21,32,59,72,78,79,89,97,99
                     		SYS_exit_group, SYS_fcntl, SYS_fstat, SYS_futex, SYS_getcwd,
                     		SYS_getdents, SYS_getegid, SYS_geteuid, SYS_getgid, SYS_getrlimit,
                     		SYS_getuid, SYS_ioctl, SYS_lseek, SYS_lstat, SYS_mmap, SYS_mprotect,
-                    		SYS_munmap, SYS_open, SYS_read, SYS_readlink, SYS_rt_sigaction,
-                    		SYS_rt_sigprocmask, SYS_set_robust_list, SYS_set_tid_address, SYS_stat,
+                    		SYS_munmap, SYS_open, SYS_pread64, SYS_newfstatat, SYS_faccessat, SYS_statx, SYS_getdents64, SYS_readlink, SYS_readlinkat, SYS_rt_sigaction,
+                    		SYS_rt_sigprocmask, SYS_set_robust_list, SYS_set_tid_address, SYS_stat, SYS_rseq, SYS_madvise, SYS_clone3, SYS_sched_getaffinity, SYS_sched_yield, SYS_gettid, SYS_tgkill, SYS_rt_sigreturn, SYS_dup3, SYS_ppoll, SYS_pselect6,
                     		SYS_write, 0 };
 //pascal
 int LANG_PAS[256] = {
         0, SYS_write, SYS_mprotect, SYS_munmap, SYS_brk, SYS_rt_sigaction, SYS_arch_prctl, SYS_ioctl,
         SYS_pread64, SYS_getxattr, SYS_open, SYS_time, SYS_set_thread_area, SYS_exit_group, SYS_ioprio_get, SYS_close,
-        SYS_stat, SYS_execve, SYS_uname, SYS_readlink, SYS_mmap, SYS_getrlimit, 0 };
+        SYS_stat, SYS_execve, SYS_uname, SYS_readlink, SYS_readlinkat, SYS_mmap, SYS_getrlimit, 0 };
 
 struct ok_call {
 	int * call;

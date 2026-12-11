@@ -145,7 +145,7 @@ $nextProblemID = $model->getNextProblemID();
             ['class' => 'btn btn-default'])
         ?>
         <?php if (!empty($model->solution)): ?>
-        <?= Html::a('<span class="glyphicon glyphicon-info-sign"></span> ' . Yii::t('app', '题解'),
+        <?= Html::a('<span class="glyphicon glyphicon-info-sign"></span> ' . Yii::t('app', 'Lời giải'),
             ['/problem/solution', 'id' => $model->id],
             ['class' => 'btn btn-default'])
         ?>
@@ -157,12 +157,12 @@ $nextProblemID = $model->getNextProblemID();
 
         <hr />
 
-        <?= Html::a('<span class="glyphicon glyphicon-arrow-left"></span> 上一题',
+        <?= Html::a('<span class="glyphicon glyphicon-arrow-left"></span> Bài trước',
             $previousProblemID ? ['/problem/view', 'id' => $previousProblemID, 'view' => 'classic'] : 'javascript:void(0);',
             ['class' => 'btn btn-default', 'style' => 'width: 40%', 'disabled' => !$previousProblemID]
         )?>
 
-        <?= Html::a('下一题 <span class="glyphicon glyphicon-arrow-right"></span>',
+        <?= Html::a('Bài sau <span class="glyphicon glyphicon-arrow-right"></span>',
             $nextProblemID ? ['/problem/view', 'id' => $nextProblemID, 'view' => 'classic'] : 'javascript:void(0);',
             ['class' => 'btn btn-default', 'style' => 'width: 50%', 'disabled' => !$nextProblemID]
         )?>
@@ -206,7 +206,7 @@ $nextProblemID = $model->getNextProblemID();
                         <td>
                             <?= Html::a('<span class="glyphicon glyphicon-edit"></span>',
                                 ['/solution/source', 'id' => $sub['id']],
-                                ['title' => '查看源码', 'onclick' => 'return false', 'data-click' => "solution_info", 'data-pjax' => 0]) ?>
+                                ['title' => 'Xem mã nguồn', 'onclick' => 'return false', 'data-click' => "solution_info", 'data-pjax' => 0]) ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>

@@ -213,7 +213,7 @@ $this->registerJs($plotJS);
             </div>
         </div>
     <?php else: ?>
-        <p>用户名：<?= Html::encode($model->username) ?></p>
-        <p>线下赛参赛账户．</p>
+        <p>Tên đăng nhập: <?= Html::encode($model->username) ?></p>
+        <p>Tài khoản dự thi offline.</p>
     <?php endif; ?>
 </div>

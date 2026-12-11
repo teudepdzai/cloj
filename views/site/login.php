@@ -43,4 +43,11 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?php ActiveForm::end(); ?>
 
+    <div class="alert alert-info" style="margin-top: 15px; font-size: 13px; text-align: center;">
+        CLOJ hiện <b>không mở đăng ký công khai</b>.<br>
+        Nếu bạn cần tài khoản, hãy liên hệ
+        <a href="https://www.facebook.com/nguyen.trung.hieu.738369/">Facebook</a> hoặc
+        <a href="https://discord.gg/VsMXm7jZW">Discord</a>.
+    </div>
+
 </div>

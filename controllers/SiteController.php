@@ -13,7 +13,6 @@ use yii\web\BadRequestHttpException;
 use yii\base\InvalidArgumentException;
 use app\models\LoginForm;
 use app\models\ContactForm;
-use app\models\SignupForm;
 use app\models\Contest;
 use app\models\Discuss;
 use app\models\ResendVerificationEmailForm;
@@ -130,28 +129,6 @@ class SiteController extends BaseController
         ]);
     }
 
-    public function actionSignup()
-    {
-        $model = new SignupForm();
-
-        if ($model->load(Yii::$app->request->post())) {
-            if ($user = $model->signup()) {
-                if (Yii::$app->setting->get('mustVerifyEmail')) {
-                    $url = Yii::$app->urlManager->createAbsoluteUrl(['/site/resend-verification-email']);
-                    $a = "<a href=\"$url\">Did not receive?</a>";
-                    Yii::$app->session->setFlash('success', 'Please check your email to verify.' . $a);
-                    return $this->goHome();
-                }
-                if (Yii::$app->getUser()->login($user)) {
-                    return $this->goHome();
-                }
-            }
-        }
-
-        return $this->render('signup', [
-            'model' => $model,
-        ]);
-    }
 
     public function actionLogout()
     {

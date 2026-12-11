@@ -2,13 +2,13 @@
 
 use yii\helpers\Html;
 
-$this->title = 'Greenhat Online Judge';
+$this->title = 'CLOJ - Cat Linh Online Judge';
 ?>
 <div class="site-index">
     <div class="jumbotron">
-        <h1>Hello, world!</h1>
-        <p>Chào mừng đến với Greenhat Online Judge</p>
+        <h1>CLOJ</h1>
+        <p>Ch&agrave;o m&#7915;ng &#273;&#7871;n v&#7899;i CLOJ - Cat Linh Online Judge</p>
         <hr>
-        <p>Greenhat Online Judge được tạo ra với mục đích xây dựng một giải pháp chấm điểm lập trình trực tuyến hoàn toàn tự động, hỗ trợ việc luyện tập lập trình cho sinh viên. Các thành viên có thể sử dụng chức năng chấm điểm lập trình của hệ thống để đánh giá lời giải của mình đúng hay sai thông qua các bộ test đã được chuẩn bị từ trước. Qua đó, các sinh viên có thể thực hành và tương tác trực tiếp, đánh giá được lời giải của mình có đủ chính xác hay không. Đồng thời, sinh viên sẽ có thể tích lũy được rất nhiều kinh nghiệm và kiến thức về lập trình</p>
+        <p>CLOJ l&agrave; h&#7879; th&#7889;ng ch&#7845;m &#273;i&#7875;m l&#7853;p tr&igrave;nh tr&#7921;c tuy&#7871;n c&#7911;a THCS C&aacute;t Linh, gi&uacute;p h&#7885;c sinh luy&#7879;n t&#7853;p v&agrave; t&#7921; &#273;&aacute;nh gi&aacute; l&#7901;i gi&#7843;i c&#7911;a m&igrave;nh th&ocirc;ng qua c&aacute;c b&#7897; test &#273;&#432;&#7907;c chu&#7849;n b&#7883; s&#7861;n.</p>
     </div>
 </div>

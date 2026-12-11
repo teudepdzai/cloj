@@ -115,7 +115,7 @@ $this->registerAssetBundle('yii\bootstrap\BootstrapPluginAsset');
 
 <footer class="footer" style="padding-top: 10px">
     <div class="text-center">
-        <p>Greenhat Online Judge - Power by Viet Thien Tran - Base on <a href="http://www.hustoj.org">HUSTOJ</a></p>
+        <p><b>CLOJ - Cat Linh Online Judge</b> &middot; THCS C&aacute;t Linh &middot; Shoutout Th&#7847;y Ph&#432;&#417;ngvip &#9917;</p>
         <p class="text-info">Follow me at:   
         <a href="https://facebook.com/vietthientran.301"><img src="<?= Yii::getAlias('@web') ?>/images/facebook.ico"> Facebook   |   </a>
         <a href="https://www.youtube.com/channel/UCKenIExlFhPC0_ZC3kluKqQ"><img src="<?= Yii::getAlias('@web') ?>/images/youtube.ico"> Youtube   |   </a>

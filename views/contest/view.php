@@ -47,12 +47,12 @@ $submissionStatistics = $model->getSubmissionStatistics();
                 <th width="70px">#</th>
                 <?php
                 if ($model->isContestEnd()) {
-                    echo "<th width='100px'>题号</th>";
+                    echo "<th width='100px'>Mã bài</th>";
                 }
                 ?>
                 <th><?= Yii::t('app', 'Problem Name') ?></th>
-                <th width="100px">正确 / 提交</th>
-                <th width="80px">解答状态</th>
+                <th width="100px">Đúng / Nộp</th>
+                <th width="80px">Trạng thái</th>
             </tr>
             </thead>
             <tbody>
@@ -80,11 +80,11 @@ $submissionStatistics = $model->getSubmissionStatistics();
                         <?php elseif ($model->type == Contest::TYPE_OI && $model->getRunStatus() == Contest::STATUS_RUNNING): ?>
                             <span class="glyphicon glyphicon-question-sign"></span>
                         <?php elseif ($loginUserProblemSolvingStatus[$p['problem_id']] == \app\models\Solution::OJ_AC): ?>
-                            <span class="glyphicon glyphicon-ok text-success" title="正确解答"></span>
+                            <span class="glyphicon glyphicon-ok text-success" title="Đã giải đúng"></span>
                         <?php elseif ($loginUserProblemSolvingStatus[$p['problem_id']] < 4): ?>
-                            <span class="glyphicon glyphicon-question-sign text-muted" title="等待测评"></span>
+                            <span class="glyphicon glyphicon-question-sign text-muted" title="Đang chờ chấm"></span>
                         <?php else: ?>
-                            <span class="glyphicon glyphicon-remove text-danger" title="未正确解答"></span>
+                            <span class="glyphicon glyphicon-remove text-danger" title="Chưa giải đúng"></span>
                         <?php endif; ?>
                     </th>
                 </tr>

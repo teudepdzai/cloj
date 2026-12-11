@@ -1,0 +1,13 @@
+<?php
+
+return [
+    'class' => 'yii\db\Connection',
+    'dsn' => 'mysql:host=localhost;dbname=onlinejudge',
+    'username' => 'CHANGE_ME',
+    'password' => 'CHANGE_ME',
+    'charset' => 'utf8',
+
+    'enableSchemaCache' => !YII_DEBUG,
+    'schemaCacheDuration' => 60,
+    'schemaCache' => 'cache',
+];

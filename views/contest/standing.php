@@ -34,7 +34,7 @@ $this->registerJs($js);
                         <?= Html::hiddenInput('showStandingBeforeEnd', 0) ?>
                     <?php endif; ?>
                     <?= Html::checkbox('showStandingBeforeEnd', $showStandingBeforeEnd) ?>
-                    显示比赛期间榜单
+                    Hiển thị bảng xếp hạng trong thời gian thi
                 </label>
             </div>
             <?= Html::endForm(); ?>
@@ -95,10 +95,10 @@ $this->registerJs($js);
         ?>
     </div>
     <?php if ($model->type == Contest::TYPE_IOI): ?>
-    <p class="float-left">注：表格第一个数字为所通过样例的得分。第二个数字为最好一次解答时距离比赛开始提交的时间。若无第二个数字，则表明是比赛结束后的提交。</p>
+    <p class="float-left">Ghi chú: số thứ nhất là điểm của các test đã qua. Số thứ hai là thời điểm nộp (tính từ lúc bắt đầu) của lần giải tốt nhất. Nếu không có số thứ hai, bài nộp được thực hiện sau khi kỳ thi kết thúc.</p>
     <?php elseif ($model->type == Contest::TYPE_OI): ?>
-    <p>注：表格第一个数字为最后一次提交时所通过样例的得分。第二个数字为所有提交中通过样例最大的得分。</p>
+    <p>Ghi chú: số thứ nhất là điểm các test đã qua ở lần nộp cuối cùng. Số thứ hai là điểm cao nhất trong tất cả các lần nộp.</p>
     <?php else: ?>
-    <p>注：表格第一个数字为距离比赛开始第一次通过时提交的时间（单位：分钟），若为 0，则表示比赛结束后的提交。</p>
+    <p>Ghi chú: số thứ nhất là thời điểm nộp bài đầu tiên được chấp nhận tính từ lúc bắt đầu kỳ thi (đơn vị: phút); nếu là 0 nghĩa là bài nộp sau khi kỳ thi kết thúc.</p>
     <?php endif; ?>
 </div>

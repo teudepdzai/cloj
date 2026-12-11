@@ -104,10 +104,10 @@ $loadingImgUrl = Yii::getAlias('@web/images/loading.gif');
                 <?php $this->endCache(); ?>
             <?php endif; ?>
             <hr>
-            <h3 id="submit-code">Submit</h3>
+            <h3 id="submit-code">Nộp bài</h3>
             <div class="content-wrapper">
                 <?php if ($model->isContestEnd() && time() < strtotime($model->end_time) + 5 * 60): ?>
-                    比赛已结束。比赛结束五分钟后开放提交。
+                    Kỳ thi đã kết thúc. Có thể nộp bài sau khi kết thúc 5 phút.
                 <?php else: ?>
                     <?php if (Yii::$app->user->isGuest): ?>
                         <?= app\widgets\login\Login::widget(); ?>
@@ -194,7 +194,7 @@ $loadingImgUrl = Yii::getAlias('@web/images/loading.gif');
                         <td>
                             <?= Html::a('<span class="glyphicon glyphicon-edit"></span>',
                                 ['/solution/source', 'id' => $sub['id']],
-                                ['title' => '查看源码', 'onclick' => 'return false', 'data-click' => "solution_info", 'data-pjax' => 0]) ?>
+                                ['title' => 'Xem mã nguồn', 'onclick' => 'return false', 'data-click' => "solution_info", 'data-pjax' => 0]) ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>
