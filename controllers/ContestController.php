@@ -84,7 +84,7 @@ class ContestController extends BaseController
             throw new ForbiddenHttpException('You are not allowed to perform this action.');
         }
         $submissions = Yii::$app->db->createCommand(
-            'SELECT id, result, created_at FROM {{%solution}} WHERE problem_id=:pid AND contest_id=:cid AND created_by=:uid ORDER BY id DESC',
+            'SELECT id, result, created_at, score, pass_info FROM {{%solution}} WHERE problem_id=:pid AND contest_id=:cid AND created_by=:uid ORDER BY id DESC',
             [':pid' => $pid, ':cid' => $model->id, ':uid' => $uid]
         )->queryAll();
         return $this->render('submission', [
@@ -360,12 +360,12 @@ class ContestController extends BaseController
             $solution->contest_id = $model->id;
             $solution->status = Solution::STATUS_HIDDEN;
             $solution->save();
-            Yii::$app->session->setFlash('success', Yii::t('app', 'Submitted successfully'));
+            Yii::$app->session->setFlash('success', 'Đã nộp bài! Hệ thống đang chấm — điểm sẽ hiện ngay ở mục Bài nộp của tôi bên dưới.');
             return $this->refresh();
         }
         $submissions = [];
         if (!Yii::$app->user->isGuest) {
-            $submissions = (new Query())->select('created_at, result, id')
+            $submissions = (new Query())->select('created_at, result, id, score, pass_info')
                 ->from('{{%solution}}')
                 ->where([
                     'problem_id' => $problem['id'] ?? null,

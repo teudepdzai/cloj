@@ -159,7 +159,7 @@ if (waitingCount > 0) {
             interval = null;
         }
     }
-    interval = setInterval(testWaitingsDone, 200);
+    interval = setInterval(testWaitingsDone, 2000);
 }
 EOF;
 $this->registerJs($js);

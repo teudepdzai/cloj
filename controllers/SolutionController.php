@@ -38,21 +38,25 @@ class SolutionController extends BaseController
 
     public function actionVerdict($id)
     {
-        $query = Yii::$app->db->createCommand('SELECT id,result,contest_id FROM {{%solution}} WHERE id=:id', [
+        $query = Yii::$app->db->createCommand('SELECT id,result,contest_id,score,pass_info FROM {{%solution}} WHERE id=:id', [
             ':id' => $id
         ])->queryOne();
 
+        $hideScore = false;
         if (!empty($query['contest_id'])) {
             $contest = Solution::getContestInfo($query['contest_id']);
             if ($contest['type'] == Contest::TYPE_OI) {
                 $query['result'] = 0;
+                $hideScore = true;
             }
         }
         $res = [
             'id' => $query['id'],
             'verdict' => $query['result'],
             'waiting' => $query['result'] <= Solution::OJ_WAITING_STATUS ? 'true' : 'false',
-            'result' => Solution::getResultList($query['result'])
+            'result' => Solution::getResultList($query['result']),
+            'score' => $hideScore ? null : intval($query['score'] ?? 0),
+            'pass_info' => $hideScore ? '' : ($query['pass_info'] ?? '')
         ];
         return json_encode($res);
     }

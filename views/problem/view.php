@@ -22,7 +22,7 @@ $nextProblemID = $model->getNextProblemID();
 
 <div class="row">
 
-    <?php if ($this->beginCache('problem-' . $model->id)): ?>
+    <?php if ($this->beginCache('problem-' . $model->id, ['duration' => 300])): ?>
 
     <div class="col-md-8 problem-view">
 
@@ -165,7 +165,7 @@ $nextProblemID = $model->getNextProblemID();
 
         <?php if (!Yii::$app->user->isGuest && !empty($submissions)): ?>
             <div class="panel panel-default" style="margin-top: 40px">
-            <div class="panel-heading"><?= Yii::t('app', 'Submissions') ?></div>
+            <div class="panel-heading"><strong>Bài nộp của tôi — Kết quả &amp; điểm</strong><div><small>Điểm (0–100) hiện ngay tại đây khi hệ thống chấm xong, không cần tải lại trang.</small></div></div>
             <!-- Table -->
             <table class="table">
                 <tbody>
@@ -198,6 +198,28 @@ $nextProblemID = $model->getNextProblemID();
                                 );
                             }
                             ?>
+                        </td>
+                        <td>
+                            <?php
+                            $isWaiting = $sub['result'] <= Solution::OJ_WAITING_STATUS;
+                            $scoreVal = intval($sub['score'] ?? 0);
+                            $passInfo = trim($sub['pass_info'] ?? '');
+                            if ($isWaiting) {
+                                $badgeClass = 'label-default';
+                                $badgeText = 'Đang chấm…';
+                            } elseif ($sub['result'] == Solution::OJ_AC) {
+                                $badgeClass = 'label-success';
+                                $badgeText = $scoreVal . ' điểm';
+                            } elseif ($scoreVal > 0) {
+                                $badgeClass = 'label-warning';
+                                $badgeText = $scoreVal . ' điểm';
+                            } else {
+                                $badgeClass = 'label-danger';
+                                $badgeText = '0 điểm';
+                            }
+                            ?>
+                            <span class="label <?= $badgeClass ?> score-badge" data-submissionid="<?= $sub['id'] ?>" style="font-size:14px;padding:5px 10px"><?= $badgeText ?></span>
+                            <div><small class="pass-info" data-submissionid="<?= $sub['id'] ?>"><?= (!$isWaiting && $passInfo !== '' && $passInfo !== '0/0') ? '(' . Html::encode($passInfo) . ' test đúng)' : '' ?></small></div>
                         </td>
                         <td>
                             <?= Html::a('<span class="glyphicon glyphicon-edit"></span>',
@@ -248,6 +270,22 @@ function updateVerdictByKey(submission) {
             if (obj.waiting === "true") {
                 submission.append('<img src="{$loadingImgUrl}" alt="loading">');
             }
+            var scoreBadge = $('.score-badge[data-submissionid="' + submission.attr('data-submissionid') + '"]');
+            if (scoreBadge.length && obj.score !== null && typeof obj.score !== 'undefined') {
+                if (obj.waiting === "true") {
+                    scoreBadge.removeClass().addClass('label label-default score-badge').text('Đang chấm…');
+                } else if (String(obj.verdict) === "4") {
+                    scoreBadge.removeClass().addClass('label label-success score-badge').text(obj.score + ' điểm');
+                } else if (obj.score > 0) {
+                    scoreBadge.removeClass().addClass('label label-warning score-badge').text(obj.score + ' điểm');
+                } else {
+                    scoreBadge.removeClass().addClass('label label-danger score-badge').text('0 điểm');
+                }
+                var passInfoEl = $('.pass-info[data-submissionid="' + submission.attr('data-submissionid') + '"]');
+                if (passInfoEl.length) {
+                    passInfoEl.text((obj.waiting !== "true" && obj.pass_info && obj.pass_info !== '0/0') ? '(' + obj.pass_info + ' test đúng)' : '');
+                }
+            }
         }
     });
 }
@@ -281,7 +319,7 @@ if (waitingCount > 0) {
             interval = null;
         }
     }
-    interval = setInterval(testWaitingsDone, 200);
+    interval = setInterval(testWaitingsDone, 2000);
 }
 EOF;
 $this->registerJs($js);

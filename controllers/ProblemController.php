@@ -144,7 +144,7 @@ class ProblemController extends BaseController
         $solution = new Solution();
         $submissions = NULL;
         if (!Yii::$app->user->isGuest) {
-            $submissions = (new Query())->select('created_at, result, id')
+            $submissions = (new Query())->select('created_at, result, id, score, pass_info')
                 ->from('{{%solution}}')
                 ->where([
                     'problem_id' => $id,
@@ -162,7 +162,7 @@ class ProblemController extends BaseController
             $solution->problem_id = $model->id;
             $solution->status = Solution::STATUS_VISIBLE;
             $solution->save();
-            Yii::$app->session->setFlash('success', Yii::t('app', 'Submitted successfully'));
+            Yii::$app->session->setFlash('success', 'Đã nộp bài! Hệ thống đang chấm — điểm sẽ hiện ngay ở mục Bài nộp của tôi bên dưới.');
             return $this->refresh();
         }
         $view = ($view == 'view' ? 'view' : 'classic');

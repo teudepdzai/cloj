@@ -25,7 +25,7 @@ $this->params['model'] = $model;
         </a>
     <?php endif; ?>
     <?php if ($model->scenario == Contest::SCENARIO_OFFLINE): ?>
-        <p><?= Yii::t('app','This contest is offline, if you want to participate, please contact the administrator'?></p>
+        <p><?= Yii::t('app','This contest is offline, if you want to participate, please contact the administrator')?></p>
     <?php else: ?>
         <h4><?= Yii::t('app','Entry Agreement')?></h4>
         <p><?= Yii::t('app','1. Not sharing solutions with others')?></p>

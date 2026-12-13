@@ -26,7 +26,7 @@ $nextProblemID = $model->getNextProblemID();
 ?>
 <div class="row">
 
-    <?php if ($this->beginCache('problem-' . $model->id)): ?>
+    <?php if ($this->beginCache('problem-' . $model->id, ['duration' => 300])): ?>
     <div class="col-md-9 problem-view">
 
         <h1><?= Html::encode($this->title) ?></h1>
@@ -285,7 +285,7 @@ if (waitingCount > 0) {
             interval = null;
         }
     }
-    interval = setInterval(testWaitingsDone, 200);
+    interval = setInterval(testWaitingsDone, 2000);
 }
 EOF;
 $this->registerJs($js);
