@@ -2,6 +2,12 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use app\models\Contest;
+
+$contestList = ['' => Yii::t('app', 'All contests (incl. standalone)')];
+foreach (Contest::find()->orderBy(['id' => SORT_DESC])->all() as $contest) {
+    $contestList[$contest->id] = $contest->id . ' - ' . $contest->title;
+}
 
 ?>
 
@@ -23,6 +29,10 @@ use yii\bootstrap\ActiveForm;
     <?= $form->field($model, 'username', [
         'template' => "{label}\n<div class=\"input-group\"><span class=\"input-group-addon\"><span class='glyphicon glyphicon-user'></span></span>{input}</div>",
     ])->textInput(['maxlength' => 128, 'autocomplete'=>'off', 'placeholder' => Yii::t('app', 'User')])->label(false) ?>
+
+    <?= $form->field($model, 'contest_id', [
+        'template' => "{label}\n<div class=\"input-group\"><span class=\"input-group-addon\">" . Yii::t('app', 'Contest') . "</span>{input}</div>",
+    ])->dropDownList($contestList)->label(false) ?>
 
     <?= $form->field($model, 'result', [
         'template' => "{label}\n<div class=\"input-group\"><span class=\"input-group-addon\">" . Yii::t('app', 'Result') . "</span>{input}</div>",

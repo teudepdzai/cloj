@@ -29,7 +29,7 @@ LINT_OUT=$(find "$ROOT/controllers" "$ROOT/models" "$ROOT/views" "$ROOT/componen
 if [ -z "$LINT_OUT" ]; then ok "php -l sach"; else echo "$LINT_OUT"; bad "php -l co loi (xem tren)"; fi
 
 echo "== 2) Trang khach (guest) =="
-for u in "/" "/contest/index" "/problem/index" "/site/index"; do
+for u in "/" "/contest/index" "/problem/index" "/site/index" "/solution/index"; do
   check_code 200 "$BASE$u" "guest $u" "$TMPD/page.html"
 done
 for id in 2 3 4 5 6 7 8 9; do
@@ -68,6 +68,21 @@ else bad "panel diem o contest6 pid0 thieu (code=$code)"; fi
 
 admin_code "$BASE/problem/view?id=1103" "$TMPD/page.html" >/dev/null
 if grep -q "Hello World" "$TMPD/page.html"; then ok "problem 1103 co mau thu 2 (Hello World)"; else bad "problem 1103 thieu mau thu 2"; fi
+
+echo "== 3b) Trang Status chung: admin thay bai trong contest, loc theo contest =="
+hid=$(mysql -uoj_app -p12345 onlinejudge -N -e "SELECT id FROM solution WHERE contest_id IS NOT NULL AND status=0 ORDER BY id DESC LIMIT 1" 2>/dev/null)
+code=$(admin_code "$BASE/solution/index" "$TMPD/page.html")
+if [ "$code" = "200" ] && grep -q "solution/detail?id=$hid" "$TMPD/page.html"; then
+  ok "admin Status chung thay bai contest id=$hid"
+else bad "admin Status chung thieu bai contest id=$hid (code=$code)"; fi
+code=$(admin_code "$BASE/solution/index?SolutionSearch%5Bcontest_id%5D=6" "$TMPD/page.html")
+if [ "$code" = "200" ] && grep -q "contest/view?id=6" "$TMPD/page.html"; then
+  ok "admin Status loc contest6: co cot Contest [BKLR]"
+else bad "admin Status loc contest6 loi (code=$code)"; fi
+code=$(curl -s -o "$TMPD/page.html" -w '%{http_code}' "$BASE/solution/index?SolutionSearch%5Bcontest_id%5D=6")
+if [ "$code" = "200" ] && grep -q "contest/view?id=6" "$TMPD/page.html"; then
+  bad "guest Status chung lo bai contest 6 (phai an voi khach)"
+else ok "guest Status chung khong lo bai contest (code=$code)"; fi
 
 echo "== 4) API verdict tra score/pass_info =="
 row=$(mysql -uoj_app -p12345 onlinejudge -N -e "SELECT id,score,pass_info FROM solution WHERE result>3 AND score>=0 ORDER BY id DESC LIMIT 1" 2>/dev/null)

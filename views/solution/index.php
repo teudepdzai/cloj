@@ -42,6 +42,22 @@ $this->title = Yii::t('app', 'Status');
                 'format' => 'raw'
             ],
             [
+                'attribute' => 'contest_id',
+                'label' => Yii::t('app', 'Contest'),
+                'value' => function ($model, $key, $index, $column) {
+                    if (empty($model->contest_id)) {
+                        return '<span class="text-muted">— (bài lẻ)</span>';
+                    }
+                    $contest = \app\models\Contest::findOne($model->contest_id);
+                    if (!$contest) {
+                        return (string)$model->contest_id;
+                    }
+                    return Html::a(Html::encode($model->contest_id . ' - ' . $contest->title),
+                        ['/contest/view', 'id' => $model->contest_id]);
+                },
+                'format' => 'raw'
+            ],
+            [
                 'attribute' => 'result',
                 'value' => function ($model, $key, $index, $column) {
                     if ($model->canViewErrorInfo()) {
@@ -57,7 +73,7 @@ $this->title = Yii::t('app', 'Status');
             ],
             [
                 'attribute' => 'score',
-                'visible' => Yii::$app->setting->get('oiMode')
+                'visible' => Yii::$app->setting->get('oiMode') || (!Yii::$app->user->isGuest && Yii::$app->user->identity->role == \app\models\User::ROLE_ADMIN)
             ],
             [
                 'attribute' => 'time',

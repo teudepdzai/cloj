@@ -55,7 +55,12 @@ class SolutionSearch extends Solution
                 }
             }
         } else {
-            $query = $query->where(['status' => Solution::STATUS_VISIBLE]);
+            // Trang Status chung: bai nop trong contest luu voi status STATUS_HIDDEN.
+            // Admin (giao vien) thay tat ca bai nop de theo doi; nguoi dung khac giu nguyen loc cu.
+            $isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->role == User::ROLE_ADMIN;
+            if (!$isAdmin) {
+                $query = $query->where(['status' => Solution::STATUS_VISIBLE]);
+            }
         }
 
         $dataProvider = new ActiveDataProvider([
@@ -91,6 +96,8 @@ class SolutionSearch extends Solution
             'code_length' => $this->code_length,
             'judgetime' => $this->judgetime,
             'pass_info' => $this->pass_info,
+            'contest_id' => $this->contest_id,
+            'status' => $this->status,
         ]);
 
         $query->andFilterWhere(['like', 'created_by', $this->created_by])
