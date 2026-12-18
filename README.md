@@ -1,101 +1,228 @@
+# CLOJ — Online Judge cho THCS Cát Linh
+
 <p align="center">
-    <a href="https://greenhat1998.github.io" target="_blank">
-        <img src="web/images/logo.png" height="150px">
-    </a>
-    <h1 align="center">Greenhat Online Judge</h1>
-    <br>
+  <img src="web/images/cloj-wordmark.png" alt="CLOJ" height="120">
 </p>
 
-Tiếng Việt | [English](README.en.md)
+**CLOJ** là hệ thống chấm điểm lập trình trực tuyến (Online Judge) được tùy biến cho
+**THCS Cát Linh**, từ mã nguồn [Greenhat Online Judge](https://github.com/VietThienTran/onlinejudge)
+phát triển trên nền tảng mã nguồn mở [HUSTOJ](https://github.com/zhblue/hustoj).
 
-<p>Greenhat Online Judge là hệ thống chấm điểm lập trình trực tuyến được xây dựng bởi các cựu thành viên đội tuyển OLP-ICPC - Trường Đại học Kỹ thuật Hậu cần CAND, phát triển dựa trên nền tảng mã nguồn mở <a href="https://github.com/zhblue/hustoj">HUSTOJ.</a></p>
-<p>Greenhat Online Judge được tạo ra với mục đích xây dựng một giải pháp chấm điểm lập trình trực tuyến hoàn toàn tự động, hỗ trợ việc luyện tập lập trình cho sinh viên. Các thành viên có thể sử dụng chức năng chấm điểm lập trình của hệ thống để đánh giá lời giải của mình đúng hay sai thông qua các bộ test đã được chuẩn bị từ trước. Qua đó, các sinh viên có thể thực hành và tương tác trực tiếp, đánh giá được lời giải của mình có đủ chính xác hay không. Đồng thời, sinh viên sẽ có thể tích lũy được rất nhiều kinh nghiệm và kiến thức về lập trình.</p>
-Mã nguồn chương trình (viết bằng ngôn ngữ C, C++, Java, Python,...) sẽ được hệ thống tự động biên dịch thành chương trình để kiểm tra tính chính xác thông qua các bộ dữ liệu có sẵn.</p>
+Học sinh nộp mã nguồn (C, C++, Java, Python3, Pascal...), hệ thống tự động biên dịch và
+chấm theo bộ dữ liệu kiểm tra (test) đã chuẩn bị sẵn, phục vụ luyện tập và tổ chức các cuộc thi.
 
-# Một số tính năng nổi bật
-----------
+Repo này: <https://github.com/teudepdzai/cloj>
 
-- [x] OI Mode - Hỗ trợ chấm theo chế độ OI/IOI, có thiết lập cấu hình theo từng subtask.
-- [x] Scrollboard - Hiệu ứng cuộn bảng điểm, được sử dụng trong lúc công bố kết quả, áp dụng đối với cuộc thi Offline.
-- [x] Groups - Người dùng có thể tạo nhóm và tổ chức các cuộc thi trong nhóm, giao bài tập về nhà.
-- [x] Testlib - Hỗ trợ sử dụng testlib.h để viết các trình chấm đặc biệt (Special judge).
-- [x] Offline/Online Contest - Phân quyền tài khoản tham gia theo thể thức cuộc thi. Tài khoản tham gia thi đấu không thể tự sửa đổi thông tin cá nhân.
-- [x] Print service - Cung cấp chức năng in mã nguồn cho các cuộc thi Ofline.
-- [x] Print problem - Trích xuất thông tin bài tập dưới dạng PDF hiển thị trên trình duyệt.
-- [x] Download submisstion - Tải xuống bài nộp của thí sinh, phục vụ kiểm tra trùng lặp mã nguồn.
-- [x] Notification - Trong cuộc thi, khi một thông báo được đưa ra, một cửa sổ popup được hiển thị cho tất cả người dùng trực tuyến để thông báo rằng có một thông báo mới.
-- [x] Home - Trang chủ hiển thị tin tức, các thông báo khác nhau,...
-- [x] Hỗ trợ đa ngôn ngữ - Hiện đang hỗ trợ C, C ++, Java, Python3, Pascal
-- [x] Tags - Gắn thẻ bài tập để dễ dàng phân loại
-- [x] Polygon System - Hệ thống Polygon giúp hỗ trợ tạo bài tập, tạo dữ liệu, kiểm tra tính chính xác của mã nguồn, v.v.
+## Khác biệt so với bản Greenhat gốc
 
-# Hướng dẫn cài đặt hệ thống
-----------
+- Giao diện và nhận diện CLOJ (logo, hình ảnh trường) tại `web/images/`, bố cục trang chủ được rút gọn.
+- **Đăng ký tài khoản công khai đã tắt** — tài khoản học sinh do giáo viên/admin cấp.
+- Mặc định chạy **production** (`YII_DEBUG=false`, `YII_ENV=prod` trong `web/index.php`).
+- Thông tin đăng nhập cơ sở dữ liệu **không nằm trong git**: dùng file mẫu `*.example` rồi tạo bản thật ở máy (đã khai báo trong `.gitignore`).
+- Đã thêm patch `judge/src/okcalls64-modern-syscalls.patch` để dispatcher biên dịch/chạy được trên kernel hiện đại.
+- Đã kiểm chứng chạy thực tế trên **Ubuntu 24.04 + PHP 8.3 + Nginx + MySQL** (kể cả trong WSL2 trên Windows).
 
-Hệ thống được xây dựng và vận hành trên môi trường Linux (Ubuntu/CentOS), không thể chạy trực tiếp trên các máy chủ sử dụng hệ điều hành Windows. 
-Nếu muốn triển khai trên hệ điều hành Windows, vui lòng sử dụng các phần mềm ảo hóa (VMware Workstation/VirtualBox) hoặc sử dụng WSL.
+## Tính năng kế thừa từ Greenhat Online Judge
 
-Hướng dẫn dưới đây được xây dựng mô phỏng trên Ubuntu 20.04 LTS. Đối với các phiên bản Linux khác làm tương tự.
+- OI Mode — chấm theo chế độ OI/IOI, cấu hình điểm theo từng subtask.
+- Scrollboard — hiệu ứng cuộn bảng điểm khi công bố kết quả cuộc thi offline.
+- Groups — tạo nhóm, giao bài tập, tổ chức thi trong nhóm.
+- Testlib — hỗ trợ `testlib.h` cho special judge.
+- Contest offline/online — phân quyền tài khoản theo thể thức cuộc thi.
+- Print service / in đề PDF, tải bài nộp của thí sinh để kiểm tra trùng lặp mã nguồn.
+- Thông báo (notification) dạng popup trong cuộc thi.
+- Tags gắn thẻ bài tập; hệ thống Polygon hỗ trợ soạn bài và sinh dữ liệu kiểm tra.
+- Đa ngôn ngữ lập trình: C, C++, Java, Python3, Pascal.
 
-## Cách 1: Cài đặt thủ công
-### 1. Cài đặt môi trường LNMP và các gói phần mềm cần thiết
-```
+## Yêu cầu hệ thống
+
+- Linux Ubuntu 22.04 trở lên (đã kiểm chứng trên Ubuntu 24.04). Trên Windows dùng WSL2.
+- `nginx`, `mysql-server`, `php8.3-fpm` và các extension `php8.3-mysql`, `php8.3-common`, `php8.3-gd`, `php8.3-zip`, `php8.3-mbstring`, `php8.3-xml`.
+- Công cụ biên dịch dispatcher/polygon: `git`, `make`, `gcc`, `g++`, `libmysqlclient-dev`, `libmysql++-dev`.
+- Tùy chọn theo ngôn ngữ chấm: `openjdk-11-jdk` (Java), `fp-compiler` (Pascal).
+
+## Cài đặt
+
+### 1. Cài gói phần mềm
+
+```bash
 sudo apt update
-sudo apt install nginx mysql-server php-fpm php-mysql php-common php-gd php-zip php-mbstring php-xml 
-sudo apt install libmysqlclient-dev libmysql++-dev git make gcc g++ fp-compiler openjdk-11-jdk 
-``` 
-
-### 2. Tạo user để cấp quyền biên dịch và quản lý nộp bài
+sudo apt install nginx mysql-server php8.3-fpm php8.3-mysql php8.3-common php8.3-gd php8.3-zip php8.3-mbstring php8.3-xml
+sudo apt install libmysqlclient-dev libmysql++-dev git make gcc g++ fp-compiler openjdk-11-jdk
 ```
+
+### 2. Tạo người dùng chạy chấm bài và lấy mã nguồn
+
+```bash
 sudo /usr/sbin/useradd -m -u 1536 judge
-cd /home/judge
+sudo -u judge git clone https://github.com/teudepdzai/cloj.git /home/judge/onlinejudge
+cd /home/judge/onlinejudge
 ```
 
-### 3. Tải về phiên bản mới nhất của hệ thống
+Thư mục `vendor/` đã đi kèm trong repo. Nếu cần cài lại phụ thuộc PHP:
+
+```bash
+sudo -u judge composer install
 ```
-git clone htttps://github.com/VietThienTran/onlinejudge
+
+### 3. Tạo cơ sở dữ liệu
+
+```bash
+mysql -u root -p
 ```
-### 4. Cấu hình Nginx kết nối đến judge
-Cấu hình lại file <code>/etc/nginx/sites-enabled/default</code> để trỏ đường dẫn mặc định về <code>/home/judge/onlinejudge</code>
+
+```sql
+CREATE DATABASE onlinejudge;
+CREATE USER 'oj_app'@'localhost' IDENTIFIED BY 'đổi-mật-khẩu-này';
+GRANT ALL PRIVILEGES ON onlinejudge.* TO 'oj_app'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
 ```
-server {
-        listen 80 default_server;
-        listen [::]:80 default_server;
-        root /home/judge/onlinejudge/web;
-        index index.php;
-        server_name _;
-        client_max_body_size    128M;
-        location / {
-                try_files \$uri \$uri/ /index.php?\$args;
-        }
-        location ~ \.php$ {
-                include snippets/fastcgi-php.conf;
-                fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
-        }
-}
+
+### 4. Cấu hình (từ file mẫu — không commit bản thật lên git)
+
+```bash
+cd /home/judge/onlinejudge
+cp config/db.php.example config/db.php
+cp judge/config.ini.example judge/config.ini
+cp polygon/config.ini.example polygon/config.ini
 ```
-Khởi động lại Nginx và php để hệ thống ghi nhận thay đổi
+
+Điền `username`/`password` (hoặc `OJ_USER_NAME`/`OJ_PASSWORD`) trong 3 file trên khớp với bước 3.
+
+### 5. Khởi tạo dữ liệu và tài khoản admin đầu tiên
+
+```bash
+cd /home/judge/onlinejudge
+sudo ./yii install
 ```
-sudo systemctl restart nginx
-sudo systemctl restart php7.4-fpm
-```
-### 5. Tạo database
-```
-$ mysql -u root -p
-mysql> create database onlinejudge;
-mysql> quit;
-```
-Nếu sử dụng tài khoản khác thì tiến hành thay đổi $DBUSER và $DBPASS trong file <code>/onlinejudge/config/db.php</code>, <code>/onlinejudge/judge/src/config.ini</code>, <code>/onlinejudge/polygon/src/config.ini</code>
+
+Làm theo các câu hỏi trên màn hình (tạo bảng dữ liệu và tài khoản admin đầu tiên, đặt mật khẩu mạnh).
 
 ### 6. Biên dịch dispatcher và polygon
+
+```bash
+cd /home/judge/onlinejudge/judge && sudo make
+cd /home/judge/onlinejudge/polygon && sudo make
 ```
-cd /home/judge/onlinejudge
-sudo echo -e "yes" "\n" "admin" "\n" "123456" "\n" "vietthienbqn1998@gmail.com" | ./yii install
-cd /home/judge/onlinejudge/judge
-sudo make
-sudo ./dispatcher
-cd /home/judge/onlinejudge/polygon
-sudo make
-sudo ./polygon
+
+### 7. Cấu hình Nginx trỏ về thư mục `web/`
+
+Tạo `/etc/nginx/sites-available/cloj` với nội dung:
+
+```nginx
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    root /home/judge/onlinejudge/web;
+    index index.php;
+
+    server_name _;
+    client_max_body_size 128M;
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}
 ```
-Đến đây, các bước cài đặt đã hoàn tất. Truy cập [http://localhost](http://localhost) để kiểm tra.
+
+Kích hoạt site (gỡ site mặc định nếu trùng cổng 80):
+
+```bash
+sudo ln -s /etc/nginx/sites-available/cloj /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx php8.3-fpm
+```
+
+Các thư mục web cần ghi (upload bài nộp, cache, ảnh sinh tự động):
+
+```bash
+sudo chown -R www-data:www-data /home/judge/onlinejudge/runtime /home/judge/onlinejudge/web/assets /home/judge/onlinejudge/web/uploads
+sudo chmod -R 775 /home/judge/onlinejudge/runtime /home/judge/onlinejudge/web/assets /home/judge/onlinejudge/web/uploads
+```
+
+### 8. Chạy dispatcher như một dịch vụ systemd
+
+Tạo `/etc/systemd/system/onlinejudge-judge.service`:
+
+```ini
+[Unit]
+Description=CLOJ judge dispatcher
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+Type=forking
+PIDFile=/home/judge/onlinejudge/judge/etc/judge.pid
+WorkingDirectory=/home/judge/onlinejudge/judge
+ExecStart=/home/judge/onlinejudge/judge/dispatcher
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now onlinejudge-judge
+```
+
+Polygon (dùng khi soạn bài) chạy tương tự từ thư mục `polygon/` bằng `./polygon`, hoặc tạo unit systemd tương tự.
+
+### 9. Kiểm tra
+
+```bash
+sudo systemctl status nginx mysql php8.3-fpm onlinejudge-judge --no-pager
+curl -I http://localhost
+```
+
+Mở <http://localhost> trên trình duyệt và đăng nhập bằng tài khoản admin đã tạo ở bước 5
+(tài khoản học sinh do admin cấp trong trang quản trị, đăng ký công khai đã tắt).
+
+## Cấu trúc thư mục chính
+
+| Thư mục | Vai trò |
+|---|---|
+| `web/` | Điểm vào web (`index.php`), tài nguyên tĩnh, ảnh upload |
+| `config/` | Cấu hình Yii2 (DB dùng `db.php.example`) |
+| `controllers/`, `models/`, `views/` | Mã nguồn web chính |
+| `modules/admin/` | Trang quản trị (bài tập, cuộc thi, tài khoản...) |
+| `modules/polygon/` | Giao diện hệ thống Polygon soạn bài |
+| `judge/` | Bộ chấm: dispatcher viết bằng C++ (`src/`), cấu hình `config.ini` |
+| `polygon/` | Engine Polygon sinh và kiểm tra dữ liệu bài |
+| `migrations/` | Các thay đổi cấu trúc cơ sở dữ liệu |
+
+## Vận hành
+
+- Log ứng dụng: `runtime/logs/app.log`; log dispatcher: `judge/log/`; log nginx: `/var/log/nginx/error.log`.
+- Nhật ký dịch vụ: `journalctl -u onlinejudge-judge -f`, `journalctl -u php8.3-fpm -f`.
+- Khởi động lại sau khi sửa cấu hình: `sudo systemctl restart nginx php8.3-fpm onlinejudge-judge`.
+
+## Cập nhật mã nguồn bằng git
+
+Máy chủ đang chạy đặt tại `/home/judge/onlinejudge` với hai remote:
+
+- `origin` — repo gốc Greenhat Online Judge (`VietThienTran/onlinejudge`), dùng để lấy cập nhật upstream (`git fetch origin`).
+- `cloj` — repo này (`teudepdzai/cloj`), dùng để đẩy các thay đổi tùy biến (`git push`).
+
+Quy tắc: **không commit file cấu hình thật** (`config/db.php`, `judge/config.ini`, `polygon/config.ini` — đã có trong `.gitignore`),
+binary đã biên dịch và dữ liệu runtime cũng không đưa lên git; chỉ commit mã nguồn, giao diện và cấu hình mẫu `*.example`.
+
+## Ghi nhận nguồn
+
+- Greenhat Online Judge — <https://github.com/VietThienTran/onlinejudge> (các cựu thành viên đội tuyển OLP-ICPC, Trường Đại học Kỹ thuật Hậu cần CAND).
+- Nền tảng gốc: [HUSTOJ](https://github.com/zhblue/hustoj).
+- Giấy phép: xem file `LICENSE` trong thư mục gốc của repo.
+- Bản tùy biến CLOJ cho THCS Cát Linh.
