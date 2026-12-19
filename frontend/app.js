@@ -1,5 +1,5 @@
 // Cấu hình API base URL (Render inject qua Environment Variables)
-const API = (window.__OJ_API_BASE__ || "").replace(/\/$/, "");
+const API = "https://cloj.onrender.com".replace(/\/$/, "");
 
 let serverReady = false;
 let pollingTimer = null;
