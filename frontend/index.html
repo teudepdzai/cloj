@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Online Judge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Banner trạng thái server (cold start / Render sleep) -->
+    <div id="server-banner" class="banner banner-waiting">
+      <span class="dot"></span>
+      <span id="server-banner-text">Đang đánh thức server chấm bài (có thể mất ~1 phút)...</span>
+    </div>
+
+    <!-- Main content -->
+    <main>
+      <h1>Mini Online Judge</h1>
+      <p class="subtitle">Python 3 &amp; C/C++ · Render Free</p>
+
+      <!-- Danh sách bài tập -->
+      <section class="card">
+        <h2>Bài tập</h2>
+        <div id="problems-list" class="problem-list">
+          <div class="placeholder">Đang tải...</div>
+        </div>
+      </section>
+
+      <!-- Form nộp bài -->
+      <section class="card" id="submit-section" style="display:none;">
+        <h2>Nộp bài</h2>
+        <div class="form-group">
+          <label>Bài tập</label>
+          <select id="submit-problem"></select>
+        </div>
+        <div class="form-group">
+          <label>Ngôn ngữ</label>
+          <select id="submit-language">
+            <option value="python">Python 3</option>
+            <option value="cpp">C++</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mã nguồn</label>
+          <textarea id="submit-code" rows="12" placeholder="Nhập code ở đây..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="submit-btn" disabled>Nộp bài</button>
+        <div id="submit-error" class="error"></div>
+      </section>
+
+      <!-- Kết quả -->
+      <section class="card" id="result-section" style="display:none;">
+        <h2>Kết quả chấm bài</h2>
+        <div id="result-card" class="result-card"></div>
+      </section>
+
+      <!-- Lịch sử gần đây -->
+      <section class="card">
+        <h2>Lịch sử nộp (gần đây)</h2>
+        <div id="submissions-list" class="submission-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
