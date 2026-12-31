@@ -351,6 +351,15 @@ class ContestController extends BaseController
 
         if (!Yii::$app->user->isGuest && $solution->load(Yii::$app->request->post())) {
 
+            // kiểm tra thời gian contest trước, rồi mới đến giới hạn lượt nộp
+            if ($model->getRunStatus() == Contest::STATUS_NOT_START) {
+                Yii::$app->session->setFlash('error', 'The contest has not started.');
+                return $this->refresh();
+            }
+            if ($model->isContestEnd() && time() < strtotime($model->end_time) + 5 * 60) {
+                Yii::$app->session->setFlash('error', 'The contest is finished. Submissions open 05 minutes after the contest');
+                return $this->refresh();
+            }
             if ($submitLimit > 0 && $usedAttempts >= $submitLimit) {
                 Yii::$app->session->setFlash('error', 'Bạn đã dùng hết ' . $submitLimit . '/' . $submitLimit . ' lượt nộp bài cho bài này. Không thể nộp thêm.');
                 return $this->refresh();
@@ -360,14 +369,6 @@ class ContestController extends BaseController
                     'contest_id' => $model->id,
                     'user_id' => Yii::$app->user->id
                 ])->execute();
-            }
-            if ($model->getRunStatus() == Contest::STATUS_NOT_START) {
-                Yii::$app->session->setFlash('error', 'The contest has not started.');
-                return $this->refresh();
-            }
-            if ($model->isContestEnd() && time() < strtotime($model->end_time) + 5 * 60) {
-                Yii::$app->session->setFlash('error', 'The contest is finished. Submissions open 05 minutes after the contest');
-                return $this->refresh();
             }
             $solution->problem_id = $problem['id'];
             $solution->contest_id = $model->id;

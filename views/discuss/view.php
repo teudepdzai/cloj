@@ -4,16 +4,20 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
-$this->title = $model->title;
+$this->title = $model->title ?: ('Discussion #' . $model->id);
+$problem = $model->problem;
+$author = $model->user;
 
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Problem'), 'url' => ['/problem/index']];
-$this->params['breadcrumbs'][] = ['label' => Html::encode($model->problem->title), 'url' => ['problem/view', 'id' => $model->problem->id]];
+if ($problem !== null) {
+    $this->params['breadcrumbs'][] = ['label' => Html::encode($problem->title), 'url' => ['problem/view', 'id' => $problem->id]];
+}
 ?>
 <div class="row">
     <div class="col-md-9">
-        <h1 class="discuss-title"><?= Html::encode($model->title) ?></h1>
+        <h1 class="discuss-title"><?= Html::encode($this->title) ?></h1>
         <p>
-            <span class="glyphicon glyphicon-user"></span> <?= Html::a(Html::encode($model->user->nickname), ['/user/view', 'id' => $model->user->username]) ?>
+            <span class="glyphicon glyphicon-user"></span> <?= $author !== null ? Html::a(Html::encode($author->nickname), ['/user/view', 'id' => $author->username]) : '<em>anonymous</em>' ?>
             &nbsp;•&nbsp;
             <span class="glyphicon glyphicon-time"></span> <?= Yii::$app->formatter->asRelativeTime($model->created_at) ?>
             <?php if (!Yii::$app->user->isGuest && (Yii::$app->user->id === $model->created_by || Yii::$app->user->identity->role == User::ROLE_ADMIN)): ?>
@@ -37,7 +41,7 @@ $this->params['breadcrumbs'][] = ['label' => Html::encode($model->problem->title
             <div class="well">
                 <?= Yii::$app->formatter->asMarkdown($reply->content) ?>
                 <hr>
-                <span class="glyphicon glyphicon-user"></span> <?= Html::a(Html::encode($reply->user->nickname), ['/user/view', 'id' => $reply->user->id]) ?>
+                <span class="glyphicon glyphicon-user"></span> <?= $reply->user !== null ? Html::a(Html::encode($reply->user->nickname), ['/user/view', 'id' => $reply->user->id]) : '<em>anonymous</em>' ?>
                 &nbsp;•&nbsp;
                 <span class="glyphicon glyphicon-time"></span> <?= Yii::$app->formatter->asRelativeTime($reply->created_at) ?>
 

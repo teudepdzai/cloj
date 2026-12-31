@@ -33,9 +33,15 @@ class DiscussController extends BaseController
         $newDiscuss = new Discuss();
 
         if ($newDiscuss->load(Yii::$app->request->post())) {
+            if (Yii::$app->user->isGuest) {
+                Yii::$app->session->setFlash('error', 'Please login.');
+                return $this->redirect(['/site/login']);
+            }
             $newDiscuss->parent_id = $model->id;
             $newDiscuss->entity = Discuss::ENTITY_PROBLEM;
             $newDiscuss->entity_id = $model->entity_id;
+            // không cho người gửi tự đặt trạng thái (default scenario cho phép load status)
+            $newDiscuss->status = Discuss::STATUS_PUBLIC;
             $model->updated_at = new Expression('NOW()');
             $model->update();
             $newDiscuss->save();

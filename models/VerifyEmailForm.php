@@ -28,6 +28,7 @@ class VerifyEmailForm extends Model
         $user = $this->_user;
         $user->status = User::STATUS_ACTIVE;
         $user->is_verify_email = User::VERIFY_EMAIL_YES;
+        $user->verification_token = ''; // token dùng 1 lần, chống tái sử dụng
         return $user->save(false) ? $user : null;
     }
 }

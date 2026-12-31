@@ -38,7 +38,7 @@ class Setting extends Component
             }
             $this->_data = $data;
         }
-        return $this->_data[$key];
+        return $this->_data[$key] ?? null;
     }
 
     public function set($date)

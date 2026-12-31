@@ -38,10 +38,14 @@ class ProblemController extends BaseController
         if (Yii::$app->request->get('tag') != '') {
             $query->andWhere('tags LIKE :tag', [':tag' => '%' . Yii::$app->request->get('tag') . '%']);
         }
-        if (($post = Yii::$app->request->post())) {
-            $query->orWhere(['like', 'title', $post['q']])
-                ->orWhere(['like', 'id', $post['q']])
-                ->orWhere(['like', 'source', $post['q']]);
+        if (($post = Yii::$app->request->post()) && isset($post['q']) && $post['q'] !== '') {
+            // nhóm OR trong andWhere để không làm rò rỉ bài ẩn qua tiền tố AND/OR của SQL
+            $query->andWhere([
+                'or',
+                ['like', 'title', $post['q']],
+                ['like', 'id', $post['q']],
+                ['like', 'source', $post['q']],
+            ]);
         }
         $query->andWhere('status<>' . Problem::STATUS_HIDDEN);
         $dataProvider = new ActiveDataProvider([

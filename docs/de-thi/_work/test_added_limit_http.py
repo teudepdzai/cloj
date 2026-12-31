@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """HTTP E2E test giới hạn 3 lượt nộp cho bài mới MUAHANG (2024–2025) – problem 1277."""
-import os, re, sys, time, pwd
+import os, re, subprocess, sys, time, pwd
 import pymysql, requests
 
 BASE = "http://localhost"
@@ -12,6 +12,12 @@ SESS_DIR = "/var/lib/php/sessions"
 PID = 1277
 PNUM = 4
 CONTEST = 18
+
+
+def flush_cache():
+    """Flush cache Yii — bắt buộc sau khi UPDATE problem bằng SQL thô."""
+    subprocess.run(["php", "yii", "cache/flush-all"], cwd="/home/judge/onlinejudge",
+                   capture_output=True, text=True)
 
 
 def make_session(uid, auth_key):
@@ -60,6 +66,9 @@ def main():
             ok = False
 
     try:
+        # tự đặt giới hạn 3 (test độc lập với baseline 5) + flush cache
+        cur.execute("UPDATE problem SET submit_limit=3 WHERE id=%s", (PID,))
+        flush_cache()
         # 3 temporary WA submissions so judge does not pick them up
         for i in range(3):
             cur.execute(
@@ -95,8 +104,12 @@ def main():
     finally:
         if inserted:
             cur.execute("DELETE FROM solution WHERE id IN (%s)" % ",".join(map(str, inserted)))
+        # phòng hờ: xóa mọi solution POST sinh ra trong lúc test (nếu cache cũ làm lọt check)
+        cur.execute("DELETE FROM solution WHERE id > %s AND problem_id=%s AND created_by=2",
+                    (max_before, PID))
         cur.execute("UPDATE problem SET submit_limit=%s, solved=%s, submit=%s, accepted=%s WHERE id=%s",
                     (base_prob["submit_limit"], base_prob["solved"], base_prob["submit"], base_prob["accepted"], PID))
+        flush_cache()
         cur.execute("DELETE si FROM solution_info si LEFT JOIN solution s ON s.id=si.solution_id WHERE s.id IS NULL")
         cur.execute("ALTER TABLE solution AUTO_INCREMENT = %s", (max_before + 1,))
         cur.execute("SELECT COUNT(*) AS n, COALESCE(MAX(id),0) AS m FROM solution")
