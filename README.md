@@ -13,6 +13,9 @@ chấm theo bộ dữ liệu kiểm tra (test) đã chuẩn bị sẵn, phục v
 
 Repo này: <https://github.com/teudepdzai/cloj>
 
+> 🤖 **Cho trợ lý AI**: đọc [AGENTS.md](AGENTS.md) trước khi sửa đổi — có kiến trúc,
+> ngữ nghĩa database, quy tắc vàng, bẫy môi trường và danh sách todo đã thống nhất.
+
 ## Khác biệt so với bản Greenhat gốc
 
 - Giao diện và nhận diện CLOJ (logo, hình ảnh trường) tại `web/images/`, bố cục trang chủ được rút gọn.

@@ -1,0 +1,130 @@
+# AGENTS.md — Hướng dẫn cho trợ lý AI làm việc trên repo CLOJ
+
+> Tài liệu này dành cho AI (OpenCode/Claude/...) cần hiểu nhanh hiện trạng, kiến trúc,
+> quy tắc và bẫy khi làm việc trên dự án. Cập nhật lần cuối: 2026-12-31.
+> README.md (cài đặt, tính năng) vẫn là tài liệu chính cho con người.
+
+## 1. Dự án là gì
+
+- **CLOJ** — online judge tiếng Việt cho **THCS Cát Linh**, fork từ
+  [Greenhat/VietThienTran onlinejudge](https://github.com/VietThienTran/onlinejudge) (nền HUSTOJ), framework **Yii2 2.0.47**.
+- Đang chạy thật trên **WSL2 Ubuntu 24.04** (Windows): nginx 1.24 → php8.3-fpm → Yii2, MySQL 8.0.46, judge dispatcher C.
+- Người dùng chính: giáo viên (admin) + 4 tài khoản (id 1=admin, 2=khoi, 3=nhat, 4=thanh — học sinh).
+
+## 2. Services & lệnh nhanh
+
+```bash
+systemctl status nginx php8.3-fpm mysql onlinejudge-judge   # 4 service chính
+# Trong WSL, chạy từ Windows:
+wsl -d Ubuntu-24.04 -u root <lệnh>
+cd /home/judge/onlinejudge && php yii cache/flush-all       # BẮT BUỘC sau khi UPDATE metadata bằng SQL thô
+systemctl restart php8.3-fpm                                # sau khi sửa PHP mà opcache còn ăn code cũ
+mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu cũng ở config/db.php — KHÔNG commit)
+```
+
+- Site: `http://localhost` (HTTP, chưa có HTTPS). Socket realtime: WorkMan PHPSocketIO cổng **2120** (bridge Text cổng 2121).
+- Log: `runtime/logs/app.log` (xoay vòng bởi `/etc/logrotate.d/cloj`, copytruncate). Log nginx: `/var/log/nginx/error.log` (500 không vào app.log thì xem ở đây). Log fpm: `/var/log/php8.3-fpm.log`.
+- Backup cấu hình hệ thống (perf tuning): `/root/cloj-backups/*.bak-clojperf`.
+
+## 3. Đường dẫn quan trọng
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `web/` | docroot (chỉ `index.php`, assets, uploads — nginx CHẶN thực thi PHP trong uploads) |
+| `config/web.php`, `config/params.php` | cấu hình app; `config/db.php` + `judge/config.ini` **bị gitignore** (có `.example`) |
+| `models/`, `controllers/`, `modules/admin/` | code chính; admin = `modules/admin` (route `/admin/...`) |
+| `judge/` | dispatcher (binary, ignore) + `src/` (nguồn C) + `data/<pid>/` (test data, TRACKED trong git) + `config.ini` (secret) |
+| `judge/data/<pid>/` | `<0..14>.in/.out` (15 test) + `config` (điểm subtask, tổng = 100) + `fileio.conf` |
+| `docs/de-thi/` | đề HSG (PDF gốc — **giữ PDF, đã xoá ảnh render dư thừa**), `docs/de-thi/_work/` = toàn bộ script build/test/audit |
+| `messages/vi-VN/app.php` | bản dịch tiếng Việt (KHÔNG có `messages/en/` — warning log là bình thường) |
+| `.git/COMMIT_MSG_TMP` | mẹo: viết commit message ra file rồi `git commit -F` (tránh lỗi quoting) |
+
+## 4. Database — ngữ nghĩa các cột hay nhầm
+
+- `problem.submit_limit`: **0 = không giới hạn**, 1..255 = tối đa lượt nộp. `getUsedSubmitCount()` tính **tất cả** solution `hidden=0` của user cho bài đó (mọi contest + tự do) — chủ đích, giữ nguyên.
+- `problem.status`: 0 ẩn, 1 hiện, 2 riêng tư.
+- `contest.type`: 0 educational, 1/2 rank, **3 homework, 4 OI, 5 IOI**. Contest HSG 15–18 hiện là **IOI (5)**: điểm hiện ngay trong lúc thi, BXH không khóa.
+- `solution.status`: 0 = ẩn chi tiết lỗi (mặc định khi nộp trong contest; admin bật lại bằng toggle), 1 = hiện. IOI + homework + hết contest → được xem (`Solution::canViewErrorInfo`).
+- `solution.result`: 0..13 (`Solution::OJ_*`: 4=AC, 6=WA, 7=TL, 8=ML, 11=CE...). `result<2` = chờ chấm (dispatcher vớt).
+- `user.status`: 0 xóa, **8_disable, 9_inactive, 10_active** (chỉ ACTIVE đăng nhập được — LoginForm chặn). `user.role`: 10 user, 30 admin.
+- `setting`: cấu hình site (ojName=CLOJ, isShareCode=1, email SMTP...). **Mật khẩu SMTP nằm plaintext ở đây** — đã biết, đang ghi todo.
+
+## 5. Judge
+
+- `judge/config.ini`: `OJ_LANG_SET=0,1,2,3,4` (C, C++, Java, **Python**, Pascal), `OJ_SLEEP_TIME=1` (**kiểu int — đừng đặt 0.5, sẽ thành 0 → busy-loop**), `OJ_TOTAL/OJ_MOD` = shard đa máy (đừng hiểu là số worker).
+- Số client chấm song song = `get_nprocs()` (hiện 8) — tự động, không cần cấu hình. Python/PyPy được cộng thêm 2s.
+- `time_limit` trong DB là giây (đề HSG: 1s/256MB).
+- Restart judge: `systemctl restart onlinejudge-judge`.
+- Test data do script sinh: `docs/de-thi/_work/gen_hsg_data.py` + `hsg_solvers.py` (lời giải chuẩn) + `hsg_meta.py` (metadata 40 bài). Chạy lại bằng `build_hsg_contests.py` / `build_hsg_added.py` (đã đồng bộ type=5, submit_limit=5).
+
+## 6. Hiện trạng đề HSG (quan trọng)
+
+- 44 bài **1234–1277**, mỗi bài 15 test, `submit_limit=5`, tiêu đề **phải có năm**, không trùng lặp.
+- Contest **15** (12 bài: 1238–1245, 1234–1237), **16** (17 bài, DELROW=1272 ở num 10), **17** (5 bài: 1262–1266), **18** (10 bài: 1273–1277 đầu, rồi 1267–1271).
+- Trong DB có **bài nộp thật của học sinh** (tối đa id hiện tại ~275, một số thuộc contest 18) — **TUYỆT ĐỐI không xóa/đụng**, chúng tính vào giới hạn lượt nộp.
+- Verify toàn diện: `python3 docs/de-thi/_work/verify_hsg_final.py` (chạy sau khi flush cache).
+
+## 7. Quy tắc vàng khi sửa đổi
+
+1. **Không bao giờ** DELETE/UPDATE solution của học sinh khi test; test phải dùng row tạm rồi dọn (xóa solution + solution_info + khôi phục bộ đếm `problem.submit/accepted/solved` + `ALTER TABLE solution AUTO_INCREMENT = max_trước+1`).
+2. UPDATE `problem`/`contest` bằng SQL thô → **flush cache Yii ngay** (nếu không, app dùng giá trị cũ — đã từng gây nộp lọt giới hạn).
+3. Sửa file PHP từ Windows (đường dẫn `\\wsl.localhost\...`) → opcache có thể còn giữ bản cũ: `touch` file hoặc restart fpm rồi mới test.
+4. Mọi script/payload phức tạp → **viết thành file** (`.py`, `.sh`, `.sql`) rồi chạy; PowerShell trên Windows phá quoting của `wsl bash -lc` rất dễ đau (dấu `\"`, `$()`, `|`, ngoặc đơn).
+5. Không bật `YII_DEBUG` trong `web/index.php`; không commit `config/db.php`, `judge/config.ini`, secret.
+6. Sau khi sửa: `php -l` các file đổi → chạy test liên quan → `verify_hsg_final.py` + `audit_smoke.py` → commit.
+
+## 8. Bẫy môi trường đã biết
+
+- **Đồng hồ WSL nhảy ±vài phút** (dmesg: "Time jumped backwards"): timestamp trong log/DB có thể lệch; dùng `time.monotonic()` khi đo hiệu năng; đã từng khiến số đo bench ra số âm/285s "ma".
+- `php yii cache/flush-all` là FileCache — xoá sạch cache DB-dependent (đề, BXH, setting).
+- Session test: tạo file `/var/lib/php/sessions/sess_<sid>` nội dung `__flash|a:0:{}__id|i:<uid>;__authKey|s:32:"<key>";`, chown `www-data`, chmod 600, gửi cookie `PHPSESSID`. (auth_key lấy từ DB.)
+- POST cần CSRF: lấy token từ trang GET (`name="_csrf"` hoặc meta `csrf-token`); exception: controller admin/polygon/Image đang TẮT CSRF (todo bên dưới).
+- Tài nguyên tĩnh: nginx gzip + cache 7 ngày; php-fpm 24 worker; opcache JIT tracing 256MB; MySQL buffer pool 1GB (SET PERSIST). Đừng hạ xuống khi chưa đo.
+
+## 9. Bộ test trong `docs/de-thi/_work/`
+
+| Script | Kiểm tra gì |
+|---|---|
+| `verify_hsg_final.py` | Toàn trạng HSG: DB, file data, HTTP 44 trang, contest IOI, giới hạn 5, bộ đếm khớp bài nộp thật |
+| `audit_smoke.py` | 76 request smoke 3 vai trò (khách/học sinh/admin), bắt 5xx/trống/chậm |
+| `test_fixes_e2e.py` | Đợt sửa 1: admin 500, upload test-data (CRLF, traversal), login chặn, mail try/catch, verdict JSON, uploads deny |
+| `test_logic_fixes.py` | Thảo luận: khách bị chặn, status ép PUBLIC, search không lộ bài ẩn |
+| `test_ioi_visibility.py` | IOI: điểm hiện ngay cho mọi học sinh, BXH không khóa |
+| `test_admin_form_limit.py` | Form admin: trường submit_limit, POST trống → 0, số → lưu |
+| `test_added_limit_http.py` | Cơ chế hết lượt nộp bị chặn (tự đặt limit=3 + flush cache, độc lập baseline) |
+| `test_submit_limit_model.php` | Chuẩn hóa submit_limit ở tầng model |
+| `perf_web_bench.py`, `perf_concurrent.py`, `perf_wire.sh` | Đo hiệu năng (đồng hồ monotonic) |
+| `hsg_gen.py`, `gen_hsg_data.py`, `hsg_solvers.py`, `hsg_meta.py`, `build_hsg_*.py` | Sinh data + lời giải + build DB cho 40 bài HSG mới |
+
+## 10. Git
+
+- Branch `main`. Remote `cloj` = github.com/teudepdzai/cloj (**chưa push được từ máy này — thiếu SSH key**; remote `origin` = upstream gốc).
+- `vendor/` được commit có chủ đích (server offline, không chạy composer). `judge/data/` cũ được track; data mới sinh bởi script vẫn track được.
+- Style commit: message tiếng Anh, tiêu đề ≤ ~72 ký tự, body gạch đầu dòng chi tiết (xem `git log`).
+- `.gitignore` hiện có: binary judge, `judge/config.ini`, `config/db.php`, pid/log workerman, `__pycache__`, `*.pyc`.
+
+## 11. Đã sửa xong (2026-12-31, commit `18f9947` + đợt tiếp)
+
+Đợt 1 + bảo mật + hiệu suất: xem message 2 commit gần nhất trong `git log`. nổi bật:
+500 `/admin` (2 chỗ `HTTP_ACCEPT_LANGUAGE`), `/admin/update` (URL chết + thiếu view), ngày trang chủ,
+`isContestAdmin` (so created_by), thiếu `return` ở toggle admin, `updateproblem` sai biến, clarify null,
+`/solution/result` trắng trang → thông báo + mở cho IOI, đuôi Pascal, verdict `asJson`, socket notify an toàn,
+upload test-data (basename + regex CRLF + quyền `judge/data` cho www-data), SQLi GenerateUserForm,
+login chặn INACTIVE/DISABLE, mail try/catch, nginx deny PHP uploads, robots.txt, bỏ `index-test.php`,
+thảo luận chặn khách + ép status, search nhóm OR (chặn lộ bài ẩn), `Setting::get` guard,
+VerifyEmailForm token 1 lần, sắp xếp lại kiểm tra thời gian trước giới hạn lượt nộp trong luồng nộp contest.
+
+## 12. Việc còn lại (todo đã thống nhất với người dùng)
+
+**Đợt 2 (cần test kỹ, ảnh hưởng luồng đang chạy):**
+1. Bật lại CSRF cho `modules/admin/controllers/ProblemController`, `modules/polygon/controllers/ProblemController`, `controllers/ImageController` (hiện `enableCsrfValidation=false`) — phải test mọi luồng upload/import/SPJ compile.
+2. Xác thực socket 2120/2121 (hiện ai cũng gửi `login` với uid tùy ý → giả thông báo).
+3. Rotate `cookieValidationKey` (hardcode trong `config/web.php`) + đổi mật khẩu DB `12345` (HS sẽ phải đăng nhập lại).
+4. Chống race double-submit (đếm lượt + insert không transaction).
+
+**Đợt 3 (lớn hơn, bàn lại):**
+5. Admin "Tạo user" đang hỏng (form thiếu username, password không hash) — sửa hoặc gỡ.
+6. `SignupForm` + view đăng ký bị bỏ hoang — nối lại hoặc gỡ (README ghi "đăng ký công khai đã tắt" → có thể chỉ cần gỡ code chết).
+7. Nâng cấp: Yii 2.0.47 → bản 2.0.x mới; swiftmailer (EOL) → symfony/mailer; bootstrap 3, jquery 3.6.1, workerman 4.1.4.
+8. HTTPS (tự ký hoặc Let's Encrypt nếu có domain).
+9. Lỗi còn biết nhưng chưa sửa (rủi ro thấp, cần cân nhắc): `calRating` return sớm + `usort` trên mảng assoc (BXH/rating edge case); `chr(65+num)` nhãn câu hỏi >26 bài; `Solution::afterSave` dùng `user->identity->language` (fatal nếu lưu ngoài web session); DiscussController gán `entity=PROBLEM` cứng khi trả lời thread contest; `UserController::actionSetting` fatal nếu user chưa có profile row; đăng xuất bằng link GET; mật khẩu tài khoản dự thi plaintext trong `contest_user.user_password`.
