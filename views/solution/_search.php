@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use app\models\Contest;
 
-$contestList = ['' => Yii::t('app', 'All contests (incl. standalone)')];
+$contestList = ['' => 'Tất cả cuộc thi (kể cả bài lẻ)'];
 foreach (Contest::find()->orderBy(['id' => SORT_DESC])->all() as $contest) {
     $contestList[$contest->id] = $contest->id . ' - ' . $contest->title;
 }
@@ -41,6 +41,12 @@ foreach (Contest::find()->orderBy(['id' => SORT_DESC])->all() as $contest) {
     <?= $form->field($model, 'language', [
         'template' => "{label}\n<div class=\"input-group\"><span class=\"input-group-addon\">" . Yii::t('app', 'Lang') . "</span>{input}</div>",
     ])->dropDownList($model::getLanguageList())->label(false) ?>
+
+    <?php if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()): ?>
+    <?= $form->field($model, 'hidden', [
+        'template' => "{label}\n<div class=\"input-group\"><span class=\"input-group-addon\">Ẩn/hiện</span>{input}</div>",
+    ])->dropDownList(['' => 'Tất cả', 0 => 'Đang hiện', 1 => 'Đang ẩn'])->label(false) ?>
+    <?php endif; ?>
 
     <div class="form-group">
         <?= Html::submitButton(Yii::t('app', 'Search'), ['class' => 'btn btn-primary']) ?>

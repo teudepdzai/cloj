@@ -7,7 +7,17 @@ $this->title = $model->id;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Status'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 
+$isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin();
 ?>
+<?php if ($isAdmin): ?>
+<div class="alert alert-info" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <strong>Hành động:</strong>
+    <?= $model->getAdminActionButtons(Yii::$app->request->url) ?>
+    <?php if ($model->hidden): ?>
+        <span class="label label-default">Đang ẩn</span>
+    <?php endif; ?>
+</div>
+<?php endif; ?>
 <div class="table-responsive">
     <table class="table table-bordered table-rank">
         <thead>

@@ -1,0 +1,552 @@
+u                                                                                                                                                 ru
+                                      Tải bởi Trung Hiếu Nguyễn (te•••@gmail.com) lúc 13:46 30/12/2026
+                                                            V                                                                                ·T
+                                                      5D
+                                      Nguồn: dethi.thichhoc.com · Mã tải FPFD-W5DV · Chỉ dùng cá nhân, không đăng lại.
+
+                                                                                                                                     o   m
+                                           -     W                                                                             o c.c
+                                        FD                                                                               ich
+                                                                                                                             h
+                             · FP VÀ ĐÀO TẠO
+                      SỞ GIÁO DỤC                                           KỲ THI CHỌN HỌC SINH
+                                                                                                . t hGIỎI THÀNH PHỐ
+                          ễn HÀ NỘI                                                           i
+                        y                                                                   thNĂM HỌC 2024-2025
+                                                                               LỚP 9 CẤP THCS
+
+                  Ng
+                     u                                                                               de
+          i ế u             ĐỀ CHÍNH THỨC                               Môn thi: TIN HỌC
+                                                                                                                                                             i ế u
+    g   H                   (Đề thi có 04 trang)                        Ngày thi: 17 tháng 01 năm 2025
+                                                                                                                                                       g   H
+un                                                                      Thời gian làm bài: 150 phút
+                                                                                                                                                    un
+                                                                                                                                             ·   Tr
+                                                         V TỔNG QUAN BÀI THI
+                                                      5D                                                             .             c om
+                   STT           Tên bài     - WTên file chương                   Tên file dữ liệu vàoTên file kếtc
+                                                                                                                  o quả                   Điểm
+                                           D                                                                 hrah
+                                      PF
+                                                     trình
+                                                                                                         i c
+             Bài I
+                    n · Fhình
+                     Cắt                             CATHINH.*                      CATHINH.INP
+                                                                                                 i .   h
+                                                                                                     tCATHINH.OUT                          5,0
+            Bài IIyễMạch DNA                                                        MACHDNA.INPth MACHDNA.OUT
+                                                                                            de
+                                                     MACHDNA.*                                                                             5,0
+           N guIII Dây đèn
+            Bài                                       DAYDEN.*                       DAYDEN.INP       DAYDEN.OUT                           4,0
+
+      H iếu Bài IV Trò chơi                          TROCHOI.*                      TROCHOI.INP       TROCHOI.OUT                          3,0
+                                                                                                                                                         H iế   u
+    g                                                                                                                                                  g
+un                                                                                                                      n
+            Bài V Mua hàng                           MUAHANG.*                      MUAHANG.INP MUAHANG.OUT                                3,0
+               Chú ý: Dấu * được thay thế bởi PAS, CPP, PY của ngôn ngữ lập trình được sử dụng tương ứngT           r u
+               Pascal, C/C++ hoặc Python. DV
+                                                                                                                · là
+               Bài I. Cắt hình (5,0 điểm) 5                                                             . c om
+                     Cho một tờ giấyD   -W
+                                      hình chữ nhật kích thước M (cm) × N (cm) và một số tự nhiênh o
+                                                                                                   K.
+                                                                                                      c
+                     Yêu cầu: F  PFcắt những hình vuông có kích thước K(cm) × K(cm) từhitờchgiấy này thì diện tích
+                               Nếu
+                             ·
+               còn lại nhỏnnhất là bao nhiêu cm2 ?                                    i.t
+                        ễ
+                      y liệu vào từ file văn bản CATHINH.INP: Gồm ba số d         t h
+                    uDữ                                                       tựenhiên M , N , K lần lượt mỗi số trên
+               N g
+             u một dòng (1 ≤ M , N , K ≤ 10 ).                                                                                                                   u
+                                           9
+
+
+
+    g   Hiế            Kết quả ghi ra file văn bản CATHINH.OUT: Một số nguyên duy nhất là kết quả của bài toán.
+                                                                                                                                                       g   H i ế
+un                                                                                                                                                  un
+                       Ví dụ:
+                            CATHINH.INP                                CATHINH.OUT                                       GIẢI THÍCH          ·   Tr
+                                                      5  DV20                                                                        om
+                                                                                                                                   .c
+                  8
+                  7
+                                           D  -W                                                                            ho
+                                                                                                                               c
+                                        F                                                                                  h
+                                     FP                                                                                ic
+                  3
+                                 ·                                                                              i. t h
+                           n                                                                                 h
+                        yễ                                                                           de
+                                                                                                        t
+                  Ngu
+            u                                                                                                                                                   u
+    g   Hiế                                                                                                                                            g H iế
+un           Bài II. Mạch DNA (5,0 điểm)                                                                        r un
+                                                V
+                    Cho mạch mã gốc DNA bốn loại nucleotide A, T , G, C . Để tiết kiệm bộ nhớ,               ·T
+             mạch mã gốc đã được nén lại5     D một chuỗi S gồm các cặp là số lần xuất hiện            T omA
+                                            thành
+                                         Wnucleotide tương ứng.                                     c . c
+                                       -
+                                     Dgốc AAACAATGGGGA nén thành 3A1C2A1T 4G1A. hho A T
+             liên tiếp nucleotide và loại
+                                   F
+                              FP ở hai mạch của phân tử DNA liên kết với nhau theo.thnguyên   ic
+                    Ví dụ: Mạch mã
+                            ·
+                    Các nucleotide
+                                                                                       i trình tự
+                     y ễntrong đó A liên kết với T , G liên kết với C . Do vậy, nếu
+             tắc bổ sung,
+                                                                                 e t hbiết             G    C
+                g  u     trên một mạch có thể suy ra trình tự của mạch còn lại.d
+           u N
+             nucleotide
+                                                                                                       C    G                u
+       i ế          Ví dụ: Một đoạn phân tử DNA ở sinh vật nhân thực có trình tự nucleotide
+                                                                                                                         i ế
+  n g H của đoạn DNA này là: TTTGTT ACCCCT .
+             trên mạch   mã   gốc là AAACAATGGGGA       . Trình tự nucleotide trên mạch    bổ  sung
+                                                                                                                    n gH
+u                                                                                                                 u
+                    Yêu cầu: Cho một chuỗi ký tự S mô tả mạch mã gốc DNA sau khi đã nén. Hãy lập trình· xác   Tr
+                                                V
+             định mạch bổ sung của mạch mã  5Dgốc sau khi giải nén.                                       om                       .c
+                                             - W                                                                               c
+                                        F  D                                                                               hho
+                                    P                                                                                  ic
+                             n   ·F                                                                             i. t h                  Trang 1/4
+u                                                                                                                                                    ru
+                                      Tải bởi Trung Hiếu Nguyễn (te•••@gmail.com) lúc 13:46 30/12/2026
+                                                            V                                                                                   ·T
+                                                      5D
+                                      Nguồn: dethi.thichhoc.com · Mã tải FPFD-W5DV · Chỉ dùng cá nhân, không đăng lại.
+
+                                                                                                                                     o      m
+                                           -     W                                                                               c.c
+                                        FD                                                 h ho
+                               · FPtừ file văn bản MACHDNA.INP: Một chuỗi S 5có độ.thdàiickhông vượt quá 1000.
+                        Dữ liệu vào
+                           ễn bảo chuỗi sau khi giải nén có độ dài không vượt quá 10 .hi
+                  Dữ liệu đảm
+                         y                                                          t
+                       uKết quả ghi ra file văn bản MACHDNA.OUT: Chuỗi ký dtựelà mạch bổ sung của mạch mã gốc
+              u   Ng
+                  sau khi giải nén.                                                                                                                                 u
+        H i ế          Ví dụ:
+                                                                                                                                                              H i ế
+    g                                                                                                                                         g
+un                   MACHDNA.INP                         MACHDNA.OUT                                          GIẢI THÍCH
+                                                                                                                                         r un
+                                                                                                    Mạch mã gốc sau khi giải nén là: · T
+                   5A2G1A11T1C
+                                                            V
+                                                    TTTTTCCTAAAAAAAAAAAG
+                                                                                                                                .m
+                                                      5D                                            AAAAAGGATTTTTTTTTTTC
+                                                                                                                            c o
+                                             - W                                                    Mạch bổ sung là:
+                                                                                                                      o  c.
+                                           D                                                                       hh
+                                PF
+                                                                                                    TTTTTCCT AAAAAAAAAAAG        .
+                            · F                                                             h ic
+                         n
+                    Ràng buộc:                                                         i. t
+                      •ễ
+                      y Có 20% số test ứng với 20% số điểm của bài thỏa mãn: e    độth
+                    u                                                                 dài chuỗi S là 2, trong đó ký tự
+
+             u    Ng đầu tiên là chữ số, ký tự thứ hai là một trong 4 chữ cái dA, T , G, C ;
+      H iế            • Có 20% số test khác ứng với 20% số điểm của bài thỏa mãn: có duy nhất một loại
+                                                                                                                               H iếu
+  n g                   nucleotide;
+                        Có 40% số test khác ứng với 40% số điểm của bài thỏa mãn: số lần xuất hiện liên tiếprun
+                                                                                                                             g
+u                     •
+                                                   V
+                        nucleotide A, T , G, C nhỏ hơn 10;                                                            ·T
+                      • 20% số test còn lại ứng5Dvới 20% số điểm không có ràng buộc gì thêm.                 . c om
+              Bài III. Dây đèn (4,0 điểm)- W                                                             o c
+                                      D                                                                h
+                                 PFkhi bật sẽ có hai màu vàng hoặc đỏ. Dây đèn được nhúng
+                     Để trang trí Tết, Nam treo một dây đèn gồm N bóng đèn, được đánh số từh1 đến N , từ trái sang
+                            · F                                                                h icmột mã lệnh cho phép
+              phải. Mỗi bóng   đèn
+                                                                                           . t
+              nhận mộtễsố
+                      y
+                          n tự nhiên X . Khi đó, màu của bóng đèn thứ X và cáctbóng    hi đèn cách bóng đèn thứ X
+                 guquá K bóng đèn sẽ đều đổi từ vàng thành đỏ hoặc ngược d
+              không                                                             lại.e
+            u N                                                                                                                      u
+        i ế          Ban đầu các bóng đèn đều có màu vàng. Để dây đèn trông đẹp mắt, Nam đã lập trình để điều
+                                                                                                                                 i ế
+    g H một lần gọi mã lệnh của dây đèn. Vì số lượng bóng đèn quá lớn, sau khi lập trình xong, Nam muốn ng H
+              khiển  màu  của các  bóng   đèn. Chương  trình của Nam  có  M  dòng  lệnh, mỗi     dòng  lệnh tương  ứng  với
+u n                                                                                                                       ru
+              kiểm tra ngẫu nhiên màu một số bóng đèn xem có đúng như ý tưởng ban đầu không.                          · T
+                                                 D VX là tham số của M dòng lệnh trong chương trình của Nam.       m
+                     Yêu cầu: Cho các số tự nhiên
+                                               5                                                               c o    Hãy
+              lập trình để trả lời Q câu W
+                                         - hỏi tương ứng với các lần kiểm tra của Nam. Biết rằng mỗi
+                                                                                                         o c.câu hỏi chứa
+              một số nguyên dương
+                                 P FDP để xác định xem bóng đèn thứ P trong dây đèn có màu       i c
+                                                                                                       h hay đỏ.
+                                                                                                     hvàng
+                              F                                                              t(1h ≤ N ≤ 109 ; 1 ≤ M ≤ 105 ;
+                          n · đầu tiên gồm bốn số nguyên dương lần lượt là N , Mt, Q,
+                     Dữ liệu vào  từ file văn  bản DAYDEN.INP:
+                      •ễDòng                                                           h iK.
+                    u y 1 ≤ Q ≤ 105 ; 0 ≤ K ≤ N );                              d  e
+              N  g
+        i ế u         • Dòng  thứ  hai gồm  M   số nguyên  dương X i mô tả tham số  của lệnh thứ i (1 ≤ Xi ≤ N );
+                                                                                                                                 iếu
+      H                                                                                                                        H
+                                                                                      ​                                           ​
+
+
+
+
+                      • Dòng thứ ba gồm Q số nguyên dương Pi mô tả câu hỏi thứ i (1 ≤ Pi ≤ N ).
+    g                                                                                                                        g
+un                   Kết quả ghi ra file văn bản DAYDEN.OUT: Gồm Q dòng, dòng thứ i là câu trả lời cho câu hỏi un
+                                                                                  ​                                      ​
+
+
+
+
+              thứ i. Nếu bóng đèn tại vị trí Pi đang có màu vàng thì ghi ra ký tự "V ", ngược lại ghi ra ký tự "D ".  · Tr
+                                                   V
+                                               5D                                                                om
+                                                        ​
+
+
+
+
+                     Ví dụ:
+                      DAYDEN.INP -W DAYDEN.OUT                                                            GIẢI THÍCHoc
+                                                                                                                                      .c
+                               P FD D                                                                             i
+                                                                                          - Sau lần gọi mã lệnh thứ c hh các bóng trong
+                                                                                                                     nhất,
+                            ·F
+                  7 2 4 1
+                          n                                                                                   th, D, D, D, V , V , V ;
+                                                                                          dây đèn có màu là:i.V
+                  3 5
+                  2 7uy ễ
+                       4 5
+                                    V
+                                    V
+                                                                                                          h
+                                                                                                         t lệnh thứ hai, các bóng trong
+                                                                                          - Sau lần gọiemã
+                  N g               D
+                                                                                                    d
+                                                                                          dây đèn có màu là: V , D, D, V , D, D, V ;
+          i ế u                                                                                                                                                 i ế u
+    g   H               Ràng buộc:
+                                                                                                                                                          g   H
+un                       • Có 60% số test ứng với 60% số điểm của bài thoả mãn: N , M , Q ≤ 103 ;
+                                                                                                                                                       un
+                         • 20% số test khác ứng với 20% số điểm của bài thoả mãn: N , M ≤ 105 ;                                                 ·   Tr
+                                                    V 20% số điểm của bài không có ràng buộc gì thêm.
+                         • 20% số test còn lại ứngDvới
+                                                      5                                                                               .com
+                                           D  -W                                                                              ho
+                                                                                                                                 c
+                                     F                                                                                       h
+                                  FP                                                                                 h ic                  Trang 2/4
+                             n·                                                                                 i. t
+u                                                                                                                                                                             ru
+                                       Tải bởi Trung Hiếu Nguyễn (te•••@gmail.com) lúc 13:46 30/12/2026
+                                                                V                                                                                                        ·T
+                                                       5D
+                                       Nguồn: dethi.thichhoc.com · Mã tải FPFD-W5DV · Chỉ dùng cá nhân, không đăng lại.
+
+                                                                                                                                                             o      m
+                                            -     W                                                                                               o      c.c
+                                         FD                                                                                              ich
+                                                                                                                                             h
+                             ·
+              Bài IV. Trò chơi  FP (3,0 điểm)
+                                                                                          . th 1 2 3 4 5
+                    Cho n một bảng vuông kích thước N × N , N là số lẻ. Các hànghicủa
+                      yễ đánh số từ 1 tới N , từ trên xuống dưới; các cột củadbảng
+              bảng uđược                                                            e t được 1 1 2 3 4 5
+            u Ng số từ 1 tới N , từ trái sang phải. Ban đầu, các số từ 1 đến N 2 được ghi 2 6 7 8 9 10
+              đánh                                                                                                                 u
+        i ế                                                                                                                    i ế
+    g H bảng vuông sẽ có dạng như Hình 1.                                                                                  gH
+              vào  bảng  này   lần  lượt từ trái sang phải, từ trên xuống dưới. Khi N = 5 thì
+                                                                                               3 11 12 13 14 15
+u n                                                                                            4 16 17 18 19 20 ru
+                                                                                                                         n
+                    Luật chơi: Có Q lượt chơi, mỗi lượt chơi quản trò sẽ cấp cho người
+                                                     V                                                           · 25T
+              chơi thông tin là ba số nguyên PD, X, Y (1 ≤ P ≤ N ; 1 ≤ X, Y ≤ N ). Người
+                                                 5
+                                                                      2                        5 21   22  23
+                                                                                                            o m
+                                                                                                              24
+
+              chơi cần đưa số nguyên PW        đến vị trí hàng X cột Y với số lần dịch bảng               c
+                                                                                                         . 1
+                                                                                                       cHình
+              nhỏ nhất bằng cáchFsau:  D  -                                                       h  o
+                    - Dịch cácFsố  Ptrên hàng chứa số P sang phải hoặc sang trái một ô theohvòng
+                                                                                              i ch tròn cho đến khi số
+                        ễ ncột· Y ;                                                    h i.t
+                                                                                    etvòng tròn cho đến khi số P nằm
+              P nằm trên
+                 g u- yDịch các số trên cột Y lên trên hoặc xuống dưới một ô theod
+            u N hàng X ;
+                                                                                                                               iếu
+              trên
+      H i ế         - Mỗi thao tác dịch hàng hoặc cột như trên được tính là một lần dịch bảng. Bảng đầu tiên của             H
+    g                                                                                                                      g
+un            lượt chơi sau chính là bảng kết thúc của lượt chơi trước.
+                                                                                                                       u n
+                                                                                                                 ·
+                    Ví dụ: Xét bảng vuông 5 × 5, cần dịch số 17 trên bảng ban đầu đến vị trí hàng 2 cột 5. Để số lầnTr
+                                                     V 2.
+                                                   DHình                                                      m
+                                                                                                                                                      .co
+              dịch bảng nhỏ nhất thực hiện như
+                                                5
+               Bảng ban đầu - Lượt 1
+                                            - W
+                                            Lần 1 - Dịch sang trái       Lần 2 - Dịch sang trái         Lần 3 - Dịch lên trên
+                                                                                                                                                    cLần 4 - Dịch lên trên
+                                                                                                                                                  o1 2 3 4 15
+                                         FD                                                                                              h       h
+                1   2   3    4   5        1  2 3  4 5                     1   2     3      4   5        1        2        3        4     10
+
+                6   7   8
+                           ·
+                             9
+                                 FP
+                                 10          6    7    8   9    10        6   7     8      9   10       6        7        8
+                                                                                                                                   hi15c
+                                                                                                                                   9                 6    7    8    9    17
+
+               11 12 13 n                                                                               11 12 13i.t14 17
+                      ễ                                                                                      th
+                         14 15              11   12   13   14   15       11   12    13   14    15                                                    11   12   13   14   25
+
+                  17 y18 19 20
+               16 u                                                                                     18 e
+                g                           17   18   19   20   16       18   19    20   16    17
+                                                                                                        d   19 20 16 25                              18   19   20   16   5
+
+
+            u N21 22 23 24 25               21   22   23   24   25       21   22    23   24    25       21       22       23       24        5       21   22   23   24   10
+                                                                                                                                                                                             u
+    g   Hiế                                                                       Hình 2                                                                                               H i ế
+un                  Yêu cầu: Cho thông tin của Q lượt chơi. Hãy lập trình đưa ra số lần dịch bảng nhỏ nhất tìm ung
+              được tương ứng với mỗi lượt.                                                                    · Tr
+                                                 V
+                                               DTROCHOI.INP:                                               m
+                    Dữ liệu vào từ file văn bản
+                                            5                                                          c o
+                     • Dòng đầu tiên chứa
+                                       - Whai số nguyên dương N , Q (1 ≤ N < 30000; 1 ≤ Q 2≤ 2000)
+                                                                                                o c; .
+                     • Q dòng sau, FDmỗi dòng chứa ba số nguyên dương P , X, Y (1 ≤ P ≤ iNch; 1h≤ X, Y ≤ N ) mô tả
+                       thông FtinPcủa một lượt chơi.
+                         n · ghi ra file văn bản TROCHOI.OUT: Gồm Q dòng,thdòng
+                    Kếtễquả                                                        i.ththứ i tương ứng là số lần
+                 g
+              dịch uy nhỏ nhất tìm được trong lượt chơi thứ i.
+                   bảng                                                    d  e
+        iế  u N Ví dụ:                                                                                                                                                                 iế   u
+    g H         TROCHOI.INP TROCHOI.OUT                           GIẢI THÍCH
+                                                                                                                                                                                   g H
+un              5 3         4           - Lượt chơi đầu tiên được mô tả bởi Hình 2;                            r un
+                                        - Lượt chơi thứ hai thực hiện 2 lần dịch bảng như sau: · T
+                17 2 5      2        V
+                5 4 2       4     5D       Bảng ban đầu - Lượt 2 Lần 1 - Dịch sang phải
+                                                                                                 . c  om
+                                                                                        Lần 2 - Dịch sang phải
+
+                              - W                                                         o   c
+                18 1 1
+                                            D                                                                         hh6 7 8 9 17
+                                            1   2   3     4  15  1    2     3   4   15  1    2     3   4   15
+
+                                    F
+                                 FP                                                                               i c
+                                                                         6    7     8    9     17   6        7        8        9        17
+
+                            ·                                                                       11 12 13 14th
+                        ễ n                                              11   12 13      14    25
+                                                                                                           h i. 25 11 12 13 14 25
+                    y                                                                               5 18 t19 20 16
+                 gu
+                                                                         18   19 20      16    5
+                                                                                                      d e              16 5 18 19 20
+
+
+             u N                                                         21   22 23      24    10   21 22 23 24 10     21 22 23 24 10
+                                                                                                                                                                                             u
+        Hi ế                                                           - Lượt chơi thứ ba thực hiện 2 lần dịch hàng 4 sang trái và 2                                                   H i ế
+   g                                                                                                                                                                               g
+un                                                                                                                                                                          un
+                                                                       lần dịch cột 1 xuống dưới.
+
+                    Ràng buộc:                                                                            ·                                                              Tr
+                                               V
+                     • Có 40% số test ứng vớiD40% số điểm của bài thoả mãn: N < 100; Q ≤ 100;          m
+                                        W
+                                          5với 40% số điểm của bài thoả mãn:
+                                                                                               c   .co
+                                   D-lại ứng với 20% số điểm không có ràng buộc gì thêm. hho
+                     • 40% số test khác ứng                                  N  < 1500; Q ≤ 1500 ;
+                     • 20% số testFcòn
+                            FP                                                        ic
+                                                                                                                           i.th
+                                                                                                     Trang 3/4
+                            n·
+u                                                                                                                                                ru
+                                   Tải bởi Trung Hiếu Nguyễn (te•••@gmail.com) lúc 13:46 30/12/2026
+                                                         V                                                                                  ·T
+                                                     5D
+                                   Nguồn: dethi.thichhoc.com · Mã tải FPFD-W5DV · Chỉ dùng cá nhân, không đăng lại.
+
+                                                                                                                                  o   m
+                                        -     W                                                                             o c.c
+                                     FD                                                                               ich
+                                                                                                                          h
+                            ·
+              Bài V. Mua hàng FP(3,0 điểm)                                              . t1hđến M . Ở chợ có N quầy
+                    An đinmua M sản phẩm khác nhau, các sản phẩm được đánh sốhtừ      i
+              hàng u yễthành hàng ngang được đánh số từ 1 đến N , từ trái sang d e t
+              Ngsản phẩm duy nhất là Ai (1 ≤ Ai ≤ M ) và với mỗi sản phẩm trong M sản phẩm luôn tồn tại ít nhất
+                    xếp                                                           phải. Quầy hàng thứ i chỉ bán một
+
+        i ế u loại                               ​         ​
+
+
+
+
+                                                                                                                                i ế u
+    g H Thời gian để di chuyển giữa hai quầy hàng liền kề là 1 phút.                                                         gH
+              một  quầy  hàng bán  sản phẩm   loại đó. Thời gian để An mua  sản phẩm  tại   quầy hàng thứ i là T i phút.
+  n                                                                                                                        n
+                                                                                                                                        ​
+
+
+
+
+u                                                                                                                      ru
+                                                                                                                     T
+                                                   V thứ tự 1, 2, 3, … , M . Có thể bắt đầu từ một quầy hàngmbất· kì
+                    Yêu cầu: Tìm cách mua hàng sao cho:
+                    - Mua đủ M sản phẩm theo    D  đúng
+              bán sản phẩm 1;             W
+                                             5
+                                                                                                      c  .co
+                                     từ -
+                    - Thời gian tính D  lúc bắt đầu mua sản phẩm 1 đến khi mua xong sản phẩm h     Molà nhỏ nhất;
+                                   F                                                             h
+                              FPtừ file văn bản MUAHANG.INP:
+                    Dữ liệu vào
+                            ·                                                             t h ic
+                          n đầu tiên gồm hai số nguyên dương N , M (1 ≤ M ≤ N t≤h10i. );
+                      • Dòng
+                        ễ
+                                                                                         5
+
+                     y
+                   u • Dòng thứ hai gồm N số nguyên dương A1 , A2 , … , ANd(1e≤ Ai ≤ M ; 1 ≤ i ≤ N ). Dữ liệu đảm
+              N  g                                                                 ​       ​       ​          ​
+
+
+
+
+        i ế u           bảo các số từ 1 đến M xuất hiện ít nhất một lần;
+                                                                                                                                iếu
+    g H               • Dòng thứ ba gồm N số nguyên dương T1 , T2 , … , TN (1 ≤ Ti ≤ 109 ; 1 ≤ i ≤ N ).                       H
+                    Kết quả ghi ra file văn bản MUAHANG.OUT: Một số nguyên duy nhất là số phút nhỏ nhất để ng
+                                                                               ​       ​       ​         ​
+
+
+
+
+un                                                                                                                       u
+              An mua M sản phẩm theo yêu cầu đề bài.
+                                                                                                                   · Tr
+                    Ví dụ:                      DV   5                                                         m
+                                                                                                                                co
+                                                                                                GIẢI THÍCH c.
+                   MUAHANG.INP
+                                  D -W
+                                     MUAHANG.OUT
+                                                                                                               honhất là:
+                  5 2
+                               P F 11                                         Cách mua sao cho tổng số phúthnhỏ
+                                                                                                           ic thứ 3 mất 6 phút;
+                  1 2 1 1 2· F                                                - Mua sản phẩm 1 ở quầy
+                                                                                                     . t h
+                                                                                                         hàng
+                       ễn8 3
+                  5 10y6                                                                        t hi hàng thứ 5 mất 2 phút;
+                                                                              - Di chuyển sang quầy
+                g   u                                                         - Mua sản phẩmde2 ở quầy hàng thứ 5 mất 3 phút;
+             uN                                                               Tổng số phút là: 6 + 2 + 3 = 11.                                                  u
+   g    Hiế          Ràng buộc:
+                                                                                                                                                      g   H i ế
+un                                                                                                                                                 un
+                                                                                                                                                Tr
+                      • Có 10% số test ứng với 10% số điểm của bài thoả mãn: M = 1;
+                                                                                                                                            ·
+                                              DV30% số điểm của bài thoả mãn: N ≤ 2000;
+                      • 30% số test khác ứng với 30% số điểm của bài thoả mãn: M = N ;
+                      • 30% số test khác ứng5với
+                                                                                                                                .com
+                                         Wứng với 30% số điểm không có ràng buộc gì thêm.
+                      • 30% số test còn-lại                                                                                 c
+                                     F  D                                                                               hho
+                              ·   FP                                                                            t h ic
+                                                                                                             i.
+                                                          ---------------HẾT ---------------
+                         n                                                                   h
+                      yễ                                                                  et
+                   gu
+                                                     Giám thị coi thi không giải thích gì thêm.
+                                                                                                   d
+        iế   uN                                                                                                                                           iế   u
+    g H                                                                                                                                               g H
+un                                                                                                                                                r un
+                                                                                                                                            ·   T
+                                                        V
+                                                     5D                                                                         .com
+                                           W                                                                                  c
+                                     F  D-                                                                            h  h  o
+                             ·    FP                                                                              hic
+                         ễ n                                                                              h  i.t
+                     uy                                                                            d   et
+              u   Ng                                                                                                                                            u
+        H i ế                                                                                                                                             H i ế
+    g                                                                                                                                                 g
+un                                                                                                                                                 un
+                                                                                                                                            ·   Tr
+                                                        V
+                                                     5D                                                                         .com
+                                          - W                                                                               c
+                                     F  D                                                                               hho
+                                 P                                                                                  ic
+                          n   ·F                                                                             i. t h                  Trang 4/4
+

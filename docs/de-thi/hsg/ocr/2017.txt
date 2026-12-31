@@ -1,0 +1,108 @@
+===== PAGE img/2017-1.png =====
+22:56 21/12/26 Đề THCS 2017 DD - VNO.: VNOI Online Judge
+#Xxp
+tan ` # sấ
+A BS S$ệg Xin chào, Nguyễn Trung Hiếu.
+Đề THCS 2017 DD
+@ Thông tin |: Bảng xếp hạng lút Các bài nộp
+8 Trường THPT Chuyên Chu Văn An, Hà Nội
+@ c2-17 Bài 1. Đếm số
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Câu 1: Đêm sô (6 điểm) Tên tệp chương trình: CAU1.*
+
+Cho hai số nguyên dương n và k, với 1 <k< n.
+
+Yêu cầu: Đêm xem trong các số nguyên từ 1 đến n có bao nhiêu số có đúng k ước số nguyên dương khác
+
+nhau.
+
+Dữ liệu: Vào từ tệp văn bản CAU L.INP: Hai số nguyên dương n và k (1 <k< n < 10).
+
+Kết quả: Ghi ra tệp văn bản CAU1.OUT: Số lượng các số có đúng k ước số nguyên dương khác nhau.
+
+Ví dụ:
+
+S4 2 Trong các số từ ! đến 8, hai số 6, 8 có 4 ước nguyên dương khác
+nhau: Sô 6 có 4 ước là 1, 2, 3, 6; sô § có 4 ước là 1, 2, 4, §.
+® c2-17 Bài 2. Siêu thị
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+đới Bảhd›Á*šp?hang |
+https://oj.vnoi.info/contest/cvahn_ decs2017_ dd/all 1/3
+===== PAGE img/2017-2.png =====
+22:56 21/12/26 Đề THCS 2017 DD - VNO.: VNOI Online Judge
+— tp - "
+— ". )@ é S$ệg Xin chào, Nguyễn Trung Hiếu.
+sản phâm, nêu p > k thì không phải thanh toán tiên cho một sản phâm có giá tiên nhỏ nhât. Ví dụ: Với
+k=2, khi mua 3 sản phẩm có giá lân lượt là 250, 1000, 200, khách hàng không phải thanh toán tiên cho
+sản phẩm có giá 200 và chỉ phải trả tông sô tiên là 1250.
+Một khách hàng cân mua n sản phẩm ở siêu thị và biết sản phẩm thứ ¡ (2 < ¡ <z) có giá tiên là a. Khách
+hàng có thê thực hiện mua n sản phẩm thành nhiều lân đề được hưởng ưu đãi của siêu thị một cách có lợi
+nhất.
+Yêu cầu: Tìm tông số tiền ít nhất mà khách hàng phải trả khi mua đủ n sản phẩm.
+Đữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng đâu chứa hai số nguyên n và k (1 <n < 103, 2<k< 102) ;
+- Dòng sau chứa n số nguyên dương a¡ (1 <ï < z), mỗi số không vượt quá 105.
+Kết quä: Ghi ra tệp văn bản CAU2.OUT: Tổng số tiền ít nhất mà khách hàng phải trả.
+Ví dụ:
+52 3350 Khách hàng sẽ mua 5 sản phẩm thành 3 lân:
+250 1000 100 3000 200 - Lần I1 mua 2 sản phẩm 2, 4: số tiền phải trả là 3000;
+~ Lân 2 mua 2 sản phẩm I, 5: số tiền phải trả là 250;
+~ Lân 3 mua 1 sản phẩm 3: số tiền phải trả là 100.
+THỊ Ê
+Nẻ ..AZ + ^
+c2-17 Bài 3. Biến đối xâu »s›:›¡
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 3: Biến đỗi xâu kí tự (5 điểm) Tên tệp chương trình: CAU3.*
+Cho n xâu kí tự sị, s›,.... sạ và một xâu mẫu s có cùng độ dài d chỉ gồm các chữ cái thường tiếng Anh.
+Một phép biến đôi xâu (, j. k) thực hiện đổi chỗ kí tự thứ k của hai xâu sị và s; /¡ <¡ <j <n, 1<k<4).
+Yêu câu: Tìm số lượng ít nhất các phép biến đôi xâu cần thực hiện trên n xâu sị, sa, .... sa để nhận được
+Xâu mâu §.
+Đữ liệu: Vào từ tệp văn bản CAU3.INP:
+- Dòng đâu chứa số nguyên n (2 <n < 100);
+~ Trong n dòng tiếp theo, dòng thứ ¡ (7 < ï <) chứa xâu s¡ gôm d chữ cái thường tiếng Anh (2 <đ < 100);
+~ Dòng cuối chứa xâu mẫu s gồm d chữ cái thường tiếng Anh.
+Kết quả: Ghi ra tệp văn bản CAU3.OUT: Số lượng ít nhất các phép biến đôi xâu cân thực hiện. Trong
+trường hợp không có phương án tiền hành các phép biên đôi xâu trên n xâu sị. s¿. .... sạ đề nhận được xâu
+mẫu s thì ghi số -1.
+Ví dụ:
+3 3 - Thực hiện phép biến đôi xâu (1, 3, 2): đôi chỗ kí tự thứ 2 của
+abc xâu 1 và 3 nhận được xâu s¡= 'ac€', ss = 'bba';
+cao - Thực hiện phép biến đổi xâu (1, 2, 3): đôi chỗ Kí tự thứ 3 của
+bca xâu I và 2 nhận được xâu s¡= 'acb' chính là xâu mâu s đã cho.
+acb
+® c2-17 Bài 4. Xây dựng
+đường băng l 7 ngàøi Báhd@pöang
+https://oj.vnoi.info/contest/cvahn_ decs2017_ dd/all 2/3
+===== PAGE img/2017-3.png =====
+22:56 21/12/26 Đề THCS 2017 DD - VNO.: VNOI Online Judge
+— “XP. - x
+— A )@ é LẺ Xin chào, Nguyễn Trung Hiếu.
+Điểm: 4
+Câu 4: Xây dựng đường băng (2 điểm) Tên tệp chương trình: CAU4.*
+Thành phố Anpha dự định xây dựng sân bay trên một vùng đất mô tả bởi bản đồ hình chữ nhật được chia
+thành lưới các ô vuông gồm m hàng, n cột. Mỗi ô trên bản đồ chứa một số nguyên (đơn vị mét) là độ cao
+(so với mực nước biển) của một ô đất ngoài thực địa. Thành phố dự định thiết kế một đường băng cho sân
+bay năm trọn vẹn trong bản đô này. Đề làm đường băng cân phải san phẳng một dãy các ô liên nhau tạo
+thành hình chữ nhật có chiêu dài > đ ô, chiêu rộng > r ô và độ cao của môi ô là h mét. Chi phí để san
+phẳng các ô trên đường băng này bằng tông độ chênh lệch giữa độ cao mỗi ô đã chọn so với h.
+Yêu câu: Xác định chỉ phí nhỏ nhất để san phẳng các ô được chọn xây dựng đường băng.
+.Đữ liệu: Vào từ tệp văn bản CAU4.INP:
+- Dòng đâu chứa hai số nguyên m, n (2 < ím, n < 500);
+- Dòng thứ hai chứa ba số nguyên d, r, h (1 <z < đ<300, 1 <h< 10%):
+- Trong m dòng tiếp theo, dòng thứ ¡ chứa n số nguyên mô tả độ cao các ô trong hàng thứ ¡ của bản đỏ,
+mỗi số có giá trị tuyệt đối không vượt quá 101,
+Kết quả: Ghi ra tệp văn bản CAU4.OUT: Chỉ phí nhỏ nhất để san phẳng các ô đã chọn. Trong trường
+hợp không có phương án xây dựng đường băng thì ghi sô - 1.
+Ví dụ:
+56 3 Tọa độ các ô cân san phẳng đề xây dựng đường băng có chỉ phí
+422 nhỏ nhât gôm: (2.3). (2,4), (3.3). (3.4). (4.3). (4.4). (5.3). (5.4).
+342433 342433
+453358 452253
+143254 143254
+342153 342153
+342315 342315
+dựa trên nần tảng DMOJ | theo dõi VNOI trên Github và Facebook
+https://oj.vnoi.info/contest/cvahn_ decs2017_ dd/all 3/3

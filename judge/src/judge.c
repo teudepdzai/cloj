@@ -52,7 +52,7 @@
 #define STD_F_LIM (STD_MB<<5)
 #define STD_M_LIM (STD_MB<<7)
 #define BUFFER_SIZE 4096
-#define RECORD_SIZE 256
+#define RECORD_SIZE 2048
 
 #ifdef __i386
 #define REG_SYSCALL orig_eax
@@ -109,6 +109,11 @@ static char record_call = 0;
 static int use_ptrace = 1;
 static int compile_chroot = 1;
 static int subtask_cnt = 0;
+
+/* File I/O (theo kieu de thi HSG): doc ten tep tu data/<pid>/fileio.conf */
+static char fileio_input[256] = "";
+static char fileio_output[256] = "";
+static int fileio_enabled = 0;
 
 static const char * tbname = "solution";
 //static int sleep_tmp;
@@ -567,6 +572,67 @@ char *escape(char s[], char t[])
     return s;
 }
 
+static int valid_fileio_name(const char *s)
+{
+    size_t i, n;
+    if (s == NULL)
+        return 0;
+    n = strlen(s);
+    if (n == 0 || n > 200)
+        return 0;
+    for (i = 0; i < n; i++) {
+        unsigned char c = (unsigned char)s[i];
+        if (!(isalnum(c) || c == '.' || c == '_' || c == '-'))
+            return 0;
+    }
+    if (!strcmp(s, ".") || !strcmp(s, ".."))
+        return 0;
+    /* khong cho trung cac tep thu muc lam viec ma judge dang dung */
+    if (!strcmp(s, "data.in") || !strcmp(s, "user.out") || !strcmp(s, "error.out") ||
+        !strcmp(s, "Main") || !strcmp(s, "Main.py") || !strcmp(s, "Main.java") ||
+        !strcmp(s, "ce.txt") || !strcmp(s, "java.policy") || !strcmp(s, "std_out.txt"))
+        return 0;
+    return 1;
+}
+
+static void load_fileio_config(int p_id)
+{
+    char path[BUFFER_SIZE];
+    char line[512];
+    FILE *fp;
+
+    fileio_enabled = 0;
+    fileio_input[0] = '\0';
+    fileio_output[0] = '\0';
+
+    snprintf(path, sizeof(path), "%sdata/%d/fileio.conf", oj_home, p_id);
+    fp = fopen(path, "r");
+    if (fp == NULL)
+        return;
+    while (fgets(line, sizeof(line), fp)) {
+        char *p = line;
+        char *end;
+        while (*p && isspace((unsigned char)*p))
+            p++;
+        end = p + strlen(p);
+        while (end > p && isspace((unsigned char)end[-1]))
+            *--end = '\0';
+        if (strncmp(p, "input=", 6) == 0 && valid_fileio_name(p + 6)) {
+            strncpy(fileio_input, p + 6, sizeof(fileio_input) - 1);
+            fileio_input[sizeof(fileio_input) - 1] = '\0';
+        } else if (strncmp(p, "output=", 7) == 0 && valid_fileio_name(p + 7)) {
+            strncpy(fileio_output, p + 7, sizeof(fileio_output) - 1);
+            fileio_output[sizeof(fileio_output) - 1] = '\0';
+        }
+    }
+    fclose(fp);
+    if (fileio_input[0] && fileio_output[0])
+        fileio_enabled = 1;
+    if (DEBUG)
+        printf("fileio p_id=%d enabled=%d input=%s output=%s\n",
+               p_id, fileio_enabled, fileio_input, fileio_output);
+}
+
 int prepare_files(char * filename, char * infile, int p_id,
                    char * work_dir, char * outfile, char * userfile,
                    int runner_id)
@@ -588,7 +654,19 @@ int prepare_files(char * filename, char * infile, int p_id,
             res = 1;
         }
     }
-    sprintf(userfile, "%srun/%d/user.out", oj_home, runner_id);
+    if (fileio_enabled) {
+        char iopath[BUFFER_SIZE];
+        sprintf(iopath, "%s%s", work_dir, fileio_input);
+        if (res == 0)
+            res = execute_cmd("/bin/cp -f '%s' '%s'", infile, iopath);
+        if (res == 0)
+            execute_cmd("/bin/chmod 644 '%s'", iopath);
+        sprintf(userfile, "%s%s", work_dir, fileio_output);
+        /* xoa ket qua cua test truoc de khong bi doc lay */
+        unlink(userfile);
+    } else {
+        sprintf(userfile, "%srun/%d/user.out", oj_home, runner_id);
+    }
     return res;
 }
 
@@ -618,6 +696,7 @@ void record_data(problem_struct problem,
                  char * infile, char * outfile, char * userfile)
 {
     const int rsize = 200; 
+    const int rsize_log = 1024;
     const char * omit_str = "...";
     int tmp_size;
     FILE * fp = NULL;
@@ -627,8 +706,8 @@ void record_data(problem_struct problem,
         fp = fopen("error.out", "r");
     }
     if (fp != NULL) {
-        tmp_size = read_file(verdict_res->checker_log, rsize, fp);
-        if (tmp_size >= rsize) {
+        tmp_size = read_file(verdict_res->checker_log, rsize_log, fp);
+        if (tmp_size >= rsize_log) {
             strcat(verdict_res->checker_log, omit_str);
         }
         fclose(fp);
@@ -727,6 +806,15 @@ void run_solution(problem_struct problem, int lang, char * work_dir,
         setrlimit(RLIMIT_AS, &LIM);
 
     // run solution
+    if (lang == LANG_PYTHON3) {
+        // Dung sitecustomize rieng de tat apport hook tren Ubuntu:
+        // apport import rat nhieu module va goi epoll_create1 khi co exception,
+        // khien judge bao "A not allowed system call" thay vi traceback that.
+        char py_path[BUFFER_SIZE];
+        snprintf(py_path, sizeof(py_path), "%setc/python", oj_home);
+        setenv("PYTHONPATH", py_path, 1);
+        setenv("PYTHONDONTWRITEBYTECODE", "1", 1);
+    }
     execvp(languages[lang].run_cmd[0],
            (char * const *) languages[lang].run_cmd);
 
@@ -843,6 +931,10 @@ void judge_solution(problem_struct problem,
         verdict_res->verdict = OJ_TL;
     if (verdict_res->memory > mem_lmt * STD_MB)
         verdict_res->verdict = OJ_ML;
+    // bai dung file I/O nhung khong tao ra tep ket qua => WA (khong phai RE)
+    if (verdict_res->verdict == OJ_AC && fileio_enabled &&
+        access(userfile, R_OK) != 0)
+        verdict_res->verdict = OJ_WA;
     // compare
     if (verdict_res->verdict == OJ_AC) {
         if (problem.isspj) {
@@ -892,7 +984,7 @@ void watch_solution(problem_struct problem,
     for (;;) {
         // check the usage
         wait4(pidApp, &status, __WALL, &ruse);
-        if(first_run){ // 
+        if(first_run){ // exec trap ban dau: bat option roi chay tiep, khong kiem tra syscall
             ptrace(PTRACE_SETOPTIONS, pidApp, NULL, PTRACE_O_TRACESYSGOOD 
                    | PTRACE_O_TRACEEXIT 
                 //    |PTRACE_O_EXITKILL 
@@ -900,6 +992,9 @@ void watch_solution(problem_struct problem,
                 //  |PTRACE_O_TRACEFORK 
                 //  |PTRACE_O_TRACEVFORK
             );
+            ptrace(PTRACE_SYSCALL, pidApp, NULL, NULL);
+            first_run = false;
+            continue;
         }
         if (verdict_res->memory < getpagesize() * ruse.ru_minflt)
             verdict_res->memory = getpagesize() * ruse.ru_minflt;
@@ -913,8 +1008,13 @@ void watch_solution(problem_struct problem,
             break;
         }
         //sig = status >> 8;/*status >> 8 EXITCODE*/
-        if (WIFEXITED(status))
+        if (WIFEXITED(status)) {
+            verdict_res->exit_code = WEXITSTATUS(status);
+            if (verdict_res->exit_code != 0 && verdict_res->verdict == OJ_AC) {
+                verdict_res->verdict = OJ_RE;
+            }
             break;
+        }
         if ((lang == LANG_C || lang == LANG_CPP) && get_file_size("error.out") && !oi_mode) {
             verdict_res->verdict = OJ_RE;
             ptrace(PTRACE_KILL, pidApp, NULL, NULL);
@@ -925,6 +1025,15 @@ void watch_solution(problem_struct problem,
             verdict_res->verdict = OJ_OL;
             ptrace(PTRACE_KILL, pidApp, NULL, NULL);
             break;
+        }
+
+        // PTRACE_EVENT_* stop (vd PTRACE_EVENT_EXIT): khong phai syscall-stop.
+        // Tai day orig_rax co the la -1 (% 512 = 511), tung bi bao nham la
+        // "not allowed system call" / RE thay vi TLE khi tien trinh bi
+        // RLIMIT_CPU (SIGKILL) ket thuc.
+        if (WIFSTOPPED(status) && (status >> 16) != 0) {
+            ptrace(PTRACE_SYSCALL, pidApp, NULL, NULL);
+            continue;
         }
 
         exitcode = WEXITSTATUS(status);
@@ -1001,6 +1110,13 @@ void watch_solution(problem_struct problem,
         // WIFSTOPPED: return true if the process is paused or stopped while
         // ptrace is watching on it
         // WSTOPSIG: get the signal if it was stopped by signal
+        // Voi PTRACE_O_TRACESYSGOOD, chi syscall-stop moi co WSTOPSIG = SIGTRAP|0x80.
+        // Cac stop khac (tin hieu thuc su) thi chuyen tin hieu cho tien trinh,
+        // khong duoc doc reg.REG_SYSCALL o day.
+        if (WSTOPSIG(status) != (SIGTRAP | 0x80)) {
+            ptrace(PTRACE_SYSCALL, pidApp, NULL, WSTOPSIG(status));
+            continue;
+        }
 
         // check the system calls
         ptrace(PTRACE_GETREGS, pidApp, NULL, &reg);
@@ -1311,6 +1427,7 @@ int main(int argc, char** argv)
     }
     chdir(work_dir);
     get_solution_info(solution_id, &problem_id, &lang);
+    load_fileio_config(problem_id);
 
     //get the limit
     problem = get_problem_info(problem_id);
@@ -1417,10 +1534,6 @@ int main(int argc, char** argv)
     cJSON * cases_array = NULL;
     cJSON_AddItemToObject(judge_json_object, "subtasks", subtask_json_array);
 
-    if (oi_mode) {
-        test_total_count = 0; //OI 模式下的测试总数，根据实际测试点数据来计算
-    }
-
     subtask_struct * subtask_node = subtask_list;
     int test_result_rec[OJ_NT + 1]; // 记录各个测试点的通过结果的数量
     memset(test_result_rec, 0, sizeof(test_result_rec));
@@ -1449,10 +1562,7 @@ int main(int argc, char** argv)
             }
             cJSON * case_json_object = create_case_object(verdict_res);
             cJSON_AddItemToArray(cases_array, case_json_object);
-            if (oi_mode) {
-                test_total_count++;
-            }
-            
+
             if (!oi_mode && run_result != OJ_AC && run_result != OJ_PE) {
                 break;
             }

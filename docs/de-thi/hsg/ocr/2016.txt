@@ -1,0 +1,101 @@
+===== PAGE img/2016-1.png =====
+21:15 29/12/26 Đề THCS 2016 - VNO.J: VNOI Online Judge
+“Xi
+A © E8 24 BỦ
+Đề THCS 2016
+@ Thông tin |: Bảng xếp hạng lút Các bài nộp
+8 Trường THPT Chuyên Chu Văn An, Hà Nội
+c2-16 Bài †
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Câu 1: Tích lấy dư (6 điểm) Tên tệp chương trình: CAU1.*
+Cho ba số nguyên dương a, b, c.
+Yêm cầu: Tìm số đư của phép chia tích các số nguyên trong đoạn [a..b] cho số c.
+Dữ liệu: Vào từ tệp văn bản CAU1.INP chứa ba số a, b, c (1 <a< b< 10%, 1< c< 109).
+Kết quã: Ghi ra tệp văn bản CAU1.OUT số dư tìm được.
+Ví dụ:
+CAUI.INP CAU1.OUT Giải thích
+MIET Ta có: 5#6*7*8*9*10 mod 11 = 5
+2-16 Bài 2
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 2: Điểm thưởng (5 điểm) Tên tập chương trình: CAU2.*
+Trong cuộc thi Tin học trẻ, mỗi thí sinh phải trả lời n câu hỏi. Đề tăng tính hấp dẫn của cuộc thi, ban tô
+chức quyêt định đưa ra n sô điêm thưởng đi, 82,..., Ba. Theo thê lệ của cuộc thị, thí sinh trả lời đúng k
+câu hỏi (1 <k<n) sẽ nhận được số điêm thưởng băng số lớn nhât trong các số ai, ã2,...., âk.
+Yêu cầu: Xác định số điểm thưởng của thí sinh tương ứng với mỗi giá trị k từ 1 đến n.
+Dữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng đầu chứa số nguyên đương n không vượt quá 30000;
+- Dòng thứ hai chứa n số nguyên dương ai, a2, ..., an, mỗi số không vượt quá 103.
+Kắt quả: Ghi ra tệp văn bản CAU2.OUT một đòng gồm n số là điểm thưởng cho thí sinh trả lời đúng
+lân lượt I, 2, ..., n câu hỏi.
+Vĩ dụ:
+CAU2.INP CAU2.OUT Giải thích
+3 667 Thí sinh trả lời đúng 1 câu sẽ nhận điêm thưởng là 6; trả
+617 lời đúng 2 câu sẽ nhận điêm thưởng là 6, trả lời đúng 3
+câu sẽ nhận điêm thưởng là 7.
+đới Bảhd›xếp?Bàng
+https://oj.vnoi.info/contest/cvahn_ c216/all 1/3
+===== PAGE img/2016-2.png =====
+21:15 29/12/26 Đề THCS 2016 - VNO.J: VNOI Online Judge
+“Xi
+A © E8 24 BỦ
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 3: Tìm xâu (5 điểm) Tên tệp chương trình: CAU3.*
+Cho trước xâu kí tự s độ đài n chỉ chứa các chữ cái tiếng Anh. Bắt đầu từ xâu s, thực hiện phép hoán vị
+vòng quanh các kí tự sẽ nhận được một dãy gôm m xâu khác nhau (m < n). Sau khi sắp xêp m xâu
+trong dãy nhận được theo thứ tự từ điên, xâu kí tự s ban đâu có vị trí thứ k.
+Ví dụ: Với s= "BCA' khi hoán vị vỏng quanh các kí tự nhận được 3 xâu khác nhau: 'BCA., 'CAP,,
+'ABC'. Sắp xêp theo thứ tự từ điên có dãy các xâu lần lượt là: 'ABC', 'BCA', 'CAB'; xâu s ban đầu đứng
+ở vị trí thứ k=2.
+Yêu cầu: Cho biết xâu x là một trong m xâu nhận được từ s bằng cách hoán vị vòng quanh các kí tự và
+vị trí k của xâu s. Xác định xâu s.
+Dữ liệu: Vào từ tệp văn bản CAU3.INP:
+- Dòng đầu chứa số nguyên đương k;
+- Dòng thứ hai chứa xâu x có độ dài n (K< n< 100).
+Kết quả: Ghi ra tệp văn bản CAU3.OUT xâu s tìm được. Trong trường hợp không xác định được s thì
+ghỉ số -l
+Ví đụ:
+CAU3.INP CAU3.OUT Giải thích
+2 BCA Từ xâu s = 'BCA' bằng cách hoán vị vòng
+ABC quanh các kí tự sẽ xuât hiện xâu 'ABC' và
+xâu s có sô thứ tự k = 2 khi sắp xêp các xâu
+nhận được theo thứ tự từ điên.
+2-16 Bài 4. Di chuyển câ
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 4
+đới Bảhd›xếp?Bàng |
+https://oj.vnoi.info/contest/cvahn_ c216/all 2/13
+===== PAGE img/2016-3.png =====
+21:15 29/12/26 Đề THCS 2016 - VNO.: VNOI Online Judge
+A BS Hồn Xin chào, Nguyễn Trung Hiếu.
+
+cột. Trong vườn có k loại cây khác nhau, đánh sô từ 1 đên k (k < 100). Môi ô của bản đô chứa duy
+nhât sô nguyên dương ¡ (¡ < k) nêu tại ô này có trông một cây loại ¡. hoặc số 0 nêu ô này không có cây.
+Chính quyền thành phố muốn chỉnh trang khu vườn cho đẹp hơn bằng cách giữ lại những hàng cây có
+ít nhât t cây liên nhau, thuộc cùng một loại cây, năm trên cùng một dòng hoặc cùng một cột. Những
+cây không thuộc hàng cây nào đó sẽ được di chuyên đến vị trí khác phù hợp hơn.
+Yêu cầu: Cho trước bản đồ vườn cây như trên, hãy đếm số lượng cây cần phải di chuyển.
+Dữ liệu: Vào từ tệp văn bản CAU4.INP:
+~ Dòng đầu chứa ba số nguyên dương m, n và t (1 < m, n, t< 100);
+~ Trong m dòng tiếp theo, mỗi dòng chứa n số tự nhiên mô tả bản đồ vườn bách thảo.
+Kết quả: Ghi ra tệp văn bản CAU4.OUT số lượng cây cần phải di chuyển.
+Ví dụ:
+
+S63 Những số gạch chân dưới đây biêu thị những cây
+
+133334 cân phải di chuyên:
+
+123204 133334
+
+322244 123204
+
+100240 322244
+
+123044 100240
+
+123044
+Số lượng cây phải di chuyển là 10.
+dựa trên nần tảng DMOJ | theo dõi VNOI trên Github và Faceboolc
+https://oj.vnoi.info/contest/cvahn_ c216/all 3/3

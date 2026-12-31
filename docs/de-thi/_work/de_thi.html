@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đề thi HSG TP Hà Nội – Môn Tin học – Kiểm tra lần 1</title>
+<style>
+:root {
+  --navy: #12263a;
+  --navy-2: #203b54;
+  --gold: #b5862b;
+  --gold-soft: #d9c08a;
+  --cream: #fbf8f1;
+  --slate: #556677;
+  --rule: #d4dde5;
+  --rule-soft: #e6ecf1;
+  --code-bg: #f2f5f8;
+  --ink: #1b2733;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e9edf1;
+  color: var(--ink);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11.9pt;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  padding: 12mm 16mm 19mm 16mm;
+  background: #ffffff;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+/* ---------- header trang 1 ---------- */
+.official-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+}
+.agency {
+  grid-column: 1 / 3;
+  justify-self: start;
+  text-align: center;
+  min-width: 77mm;
+}
+.agency-name {
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  color: var(--navy);
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--navy);
+  white-space: nowrap;
+}
+.official-badge {
+  justify-self: end;
+  border: 1.4px solid var(--navy);
+  color: var(--navy);
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 13px 3px 13px;
+  background: #ffffff;
+  white-space: nowrap;
+}
+.exam-title {
+  text-align: center;
+  margin-top: 4.2mm;
+}
+.exam-title .kthi {
+  font-size: 14.4pt;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  color: var(--navy);
+  line-height: 1.32;
+}
+.exam-title .mon {
+  font-size: 15.6pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 1px;
+  line-height: 1.3;
+}
+.exam-title .meta {
+  font-size: 10.4pt;
+  font-style: italic;
+  color: #273747;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.double-rule {
+  margin: 3.3mm 0 0 0;
+  height: 4px;
+  border-top: 2.2px solid var(--navy);
+  border-bottom: 0.8px solid var(--gold);
+}
+.candidate-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10mm;
+  margin-top: 3.5mm;
+  font-size: 10.6pt;
+  color: var(--ink);
+}
+.candidate-line .dots {
+  display: inline-block;
+  border-bottom: 1px dotted #5e6d7b;
+  height: 11px;
+  vertical-align: -2px;
+  margin-left: 4px;
+}
+/* ---------- bảng tóm tắt ---------- */
+.summary-wrap {
+  margin-top: 4mm;
+}
+.summary-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 8.8pt;
+  font-weight: 700;
+  letter-spacing: 0.85px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 2.4mm;
+}
+.summary-title::before {
+  content: "";
+  width: 14px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.8pt;
+  border: 0.7px solid var(--rule);
+}
+.summary-table th {
+  background: var(--navy);
+  color: #ffffff;
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.18px;
+  text-transform: uppercase;
+  padding: 4px 6px 3.5px 6px;
+  text-align: left;
+  border-right: 0.6px solid rgba(255,255,255,0.22);
+  white-space: nowrap;
+}
+.summary-table th:last-child { border-right: none; }
+.summary-table td {
+  padding: 3.2px 6px 3px 6px;
+  border-top: 0.6px solid var(--rule);
+  border-right: 0.5px solid var(--rule-soft);
+  vertical-align: middle;
+}
+.summary-table td:last-child { border-right: none; }
+.summary-table tbody tr:nth-child(even) { background: #f7f9fb; }
+.summary-table td.num { text-align: center; font-weight: 700; color: var(--navy); width: 10mm; }
+.summary-table td.title { font-weight: 700; color: var(--navy); }
+.summary-table td.file-cell { font-family: "Consolas", "Courier New", monospace; font-size: 9.2pt; color: var(--navy-2); font-weight: 600; }
+.summary-table td.limit { color: #3f4f5e; font-size: 9.2pt; white-space: nowrap; }
+.summary-note {
+  margin-top: 1.8mm;
+  font-size: 9.6pt;
+  font-style: italic;
+  color: var(--slate);
+  line-height: 1.38;
+}
+/* ---------- running head trang 2-4 ---------- */
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2.2mm;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 4.8mm;
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.running-head .rh-right { color: var(--gold); }
+/* ---------- bài thi ---------- */
+.problem {
+  margin-top: 4.6mm;
+}
+.page-1 .problem {
+  margin-top: 5.2mm;
+}
+.problem-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 2.2px solid var(--navy);
+  border-bottom: 0.7px solid var(--rule);
+  padding: 1.9mm 0 1.7mm 0;
+  margin-bottom: 2.7mm;
+}
+.problem-kicker {
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 8.6pt;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.problem-title {
+  margin: 1px 0 0 0;
+  font-size: 17pt;
+  line-height: 1.22;
+  color: var(--navy);
+  font-weight: 700;
+}
+.problem-badge {
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 8.1pt;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #6c4f12;
+  background: #fbf6e9;
+  border: 0.7px solid var(--gold-soft);
+  border-radius: 11px;
+  padding: 2.2px 9px 1.8px 9px;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+.meta-strip {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1fr 1fr;
+  gap: 0;
+  background: #f5f8fb;
+  border: 0.65px solid var(--rule);
+  border-left: 3.2px solid var(--gold);
+  border-radius: 1.5px;
+  padding: 2.1mm 0;
+  margin-bottom: 3.2mm;
+}
+.meta-item {
+  padding: 0 3.2mm;
+  border-right: 0.6px solid var(--rule);
+  line-height: 1.25;
+}
+.meta-item:last-child { border-right: none; }
+.meta-label {
+  display: block;
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 1px;
+}
+.meta-value {
+  display: block;
+  font-size: 10.9pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.meta-value.mono {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 10.4pt;
+  letter-spacing: 0.15px;
+}
+.statement > p {
+  margin: 0 0 2.5mm 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+}
+.statement > p:last-child { margin-bottom: 0; }
+.section {
+  margin-top: 3.7mm;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 8.4pt;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 1.5mm;
+}
+.section-title::before {
+  content: "";
+  width: 10px;
+  height: 2.5px;
+  background: var(--gold);
+  border-radius: 1px;
+  flex: 0 0 auto;
+}
+.section-content > p {
+  margin: 0 0 1.7mm 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+}
+.section-content > p:last-child { margin-bottom: 0; }
+.statement-list {
+  margin: 0 0 1.7mm 0;
+  padding-left: 5.2mm;
+}
+.statement-list:last-child { margin-bottom: 0; }
+.statement-list li {
+  margin: 0 0 1.2mm 0;
+  padding-left: 1mm;
+  text-align: justify;
+  text-wrap: pretty;
+}
+.statement-list li:last-child { margin-bottom: 0; }
+.statement-list li::marker { color: var(--gold); }
+code {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 9.9pt;
+  background: var(--code-bg);
+  border: 0.5px solid #dbe4eb;
+  border-radius: 2px;
+  padding: 0.2px 3.5px 0.4px 3.5px;
+  color: var(--navy-2);
+}
+code sup, code sub { font-size: 70%; line-height: 0; }
+.var {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  color: var(--navy);
+  padding: 0 1px;
+}
+.num {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 0 1px;
+}
+.math {
+  font-family: "Times New Roman", Times, serif;
+  color: var(--navy);
+  padding: 0 1.5px;
+  white-space: nowrap;
+}
+.math sup, .var sup, .num sup { font-size: 68%; line-height: 0; }
+.math sub, .var sub, .num sub { font-size: 68%; line-height: 0; }
+.file-inline {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 10.1pt;
+  font-weight: 700;
+  color: var(--navy);
+  background: #eef3f8;
+  border: 0.6px solid #cbd9e5;
+  border-radius: 2.5px;
+  padding: 0.3px 4px 0.5px 4px;
+  white-space: nowrap;
+}
+strong { color: var(--navy); }
+sup, sub { font-size: 68%; line-height: 0; }
+/* ---------- ví dụ ---------- */
+.examples-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.2mm;
+}
+.example {
+  border: 0.7px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.ex-title {
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 8.1pt;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: #eef3f7;
+  border-bottom: 0.65px solid var(--rule);
+  padding: 3.2px 7px 2.8px 7px;
+}
+.ex-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.io {
+  min-width: 0;
+}
+.io + .io {
+  border-left: 0.65px solid var(--rule-soft);
+}
+.io-name {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 8.1pt;
+  font-weight: 700;
+  color: #49627a;
+  padding: 2.3px 7px 0 7px;
+  letter-spacing: 0.15px;
+}
+.io pre {
+  margin: 0;
+  padding: 0.5px 7px 5.5px 7px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 9.8pt;
+  line-height: 1.42;
+  color: #172430;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* ---------- kết thúc ---------- */
+.end-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4mm;
+  margin-top: 9mm;
+}
+.end-block .line {
+  width: 38mm;
+  height: 0.8px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.end-block .line.right {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.end-word {
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--navy);
+}
+.end-note {
+  text-align: center;
+  margin-top: 2mm;
+  font-size: 10.4pt;
+  font-style: italic;
+  color: var(--slate);
+}
+/* ---------- footer ---------- */
+.page-footer {
+  position: absolute;
+  left: 16mm;
+  right: 16mm;
+  bottom: 6.5mm;
+  padding-top: 2.1mm;
+  border-top: 0.6px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-family: "Arial", "Helvetica", sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.25px;
+  color: #6a7a89;
+}
+.page-footer .pf-left { justify-self: start; }
+.page-footer .pf-center { justify-self: center; color: var(--navy); font-weight: 700; }
+.page-footer .pf-right { justify-self: end; }
+/* ---------- in ấn ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html, body { background: #ffffff; }
+  .page { margin: 0; }
+}
+</style>
+</head>
+<body>
+
+        <section class="page page-1">
+          
+            <div class="official-top">
+              <div class="agency">
+                <div class="agency-name">SỞ GIÁO DỤC VÀ ĐÀO TẠO HÀ NỘI</div>
+              </div>
+              <div class="official-badge">ĐỀ CHÍNH THỨC</div>
+            </div>
+            <div class="exam-title">
+              <div class="kthi">KỲ THI CHỌN HỌC SINH GIỎI THÀNH PHỐ LỚP 9</div>
+              <div class="mon">Môn thi: TIN HỌC</div>
+              <div class="meta">Thời gian làm bài: 150 phút, không kể thời gian giao đề</div>
+              <div class="meta">Đề thi gồm 04 bài, in trong 04 trang</div>
+            </div>
+            <div class="double-rule"></div>
+            <div class="candidate-line">
+              <span>Họ và tên thí sinh: <span class="dots" style="width:76mm"></span></span>
+              <span>Số báo danh: <span class="dots" style="width:37mm"></span></span>
+            </div>
+            <div class="summary-wrap">
+              <div class="summary-title">Bảng tóm tắt các bài thi</div>
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th style="width:10mm;text-align:center">Bài</th>
+                    <th>Tên bài</th>
+                    <th style="width:32mm">Tệp dữ liệu vào</th>
+                    <th style="width:32mm">Tệp kết quả ra</th>
+                    <th style="width:33mm">Giới hạn</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num">1</td>
+                    <td class="title">Tổng các chữ số lẻ</td>
+                    <td class="file-cell">TONG.INP</td>
+                    <td class="file-cell">TONG.OUT</td>
+                    <td class="limit">1,0 giây • 256 MB</td>
+                  </tr>
+                  <tr>
+                    <td class="num">2</td>
+                    <td class="title">Tích lấy dư</td>
+                    <td class="file-cell">TICH.INP</td>
+                    <td class="file-cell">TICH.OUT</td>
+                    <td class="limit">1,0 giây • 256 MB</td>
+                  </tr>
+                  <tr>
+                    <td class="num">3</td>
+                    <td class="title">Hành khách trên xe buýt</td>
+                    <td class="file-cell">BUS.INP</td>
+                    <td class="file-cell">BUS.OUT</td>
+                    <td class="limit">1,0 giây • 256 MB</td>
+                  </tr>
+                  <tr>
+                    <td class="num">4</td>
+                    <td class="title">Đua Robot</td>
+                    <td class="file-cell">ROBOT.INP</td>
+                    <td class="file-cell">ROBOT.OUT</td>
+                    <td class="limit">1,0 giây • 256 MB</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="summary-note">Thí sinh đọc dữ liệu từ tệp <b>.INP</b> và ghi kết quả ra tệp <b>.OUT</b> tương ứng; mỗi bài gồm 50 test được chia thành các subtask, chấm điểm tự động trên hệ thống CLOJ.</div>
+            </div>
+          <div class="problem">
+            <div class="problem-head">
+              <div>
+                <div class="problem-kicker">Bài 1</div>
+                <h2 class="problem-title">Tổng các chữ số lẻ</h2>
+              </div>
+              <div class="problem-badge">50 test</div>
+            </div>
+            <div class="meta-strip">
+              <div class="meta-item"><span class="meta-label">Tệp dữ liệu vào</span><span class="meta-value mono">TONG.INP</span></div>
+              <div class="meta-item"><span class="meta-label">Tệp kết quả ra</span><span class="meta-value mono">TONG.OUT</span></div>
+              <div class="meta-item"><span class="meta-label">Thời gian</span><span class="meta-value">1,0 giây</span></div>
+              <div class="meta-item"><span class="meta-label">Bộ nhớ</span><span class="meta-value">256 MB</span></div>
+            </div>
+            <div class="statement">
+              <p>Viết chương trình nhập vào số nguyên dương <span class="var">N</span> và tính tổng các chữ số <strong>là số lẻ</strong> của&nbsp;<span class="var">N</span>.</p>
+<p>Ví dụ: <span class="math">N = 29475</span> có các chữ số lẻ là&nbsp;<span class="math">9, 7, 5</span>, tổng bằng <span class="num">21</span>.</p>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu vào</div>
+              <div class="section-content"><p>Tệp văn bản <strong>TONG.INP</strong> gồm một dòng duy nhất chứa số nguyên dương <span class="var">N</span> (<span class="var">N</span> có tối đa 100 chữ số).</p>
+<p><strong>Ràng buộc và chấm điểm:</strong></p>
+<ul class="statement-list"><li>Subtask 1 (50% số điểm): 25 test, <span class="math">N ≤ 2·10<sup>9</sup></span>.</li><li>Subtask 2 (50% số điểm): 25 test còn lại, <span class="var">N</span> có tối đa 100 chữ số.</li></ul></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu ra</div>
+              <div class="section-content"><p>Ghi ra tệp văn bản <strong>TONG.OUT</strong> một dòng duy nhất chứa tổng các chữ số lẻ của&nbsp;<span class="var">N</span>.</p></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Ví dụ</div>
+              <div class="examples-grid">
+            <div class="example">
+              <div class="ex-title">Ví dụ 1</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">TONG.INP</div>
+                  <pre>29475</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">TONG.OUT</div>
+                  <pre>21</pre>
+                </div>
+              </div>
+            </div>
+            <div class="example">
+              <div class="ex-title">Ví dụ 2</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">TONG.INP</div>
+                  <pre>222</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">TONG.OUT</div>
+                  <pre>0</pre>
+                </div>
+              </div>
+            </div></div>
+            </div>
+            
+          </div>
+          <div class="page-footer">
+            <span class="pf-left">CLOJ • Bí kíp luyện rồng – Kiểm tra lần 1</span>
+            <span class="pf-center">Trang 1 / 4</span>
+            <span class="pf-right">Môn thi: Tin học</span>
+          </div>
+        </section>
+        <section class="page">
+          
+            <div class="running-head">
+              <span>Kỳ thi chọn HSG Thành phố Hà Nội • Môn Tin học</span>
+              <span class="rh-right">Đề chính thức</span>
+            </div>
+          <div class="problem">
+            <div class="problem-head">
+              <div>
+                <div class="problem-kicker">Bài 2</div>
+                <h2 class="problem-title">Tích lấy dư</h2>
+              </div>
+              <div class="problem-badge">50 test</div>
+            </div>
+            <div class="meta-strip">
+              <div class="meta-item"><span class="meta-label">Tệp dữ liệu vào</span><span class="meta-value mono">TICH.INP</span></div>
+              <div class="meta-item"><span class="meta-label">Tệp kết quả ra</span><span class="meta-value mono">TICH.OUT</span></div>
+              <div class="meta-item"><span class="meta-label">Thời gian</span><span class="meta-value">1,0 giây</span></div>
+              <div class="meta-item"><span class="meta-label">Bộ nhớ</span><span class="meta-value">256 MB</span></div>
+            </div>
+            <div class="statement">
+              <p>Cho ba số nguyên dương <span class="var">a</span>, <span class="var">b</span>, <span class="var">c</span>. Hãy tìm số dư của phép chia tích các số nguyên trong đoạn <span class="math">[a, b]</span> cho&nbsp;<span class="var">c</span>.</p>
+<p>Nói cách khác, tính <span class="math">(a × (a+1) × ... × b) mod c</span>.</p>
+<p>Ví dụ với&nbsp;<span class="math">a = 5</span>, <span class="math">b = 10</span>, <span class="math">c = 11</span>: <span class="math">5 × 6 × 7 × 8 × 9 × 10 = 151200</span>, và <span class="math">151200 mod 11 = 5</span>.</p>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu vào</div>
+              <div class="section-content"><p>Tệp văn bản <strong>TICH.INP</strong> gồm một dòng chứa ba số nguyên dương <span class="var">a</span>, <span class="var">b</span>, <span class="var">c</span> (<span class="math">1 ≤ a ≤ b ≤ 10<sup>4</sup></span>, <span class="math">1 ≤ c ≤ 10<sup>9</sup></span>).</p>
+<p><strong>Ràng buộc và chấm điểm:</strong></p>
+<ul class="statement-list"><li>Subtask 1 (30% số điểm): 20 test, <span class="math">1 ≤ c ≤ 10</span>.</li><li>Subtask 2 (30% số điểm): 11 test, <span class="math">10 &lt; c ≤ 10<sup>3</sup></span>.</li><li>Subtask 3 (40% số điểm): 19 test, <span class="math">10<sup>3</sup> &lt; c ≤ 10<sup>9</sup></span> (toàn bộ ràng buộc còn lại).</li></ul></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu ra</div>
+              <div class="section-content"><p>Ghi ra tệp văn bản <strong>TICH.OUT</strong> số dư tìm được (một số nguyên trong khoảng <span class="num">0</span> đến&nbsp;<span class="var">c - 1</span>).</p></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Ví dụ</div>
+              <div class="examples-grid">
+            <div class="example">
+              <div class="ex-title">Ví dụ 1</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">TICH.INP</div>
+                  <pre>5 10 11</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">TICH.OUT</div>
+                  <pre>5</pre>
+                </div>
+              </div>
+            </div>
+            <div class="example">
+              <div class="ex-title">Ví dụ 2</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">TICH.INP</div>
+                  <pre>1 1 1000000000</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">TICH.OUT</div>
+                  <pre>1</pre>
+                </div>
+              </div>
+            </div></div>
+            </div>
+            
+          </div>
+          <div class="page-footer">
+            <span class="pf-left">CLOJ • Bí kíp luyện rồng – Kiểm tra lần 1</span>
+            <span class="pf-center">Trang 2 / 4</span>
+            <span class="pf-right">Môn thi: Tin học</span>
+          </div>
+        </section>
+        <section class="page">
+          
+            <div class="running-head">
+              <span>Kỳ thi chọn HSG Thành phố Hà Nội • Môn Tin học</span>
+              <span class="rh-right">Đề chính thức</span>
+            </div>
+          <div class="problem">
+            <div class="problem-head">
+              <div>
+                <div class="problem-kicker">Bài 3</div>
+                <h2 class="problem-title">Hành khách trên xe buýt</h2>
+              </div>
+              <div class="problem-badge">50 test</div>
+            </div>
+            <div class="meta-strip">
+              <div class="meta-item"><span class="meta-label">Tệp dữ liệu vào</span><span class="meta-value mono">BUS.INP</span></div>
+              <div class="meta-item"><span class="meta-label">Tệp kết quả ra</span><span class="meta-value mono">BUS.OUT</span></div>
+              <div class="meta-item"><span class="meta-label">Thời gian</span><span class="meta-value">1,0 giây</span></div>
+              <div class="meta-item"><span class="meta-label">Bộ nhớ</span><span class="meta-value">256 MB</span></div>
+            </div>
+            <div class="statement">
+              <p>Một xe buýt đi qua <span class="var">n</span> bến đỗ được đánh số thứ tự từ&nbsp;<span class="num">1</span> đến&nbsp;<span class="var">n</span>. Khi xuất phát từ bến đầu (bến <span class="num">1</span>), trên xe có <span class="var">h</span> hành khách. Khi đến bến cuối (bến <span class="var">n</span>), tất cả hành khách trên xe đều xuống xe.</p>
+<p>Tại mỗi bến đỗ thứ <span class="var">i</span> (<span class="math">2 ≤ i ≤ n-1</span>), biết số khách xuống xe là&nbsp;<span class="var">a<sub>i</sub></span> và số khách lên xe là&nbsp;<span class="var">b<sub>i</sub></span>.</p>
+<p>Hãy tìm số lượng khách trên xe lớn nhất tại một thời điểm nào đó trong quá trình xe buýt đi từ bến đầu đến bến cuối.</p>
+<p>Ví dụ với dữ liệu mẫu: từ bến 1 đến bến 2 có 10 khách; từ bến 2 đến bến 3 có 8 khách; từ bến 3 đến bến 4 có 13 khách; từ bến 4 đến bến 5 có 15 khách. Số khách lớn nhất là&nbsp;<span class="num">15</span>.</p>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu vào</div>
+              <div class="section-content"><p>Tệp văn bản <strong>BUS.INP</strong>:</p>
+<ul class="statement-list"><li>Dòng thứ nhất chứa hai số nguyên <span class="var">n</span> và <span class="var">h</span> (<span class="math">3 ≤ n ≤ 1000</span>, <span class="math">0 ≤ h ≤ 100</span>).</li><li>Từ dòng thứ 2 đến dòng thứ <span class="var">n-1</span>, mỗi dòng thứ <span class="var">i</span> (<span class="math">2 ≤ i ≤ n-1</span>) chứa hai số nguyên <span class="var">a<sub>i</sub></span>, <span class="var">b<sub>i</sub></span> là số khách xuống xe và số khách lên xe tại bến thứ <span class="var">i</span> (<span class="math">0 ≤ a<sub>i</sub>, b<sub>i</sub> ≤ 100</span>).</li></ul>
+<p>Dữ liệu đảm bảo tại mọi thời điểm số khách trên xe không âm.</p>
+<p><strong>Ràng buộc và chấm điểm:</strong></p>
+<ul class="statement-list"><li>Subtask 1 (30% số điểm): 12 test, <span class="math">3 ≤ n ≤ 100</span>.</li><li>Subtask 2 (30% số điểm): 15 test, <span class="math">100 &lt; n ≤ 500</span>.</li><li>Subtask 3 (40% số điểm): 23 test, <span class="math">500 &lt; n ≤ 1000</span> (toàn bộ ràng buộc còn lại).</li></ul></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu ra</div>
+              <div class="section-content"><p>Ghi ra tệp văn bản <strong>BUS.OUT</strong> số lượng khách lớn nhất trên xe tại một thời điểm nào đó trong quá trình xe buýt đi từ bến đầu đến bến cuối.</p></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Ví dụ</div>
+              <div class="examples-grid">
+            <div class="example">
+              <div class="ex-title">Ví dụ 1</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">BUS.INP</div>
+                  <pre>5 10
+3 1
+5 10
+0 2</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">BUS.OUT</div>
+                  <pre>15</pre>
+                </div>
+              </div>
+            </div>
+            <div class="example">
+              <div class="ex-title">Ví dụ 2</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">BUS.INP</div>
+                  <pre>3 0
+0 10</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">BUS.OUT</div>
+                  <pre>10</pre>
+                </div>
+              </div>
+            </div></div>
+            </div>
+            
+          </div>
+          <div class="page-footer">
+            <span class="pf-left">CLOJ • Bí kíp luyện rồng – Kiểm tra lần 1</span>
+            <span class="pf-center">Trang 3 / 4</span>
+            <span class="pf-right">Môn thi: Tin học</span>
+          </div>
+        </section>
+        <section class="page">
+          
+            <div class="running-head">
+              <span>Kỳ thi chọn HSG Thành phố Hà Nội • Môn Tin học</span>
+              <span class="rh-right">Đề chính thức</span>
+            </div>
+          <div class="problem">
+            <div class="problem-head">
+              <div>
+                <div class="problem-kicker">Bài 4</div>
+                <h2 class="problem-title">Đua Robot</h2>
+              </div>
+              <div class="problem-badge">50 test</div>
+            </div>
+            <div class="meta-strip">
+              <div class="meta-item"><span class="meta-label">Tệp dữ liệu vào</span><span class="meta-value mono">ROBOT.INP</span></div>
+              <div class="meta-item"><span class="meta-label">Tệp kết quả ra</span><span class="meta-value mono">ROBOT.OUT</span></div>
+              <div class="meta-item"><span class="meta-label">Thời gian</span><span class="meta-value">1,0 giây</span></div>
+              <div class="meta-item"><span class="meta-label">Bộ nhớ</span><span class="meta-value">256 MB</span></div>
+            </div>
+            <div class="statement">
+              <p>Trong cuộc đua tốc độ có <span class="var">n</span> robot tham gia, được đánh số từ&nbsp;<span class="num">1</span> đến&nbsp;<span class="var">n</span>. Đường đua có độ dài <span class="var">d</span> (mét). Robot thứ <span class="var">i</span> (<span class="math">1 ≤ i ≤ n</span>) có vận tốc không đổi là&nbsp;<span class="var">v<sub>i</sub></span> (mét/phút). Các robot xuất phát theo thứ tự từ&nbsp;<span class="num">1</span> đến&nbsp;<span class="var">n</span> và cách nhau 1 phút. Robot <span class="var">i</span> được gọi là <strong>vượt</strong> robot <span class="var">j</span> (<span class="math">1 ≤ j ≤ n</span>) nếu <span class="var">i</span> xuất phát sau <span class="var">j</span> và về đích trước <span class="var">j</span>.</p>
+<p>Hãy xác định số lần vượt nhau của tất cả các robot trong cuộc đua.</p>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu vào</div>
+              <div class="section-content"><p>Tệp văn bản <strong>ROBOT.INP</strong>:</p>
+<ul class="statement-list"><li>Dòng đầu chứa hai số nguyên dương <span class="var">n</span> và <span class="var">d</span> (<span class="math">n ≤ 10<sup>3</sup></span>, <span class="math">d ≤ 10<sup>9</sup></span>).</li><li>Dòng tiếp theo chứa <span class="var">n</span> số nguyên dương <span class="var">v<sub>i</sub></span> (<span class="math">1 ≤ i ≤ n</span>), mỗi số không vượt quá <span class="num">1000</span>.</li></ul>
+<p><strong>Ràng buộc và chấm điểm:</strong></p>
+<ul class="statement-list"><li>Subtask 1 (30% số điểm): 9 test, <span class="math">1 ≤ n ≤ 100</span>.</li><li>Subtask 2 (30% số điểm): 20 test, <span class="math">100 &lt; n ≤ 500</span>.</li><li>Subtask 3 (40% số điểm): 21 test, <span class="math">500 &lt; n ≤ 1000</span> (toàn bộ ràng buộc còn lại).</li></ul></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Dữ liệu ra</div>
+              <div class="section-content"><p>Ghi ra tệp văn bản <strong>ROBOT.OUT</strong> một số nguyên là số lần vượt nhau của tất cả các robot.</p></div>
+            </div>
+            <div class="section">
+              <div class="section-title">Ví dụ</div>
+              <div class="examples-grid">
+            <div class="example">
+              <div class="ex-title">Ví dụ 1</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">ROBOT.INP</div>
+                  <pre>5 10
+1 2 4 3 8</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">ROBOT.OUT</div>
+                  <pre>7</pre>
+                </div>
+              </div>
+            </div>
+            <div class="example">
+              <div class="ex-title">Ví dụ 2</div>
+              <div class="ex-body">
+                <div class="io">
+                  <div class="io-name">ROBOT.INP</div>
+                  <pre>2 10
+1 2</pre>
+                </div>
+                <div class="io">
+                  <div class="io-name">ROBOT.OUT</div>
+                  <pre>1</pre>
+                </div>
+              </div>
+            </div></div>
+            </div>
+            
+            <div class="end-block">
+              <span class="line"></span>
+              <span class="end-word">HẾT</span>
+              <span class="line right"></span>
+            </div>
+            <div class="end-note">Thí sinh không được sử dụng tài liệu; cán bộ coi thi không giải thích gì thêm.</div>
+          </div>
+          <div class="page-footer">
+            <span class="pf-left">CLOJ • Bí kíp luyện rồng – Kiểm tra lần 1</span>
+            <span class="pf-center">Trang 4 / 4</span>
+            <span class="pf-right">Môn thi: Tin học</span>
+          </div>
+        </section>
+</body>
+</html>

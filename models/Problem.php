@@ -38,10 +38,11 @@ class Problem extends ActiveRecord
                 'solution','tags'], 'string'],
             [['sample_input_2', 'sample_output_2', 'sample_input_3', 'sample_output_3', 'created_at',
               'updated_at', ], 'string'],
-            [['id', 'time_limit', 'memory_limit', 'accepted', 'submit', 'solved', 'status', 'contest_id', 'created_by',
+            [['id', 'time_limit', 'memory_limit', 'submit_limit', 'accepted', 'submit', 'solved', 'status', 'contest_id', 'created_by',
                 'polygon_problem_id'], 'integer'],
             [['title'], 'string', 'max' => 200],
             [['spj'], 'integer', 'max' => 1],
+            [['submit_limit'], 'integer', 'min' => 0, 'max' => 255],
             [['source'], 'string', 'max' => 100],
         ];
     }
@@ -66,6 +67,7 @@ class Problem extends ActiveRecord
             'created_at' => Yii::t('app', 'Created At'),
             'time_limit' => Yii::t('app', 'Time Limit'),
             'memory_limit' => Yii::t('app', 'Memory Limit'),
+            'submit_limit' => 'Số lần nộp bài',
             'status' => Yii::t('app', 'Status'),
             'accepted' => Yii::t('app', 'Accepted'),
             'submit' => Yii::t('app', 'Submit'),
@@ -85,6 +87,13 @@ class Problem extends ActiveRecord
     public function beforeSave($insert)
     {
         if (parent::beforeSave($insert)) {
+            // Số lần nộp bài: bỏ trống/không hợp lệ => 0 (không giới hạn), kẹp trong [0, 255]
+            if (!is_numeric($this->submit_limit)) {
+                $this->submit_limit = 0;
+            } else {
+                $this->submit_limit = max(0, min(255, (int) $this->submit_limit));
+            }
+
             $hint = preg_replace("/(\s|\&nbsp\;|　|\xc2\xa0)/", '', strip_tags($this->hint));
             if (empty($hint)) {
                 $this->hint = $hint;
@@ -156,7 +165,7 @@ class Problem extends ActiveRecord
     public function getStatisticsData()
     {
         $data = Yii::$app->db->createCommand(
-            'SELECT created_by, result FROM {{%solution}} WHERE problem_id=:pid AND contest_id is null',
+            'SELECT created_by, result FROM {{%solution}} WHERE problem_id=:pid AND contest_id is null AND hidden=0',
             [':pid' => $this->id])->queryAll();
         $users = [];
         $accepted_submission = 0;
@@ -188,6 +197,17 @@ class Problem extends ActiveRecord
             'submission_count' => $submission_count,
             'user_count' => $user_count
         ];
+    }
+
+    /**
+     * Số lượt nộp bài của người dùng cho một bài (không tính bài bị admin ẩn).
+     */
+    public static function getUsedSubmitCount($problemId, $userId)
+    {
+        return (int) (new Query())
+            ->from('{{%solution}}')
+            ->where(['problem_id' => $problemId, 'created_by' => $userId, 'hidden' => 0])
+            ->count();
     }
 
     public function getPreviousProblemID() {

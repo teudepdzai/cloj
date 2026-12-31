@@ -18,6 +18,9 @@ $model->setSamples();
 $loadingImgUrl = Yii::getAlias('@web/images/loading.gif');
 $previousProblemID = $model->getPreviousProblemID();
 $nextProblemID = $model->getNextProblemID();
+$submitLimit = isset($submitLimit) ? intval($submitLimit) : 0;
+$usedAttempts = isset($usedAttempts) ? intval($usedAttempts) : 0;
+$remainingAttempts = $submitLimit > 0 ? max(0, $submitLimit - $usedAttempts) : 0;
 ?>
 
 <div class="row">
@@ -112,6 +115,11 @@ $nextProblemID = $model->getNextProblemID();
             </table>
         </div>
 
+        <?php if ($submitLimit > 0): ?>
+            <div class="alert <?= $remainingAttempts > 0 ? 'alert-info' : 'alert-warning' ?>">
+                Lượt nộp bài: đã dùng <strong><?= $usedAttempts ?>/<?= $submitLimit ?></strong> — còn lại <strong><?= $remainingAttempts ?></strong> lượt.
+            </div>
+        <?php endif; ?>
         <?php Modal::begin([
             'header' => '<h3>'.Yii::t('app','Submit') . '：' . Html::encode($model->id . '. ' . $model->title) . '</h3>',
             'size' => Modal::SIZE_LARGE,
@@ -122,6 +130,8 @@ $nextProblemID = $model->getNextProblemID();
         ]); ?>
             <?php if (Yii::$app->user->isGuest): ?>
                 <?= app\widgets\login\Login::widget(); ?>
+            <?php elseif ($submitLimit > 0 && $remainingAttempts <= 0): ?>
+                <div class="alert alert-warning">Bạn đã dùng hết <?= $submitLimit ?>/<?= $submitLimit ?> lượt nộp bài cho bài này. Không thể nộp thêm.</div>
             <?php else: ?>
                 <?php $form = ActiveForm::begin(); ?>
 

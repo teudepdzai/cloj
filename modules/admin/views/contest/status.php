@@ -57,7 +57,11 @@ foreach ($problems as $key => $p) {
                     [
                         'attribute' => 'id',
                         'value' => function ($model, $key, $index, $column) {
-                            return Html::a($model->id, ['/solution/detail', 'id' => $model->id], ['target' => '_blank']);
+                            $link = Html::a($model->id, ['/solution/detail', 'id' => $model->id], ['target' => '_blank']);
+                            if ($model->hidden) {
+                                $link .= ' <span class="label label-default">Đang ẩn</span>';
+                            }
+                            return $link;
                         },
                         'format' => 'raw'
                     ],
@@ -128,6 +132,14 @@ foreach ($problems as $key => $p) {
                     ],
                     'code_length',
                     'created_at:datetime',
+                    [
+                        'header' => 'Hành động',
+                        'value' => function ($model, $key, $index, $column) {
+                            return $model->getAdminActionButtons(Yii::$app->request->url);
+                        },
+                        'format' => 'raw',
+                        'options' => ['style' => 'min-width: 190px'],
+                    ],
                 ],
             ]); ?>
         </div>

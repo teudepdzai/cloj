@@ -1,0 +1,486 @@
+===== PAGE img/2018_2020_2021_2022-01.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+#xxp
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+~”
+Đề THCS TÔNG HỢP 2018, 2020, 2021, 2022
+@ Thông tin |: Bảng xếp hạng lll Các bài nộp
+8 Trường THPT Chuyên Chu Văn An, Hà Nội
+`. ` ~“ ~- .K
+® c218 Bài 1. Tìm số đặc biệt
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Câu 1: Tìm số đặc biệt (6 điểm) Tên tệp chương trình: CAUI1.*
+Một số nguyên dương được gọi là đặc biệt nều tông bình phương các chữ số của nó (rong
+đạng biêu điên thập phân) là một sô nguyên tô.
+Ví dụ: 12 là số đặc biệt vì 12 + 22= 5 là số nguyên tố.
+Yêu cầu: Cho số nguyên dương n. Hãy tìm số đặc biệt nhỏ nhát lớn hơn n.
+Dữ liệu: Vào từ tệp văn bản CAUI1.INP chứa số nguyên dương n (7 <? < 100).
+Kết quã: Ghi vào tệp văn bản CAU1.OUT số đặc biệt nhỏ nhất lớn hơn n.
+Ví dụ:
+N» « `
+é) c218 Bài 2. Tặng quà (5 ở)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 2: Tặng quà (5 điềm) Tên tệp chương trình: CAU2.*
+- Đề động viên khích lệ học sinh tham gia dự thi học sinh giỏi năm nay, trường ITS có
+chuân bị n phản quả cho n thí sinh dự thi. Trên hộp quà thứ ¡ có ghi số nguyên ai. Sau khi tặng
+quả cho các thí sinh, trường sẽ có thêm những cặp quả đặc biệt cho môi cặp thí sinh có cặp số
+trên hộp quà là a¡ a; (¡ # j) mà ai + aj= 0.
+'Yêu cầu: Hãy cho biết trường phải chuân bị thêm bao nhiêu cặp quà đặc biệt.
+Dữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng thứ nhất chứa số nguyên dương n (2 <  < 109):
+- Dòng thứ hai chứa n số nguyên ai, aa. ... , an đôi một khác nhau (|4| < 10, 1 <¡ <n).
+Kết quả: Ghi ra tệp văn bản CAU2.OUT số lượng cặp quà đặc biệt.
+Ví dụ:
+CAU2.INP CAU2.OUT Giải thích
+# 2 Có hai cặp có tông b Tới BáhQ,x8ó)bag
+6-301-132 -3+3=0
+'— <<
+-I+1=0
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 1/11
+===== PAGE img/2018_2020_2021_2022-02.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+#xxp : - "
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+® c218 Bài 3. Xâu chung lớn
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 3: Xâu chung lớn nhất (5 điểm) Tên tệp chương trình: CAU3.*
+Cho hai xâu X và Y độ dài tối đa mỗi xâu không quá 1000 kí tự, bao gồm các chữ cái và
+các chữ số.
+Yêu cầu: Hãy tìm xâu Z là xâu con chung liên tiếp của hai xâu X và Y gồm toàn các chữ số tạo
+thành một số có giá trị lớn nhật.
+.Dữ liệu: Vào từ tệp văn bản CAU3.INP:
+- Dòng thứ nhất chứa xâu X:
+- Dòng thứ hai chứa xâu Y.
+Kết quä: Ghi ra tệp văn bản CAU3.OUT xâu Z tìm được.
+Ví dụ:
+CAU3INP |CAU3.OUT
+abl23abcba57 | 23 - Các xâu con gồm toàn chữ số của xâu X là: 1 12 2 3 123
+cba12abcbad23 23 57 ' :
+- Các xâu con gồm toản chữ số của xâu Y là: 1 12 2 3 23
+- Xâu con chung liên tiếp gồm toàn chữ số có giá trị lớn nhất: 23
+@ c218 Bài 4. Lật ô (4 đ)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 4
+Ji BảHQ,xể6)6ñg |
+ —.ễẳ_.-<“
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 2/11
+===== PAGE img/2018_2020_2021_2022-03.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+— sợ  Ử ‹ . "
+— F.\ ) é LẺ Xin chào, Nguyễn Trung Hiếu.
+thứ ¡ và cột thứ j có ghi một số nguyên đương a,¡. Tùng muốn lật các ô vuông trên tấm bìa. Khi
+Tùng lật ô vuông có ghi sô nguyên dương a¡; thì tât cả các ô vuông có ghi sô nguyên băng sô
+nguyên dương a;¡ cũng được lật lên. Tùng có nhiêu nhất k lân lật các ô vuông trên tâm bìa.
+Ví dụ
+|2|t|4|:|+lš|
+Với tắm bìa như hình trên m=3, n=6, k=2 thì Tùng có thể lật các ô vuông như sau:
+-_ Lật ô vuông có ghi số nguyên dương 1 và ô vuông có ghi số nguyên dương 3 sẽ có 12 ô
+vuông bị lật. ' -
+-_ Lật ô vuông có ghi sô nguyên dương 1 và ô vuông có ghi số nguyên dương 4 sẽ có 13 ô
+vuông bị lật. '
+Yêu cầu: Hãy giúp Tùng tìm cách lật ô vuông không quá K lân sao cho số ô vuông được lật là
+nhiều nhất. l
+Dữ liệu: Vào từ tệp văn bản CAU4.TNP gồm:
+® Dòng l:Ghi số nguyên dương m, n, k. (m < 300, n< 300, k< m*#n)
+e _M dòng tiếp theo, mỗi dòng ghi N số nguyên dương a;¡ là số ghi trên ô vuông ở dòng thứ ¡
+___ và cột thứj (aj< 105, I<ï<m, 1<j<n). ¬
+Kết quả: Ghi ra tệp văn bản CAU4.OUT số lượng ô vuông nhiều nhất lật được.
+362 13
+121311
+214143
+121411
+`* ` ~ ~-⁄“
+c2-20 Bài 1. Tìm k chữ số »››::›
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Cho hai số nguyên dương n và k. Ta định nghĩa n!' = 1 x 2 x 3 x... x n.
+Yêu cầu: Tìm k chữ số đầu tiên của n!, với k luôn nhỏ hơn hoặc bằng số chữ số của n!.
+Dữ liệu: Vảo từ tệp văn bản CAU1.TNP chứa hai số n và k (1 < k< 18, l<n< 10).
+Kết quả: Ghi ra tệp văn bản CAU1.OUT k chữ số đầu tiên của n!.
+Tố dụ:
+CAUI.INP CAU1.OUT Giải thích
+10! = 3628800, ba chữ số đầu tiên là 362.
+L]
+`e ? `^ -..
+® c2-20 Bài 2. Chủ đề (5 điểm) »::››
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5 R
+Đề THCS TÔNG HỢP
+201 8Téi BảhQ,x86)bsg
+9 ngày 23:59:51
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 3/11
+===== PAGE img/2018_2020_2021_2022-04.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+".\ BS Hồn Xin chào, Nguyễn Trung Hiếu.
+tham gia nhiệt tình của đông đảo thiếu nhi. Có n bức tranh tham gia cuộc thi. Tranh dự thi được
+đánh số từ 1 đến n và được phân loại theo chủ đề. Theo kết quả phân loại, bức tranh thứ ¡ có chủ
+đề ai (1 <i<n).
+
+Ban giám khảo muốn biết có bao nhiêu chủ đề khác nhau đề phân công giám khảo chấm.
+
+Vì số lượng bức tranh dự thi nhiều, nên công việc này tương đối khó khăn.
+Yêu cầu: Hãy giúp Ban giám khảo xác định số chủ đề khác nhau trong cuộc thi.
+Dữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng đầu tiên chứa một số nguyên n (1 <n< 109);
+- Dòng thứ hai chứa n số nguyên at, a›,.... aa (1 <a¡< 10Š, 1 <¡< n).
+Kết quả: Ghi ra tệp văn bản CAU2.OUT một số nguyên là số lượng chủ đề khác nhau.
+Ví dụ:
+CAU2.INP CAU2.OUT Giải thích
+11 Các chủ đề trong cuộc thi là: 1, 2,
+12345121275 3,4,5,7.
+`e* ~Z ˆ^ ~⁄“
+é) c2-20 Bài 3. Số nguyên tố
+H ~Z sAP
+lớn nhất (5 điểm)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 3: Số nguyên tố lớn nhất (5 điểm) Tên tệp chương trình: CAU3.*
+Trong giờ ra chơi, An nghĩ ra một câu đồ như sau:
+An chọn một số nguyên tố P và đem dấu vào xâu ký tự T sao cho P là số nguyên tố có giá
+trị lớn nhất trong số các số nguyên tố tạo được từ các xâu con của T (xâu con của một xâu tự
+T là một chuỗi liên tiếp các ý tự trong T).
+An đồ các bạn tìm số nguyên tố P mà An đầ dấu trong xâu T.
+Yêu cầu: Cho xâu ký tự T có độ dài không quá 103 ký tự. Hãy tìm số nguyên tố P mà An đã dấu
+trong xâu T biết P có giá trị nhỏ hơn 105. Dữ liệu cho đảm bảo T chứa ít nhất một số nguyên tố.
+Dữ liệu: Vào từ tệp văn bản CAU3.INP chứa xâu T.
+Kết quả: Ghi ra tệp văn bản CAU3.OUT số P tìm được.
+Ví dụ:
+
+CAU3.INP CAU3.OUT
+
+tt1234#abchgsjid5426 | 23 Số nguyên tố P là 23 vì T chứa các xâu con
+ứng với các số nguyên tô 2. 3, 23 và 5.
+`e* ` ~#
+c2-20 Bak, Mua hàng khuyến
+mãi (4 điểm)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 977M Quy -
+Tới ĐảÌ(Q,x86)bag
+Điểm: 4 ~..
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 4/11
+===== PAGE img/2018_2020_2021_2022-05.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+#XxI - "
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+một khách hàng thân thiết, nên trung tâm gửi cho Bình một danh sách n loại mặt hàng khuyến
+mãi, được đánh số từ 1 đến n. Mặt hàng thứ ¡ có giá khuyến mãi x; đồng, giá trị thực là y¡ đồng
+và số lượng là z¡ (1 <¡<n).
+
+Bình có số tiền m đồng để mua các loại mặt hàng khuyến mãi và mong muốn đạt được
+tổng giá trị thực của các loại mặt hàng có thể mua được là lớn nhất. Vì số lượng hàng khuyến
+mãi nhiều, nên Bình không biết phải chọn mua những loại mặt hàng nào, số lượng bao nhiêu
+cho phù hợp với số tiền của mình.
+
+Yêu cầu: Hãy giúp Bình mua các loại mặt hàng của trung tâm mua sắm HN, sao cho không vượt
+quá số tiền m và đạt tổng giá trị thực của các loại mặt hàng có thể mua được là lớn nhất.
+Dữ liệu: Vào từ tệp văn bản CAU4.INP:
+
+- Dòng đầu tiên chứa hai số nguyên dương n và m (1 <n < 500, 1 <m< 5x109);
+
+- Dòng thứ ¡ trong n dòng tiếp theo ghi ba số nguyên dương x¿, y¡ và z¡ lần lượt là giá trị
+khuyến mãi, giá trị thực và số lượng của loại mặt hàng thứ ¡ (1 <x¡< 10%, 1<y¡< 10%, 1<z¡< 100,
+1<i<n).
+
+Kết quả: Ghi ra tệp văn bản CAU4.OUT:
+
+- Dòng đầu là tổng giá trị đạt được;
+
+- Dòng thứ ¡ trong n dòng tiếp theo ghi số kị (1 < ¡ < n) là số lượng loại mặt hàng thứ ¡
+được chọn mua. Nếu có nhiều cách chọn thỏa mãn, thì đưa ra cách chọn có chỉ số loại mặt hàng
+nhỏ nhất là nhiều nhất.
+
+Ví dụ:
+9101 0 một loại mặt hàng thứ 5, tông giá trị
+233 0 là: 28.
+233 0
+364 3
+5 104 1
+Nẻ ..A? z
+@Ò c2-21 Bài 1. (6,0 điểm) Tích
+lớn nhất - MAXPRO.
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Bài 1. (6,0 điểm) Tích lớn nhất - MAXPRO.*
+Cho ba số nguyên a, b,c và một số nguyên dương M.
+Yêu cầu: Hãy tìm tích lớn nhất được tạo bởi hai trong ba số a, b, c. Vì kết quả có thể rất lớn nên chỉ cần in
+ra phần dư khi chia cho M.
+Dữ liệu: vào từ tệp văn bản MAXPRO.INP: gồm bốn số nguyên a, b,e, M.
+Các số cách nhan một đấu cách.
+Kết quả: ghi ra tệp văn bản MAXPRO.OUT: một số nguyên duy nhất là kết quả của bài toán.
+Ví dụ:
+BH LREINN:..---.-— TH
+15 chia 4 dư 3. Kết quả là 3.
+6 chia 100 dư 6. Kết quả là
+Giới hạn:
+« Có 70% số test tương ứng vổi số điểm có lai, Ib|,|c|[ < 10,1< M < 10?: Tới BátQ xê6)@xfng
+e _ 309% số test còn lại tương ứng với số điểm có |a|, |b|, |c| < 1018,1< M<1
+ —.ễẳ_.-<“
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 5/11
+===== PAGE img/2018_2020_2021_2022-06.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+“xxx
+13. N...
+Dhiế I "vVÓTE*~” GICIII) DO
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+lBài 2. (5,0 điểm) Bỏ phiếu - VOTE.*
+Chuân bị Gala mừng năm mới Tết Tân Sửu 2021 của công ty HiTech, ban giám đốc quyét định có giải
+thưởng đặc biệt cho thành viên của công ty. Sau khi đưa ra các tiêu chí đánh giá, việc bầu chọn sẽ được
+thực hiện bằng cách tất cả các thành viên sẽ được bỏ phiếu cho nhau.
+Hình thức bỏ phiếu được thực hiện thông qua phiếu bầu chọn online. Danh sách các thành viên của công.
+ty được niêm yết và quy định là số thứ tự từ 1 đến W (1 < N < 5000), tương ứng với W ô trên phiếu bầu
+chọn. Sau khi thực hiện, ban tổ chức thu được các danh sách phiếu tương ứng của các thành viên công ty.
+Trong môi phiếu bầu chọn, giá trị ô ở vị trí tương ứng ghi "X" là bầu chọn cho người đó, ô ghi "0" là không
+bầu chọn (coi các trường hợp bầu chọn không hợp lệ là không bầu chọn).
+Yêu cầu: Em hãy giúp ban tổ chức đưa ra danh sách các nhân viền có phiếu bầu chọn cao nhất.
+Dữ liệu: vào từ tệp văn bản VOTE.INP:
+e _ Dòng đầu tiên gồm số một số nguyên dương W (1 < N < 5000) là số lượng phiếu bầu chọn.
+e —N dòng tiếp theo môi dòng tương ứng là N giá trị của các phiếu đã bầu chọn.
+Các kí tự cách nham một dẫu cách.
+Kết quả: ghi ra tệp văn bản VOTE.OUT:
+e_ Dòng đầu tiên ghi số lượng người được nhiều phiếu nhất và số hượng phiếu.
+e _ Dòng thứ hai ghi thứ tự tương ứng của những người được cao phiếu nhất đó theo thứ tự tăng dần.
+Vi dụ:
+VOTE. INP. VOTE.OUT Giải thích
+5 23 Người số 1 được 2 phiêu bảu chọn.
+XôXxôXx 34 Người sô 2 được 1 phiêu bầu chọn.
+X90oXxX Người số 3 được 3 phiêu bầu chọn.
+2a0Xðô0 Người số 4 được 3 phiếu bầu chọn.
+AX90Xð6 Người số 5 được 2 phiếu bầu chọn.
+20XXôðô Người số 3 và số 4 cùng được số phiêu
+bầu chọn lớn nhật.
+Giới hạn:
+e_ Có 70% số test tương ứng với số điểm có N < 1000;
+œ 30% số test còn lại tương ứng với số điểm có M < 5000.
+2-21 Bài 4. (4.0 điểm) TĂNG
+BAĂNG — HÀBtE^
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 4
+Ji BảHQ,xể6)6ñg |
+——arz.
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 6/11
+===== PAGE img/2018_2020_2021_2022-07.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+— SIXP  .. F "
+—= A ) é LẺ Xin chào, Nguyễn Trung Hiếu.
+e Tăng X; và X„ lên l đơn vị;
+e© Tăng X; và Xy_; lên 2 đơn vị:
+e_ Tăng X; và Xy_; lên 3 đơn vị;
+°...à.
+Eñ Ví dụ I Ví dụ2
+BH] UI G1 41 G1 [6] ñI 1 B1 [1 BỊ
+lướ |3]2|s|i|s]a]  Tướ |2[5]1[zr]z|
++1 +1 +1 +1
++2 +2 +2 +2
++3 +3 +3
+su |[4]4]8]4]7]|5] Sau |[3]|10]2|9]2]
+Cho một bảng hình vuông A có W dòng, N cột. Các lòng được đánh số từ 1 tới W theo thứ tự từ trên xuống
+dưới và các cột được đánh số từ 1 tới W theo thứ tự từ trái qua phải. Ôở dòng thứ ¡, cột thứ 7 được gọi là ô
+A(,7). Ban đầu tắt cả các ô đều có giá trị bằng 0.
+Thực hiện 7 thao tác tăng hình nón đối xứng trên bảng A, môi thao tác có cầu trúc như sau: gồm bón số
+nguyên dương k,rc, x,y (k = 1 hoặc k = 2) có ý nghĩa:
+e©_ Khik = 1, thực hiện tăng hình nón đối xứng trên dòng re với dãy số gồm các số từ A(rc,x) đến
+Aức,y):
+e©_ Khik = 2, thực hiện tăng hình nón đối xứng trên cột re với dầy số gồm các số từ A(x,re) đến
+AỚ,rc).
+'Yêu cầu: cho kích thước bảng, 7 thao tác tăng và Ợ câu hỏi. Mỗi câu hỏi có ý nghĩa: tìm giá trị của một ô
+của bảng sau khi thực hiện 7 thao tác.
+Đữ liệu: vào từ tệp văn bản ITABLE.INP có cấu trúc:
+© _ Dòng đầu tiên gồm hai số nguyên dương N và 7 là kích thước của bảng và số thao tác tăng. (W <
+5000;T < 105)
+© 7 dòng sau, môi dòng gồm bốn số nguyên dương k,rc,x,y mô tả thao tác tăng lên dòng hoặc cột
+của bảng. (k = 1 hoặc k = 2;rc,x,y < N)
+© _ Dòng tiếp theo gồm số một số nguyên đương Ợ là số ô cần tìm giá trị. (Q < 10)
+© _ Q dòng sau, mỗi dòng chứa hai số nguyên dương uu,ø có ý nghĩa là cần tìm giá trị của ô A(u, 0).
+(uu<N)
+Môi số cách nhau một dấu cách. Dữ liệu đảm bảo đứng đắn và luôn có kết quả.
+Kết quả: ghi ra tệp văn bản ITABLE.INP gồm Q dòng, mỗi dòng in ra giá trị của một ô tương ứng.
+Ví dụ:
+42
+1214
+23153
+3
+BÊ)
+SE: hối
+23
+Giải thích:
+Je[sJss| HDD Is[s is.
+SERhl th  bhÊn
+DDD1H Lsjsiela BDBHDH
+Bảng ban đầu ] Thao tác tăng lần 1 Thao tác tăng lần 2
+Giới hạn:
+e_ Có 50% số test tương ứng với số điềm có với T < 5000;
+e _ Có 309% số test khác tương ứng với số điểm có với Q < 500;
+e _ Có 209% số test còn lại tương ứng với số điêm không có giới hạn gì thêm.
+Đề THCS TÔNG HỢP
+201 8Téi BảhQ,x86)bsg
+® cs22-Đua robot s›;::
+9 ngày 23:59:51
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 7111
+===== PAGE img/2018_2020_2021_2022-08.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+— SXXĐ h h
+— F.\ ) é LẺ Xin chào, Nguyễn Trung Hiếu.
+Điểm: 5
+Câu 1. Đua robot (5 điểm)
+Có hai robot đang chuyên động thăng đêu, cùng chiêu trên cùng một con đường, robot thứ nhất
+đang ở vị trí S; di chuyên với vận tôc là Vị m/s, robot thứ hai đang ở vị trí S; di chuyên với vận tôc là
+V; m/s. Hỏi sau bao nhiêu lâu thì hai robot gặp nhau?
+Dữ liệu vào từ file văn bản DRB.INP:
+© Dòng đâutiên gồm số nguyên đương Š¡ mô tả vị trí của robot thứ nhất:
+® - Dòng thứ hai gôm sô nguyên dương Vị mô tả vận tôc của robot thứ nhật;
+® - Dòng thứ ba gôm sô nguyên dương Š; mô tả vị trí của robot thứ hai:
+«_ Dòng thứ tư gồm số nguyên dương ; mô tả vận tốc của robot thứ hai.
+Các đơn vị khoảng cách được tính bằng mét, thời gian được tính bằng giây và S # Š;:
+S.,5;,Vụ,V; < 109.
+Kết quả ghỉ ra file văn bản DRB.OUT:
+In ra một số nguyên là phân nguyên của kết quả - thời gian mà hai robot gặp nhau. Néu hai robot
+không thê gặp nhau thì in ra —1.
+Ví dụ:
+TT
+2 Sau 2.5 giây hai robot sẽ gặp nhau:
+5 2+5Xx2.5 = 145
+vị 7+3x2.5 = 14.5
+3 Phân nguyên của 2.5 là 2.
+2 -1 Hai robot càng đi càng xa nhau.
+3
+ý/
+5
+@ cs22-Chuỗi ARN_ »›;››
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Đề THCS TÔNG HỢP
+201 8Téi BảhQ,x86)bsg
+9 ngày 23:59:51
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 8/11
+===== PAGE img/2018_2020_2021_2022-09.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+— XP và ` z ra,
+—= A ) é LẺ Xin chào, Nguyễn Trung Hiếu.
+được mã hoả băng một xâu 5 gõm các ki tự 'A','U','Œ,'Xˆ. Họ muôn cät tử chuõi ARN đö một mạch.
+(được mã hoá băng xâu X) cho trước.
+Yêu câu: từ chuỗi ARN S có thê cắt được ra tối đa bao nhiêu đoạn mạch X.
+Dữ liệu vào từ file văn bản 4RN.INP:
+© _ Dòng đầu tiên gồm một xâu kí tự S mô tả chuỗi ARN: _
+s - Dòng thứ hai gôm một xâu kí tự X mô tả đoạn mạch cân cắt ra.
+Các xâu chỉ gôm các kí tự “A', “U', “G!, 'X” và độ dài các xâu không quá 10° kí tự.
+Kết quả ghỉ ra file văn bản ARN.OUT:
+Một số nguyên duy nhất là kết quả của bài toán.
+Ví dụ:
+^AUAUGXXAUGXGX AUAUGXXAUGXGX
+Fan =1
+ARAAA
+TÔ B77
+?« Nẻ ..
+cs22-Tải bài giảng»: 5ì:
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 4
+Câu 3. Tải bài giảng (2 điểm)
+Do ảnh hưởng của địch bệnh, các lớp học sẽ học kết hợp cả hình thức trực tiếp và trực tuyến. Đề
+học sinh có thê hiệu kĩ hơn về bài học, giáo viên lưu lại video các bải giảng và tải lên nhóm lớp cho học
+sinh xem lại.
+Một video bài giảng dài Z giây. Dung lượng mà video cân phát 1 giây là X MB. Nhưng mạng
+nhà An lúc đó chỉ có thê tải được Y MB trong 1 giây.
+An muốn xem bài giảng mà không phải dừng lại giữa chừng. An quyết định trước khi bắt đầu
+xem, sẽ đợi trước Tọ giây đề bài giảng được tải xuông một dung lượng nhất định. Một video bài giảng
+được phát liên tục nêu tông dung lượng tại thời điêm bất kì mà An đã tải về lớn hơn hoặc bảng tông
+đung lượng của đoạn video tính đến thời điểm đó.
+'Yêu câu: Hãy giúp An tìm lượng thời gian ít nhất Tạ mà An phải đợi đề có thể xem liên tục.
+Dữ liệu vào từ file văn bản TBG.INP:
+Gồm một dòng chứa ba số nguyên dương X,Y,Z (1 < X,Y,Z < 10Š;Y < X);
+Kết quả ghỉ ra file văn bản TBG.OUT:
+Một số nguyên đương Tọ là thời gian ít nhất mà An phải đợi.
+Ràng buộc:
+® _ Có 809 số test ứng với 809% số điềm của bài thoả mãn: 1 < X,Y,Z < 100;
+® 20% số test còn lại ứng với 209% số điểm của bài không có ràng buộc gì thêm.
+Ví dụ:
+|7ee.w|rpe.or| Giai |
+- An đợi trước 3 giây nên An đã tải được sẵn 3 x 1 = 3 MB.
+- Tại giây thứ nhất của video, dung lượng mà An tải được sẽ là 3 + 1 = 4 MB,
+vừa băng dung lượng mà video phát trong 1 giây là 4 MB.
+10 32 - An đợi trước 5 giây nên An đã tải được sẵn 5 X 3 = 15 „
+- Tại giây thứ nhất của video, dung lượng mà Antäi được ĐÔ TICS TOjNG HỢP
+MB. Lớn hơn dung Ì mà video phát trong 1 giây là 1 Ề
+- Tại giây thứ _.n dung ..n tủ m được 201 Đrái Đá!Q, xổ6)blg
+MB. Lớn hơn dung lượng mà video phát trong 2 giây là 2cm
+9 ngày 23:59:51
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 9/11
+===== PAGE img/2018_2020_2021_2022-10.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+— SXXĐ h "
+— ".\ ) é Rêệg Xin chào, Nguyễn Trung Hiếu.
+` ~ ^
+@ cs22-Hình chữ nhật ss;:›
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 3
+Câu 4. Hình chữ nhật (3 điể)
+Cho một hình chữ nhật gồm Ñ dòng và M cột. Các dòng được đánh số từ 1 đến W, từ trên xuống
+đưới. Các cột được đánh số từ 1 đến M, từ trái sang phải. Ô ở đòng thứ ¡ và cột thứ j được gọi là ô (¡, 7)
+và có diện tích là 1 đơn vị. Có một số ô đã được điền sẵn kí tự 'X'.
+Yêu câu: tìm hình chữ nhật con có diện tích lớn nhất chỉ chứa duy nhất một kí tự 'X'.
+Dữ liệu vào từ file văn bản HCNV.LNP:
+®© Dòng đầu tiên gồm ba số nguyên dương W,M,K (N,M < 10!;K < 10) mô tả kích thước của
+hình chữ nhật và số lượng kí tự 'X! có trong hình chữ nhật;
+e -K dòng sau, mỗi dòng gồm hai số nguyên đương d và c là chỉ số dòng và cột của ô điền kí tự 'X!
+(4<N;c<M).
+Kết quả ghỉ ra file văn bản HCN.OUT:
+Ghi ra điện tích của hình chữ nhật lớn nhất thoả mãn yêu câu đề bài.
+Ràng buộc:
+e_ Có 50% số test tương ứng với 50% số điểm thoa mãn: W,M < 50;
+œ 30% số test khác tương ứng với 30% số điêm thoả mãn: W,M < 500;
+e_ 20% số test còn lại tương ứng với 20% số điểm không có rảng buộc gì thêm.
+Ví dụ:
+[am | mem | mm |]
+454
+23 m5
+25
+3 3
+s 5 1
++ "x
+cs22-Cổ phiếu »›:::¡
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 3
+Đề THCS TÔNG HỢP
+201 8Téi BảhQ,x86)bsg
+9 ngày 23:59:51
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 10/11
+===== PAGE img/2018_2020_2021_2022-11.png =====
+21:30 29/12/26 Đề THCS TỎNG HỢP 2018, 2020, 2021, 2022 - VNO.J: VNOI Online Judge
+Eeta-4 ` x ˆ
+:. BS LẺ Xin chào, Nguyễn Trung Hiếu.
+box
+VONg /V ngay In HƯỢt Iâ 441,42, ...,/4y. BI€T rang moI ngay Hình Chi thực niẹn mọt trong nnững noạt
+động sau: ' -
+1. Mua một cô phiêu VNI; -
+2. Bán số lượng cô phiểu VNI bất kì mà Bình đang sở hữu;
+3. Không thực hiện bât kì giao dịch nào.
+Yêu câu: Bình thực hiện mua bán cô phiều VNI như thế nào để thu được lợi nhuận lớn nhất nếu anh ấy
+tham gia mua bán bắt đâu từ ngày thứ T cho trước?
+Dữ liệu vào từ file văn bản VINI.LNP:
+©_ Dòng đầu tiên gồm số nguyên dương W (N < 105) là số ngày biết giá cô phiểu;
+e Dòng thứ hai gồm N số nguyên dương 4, 4;,..., 4y tương ứng là giá của một cỗ phiếu VNI
+trong từng ngày (4; < 10); 1 <¡ <Ñ);
+© _ Dòng thứ ba gồm một số nguyên dương Q là số lượng truy vấn (2 < 10Ê);
+© Q dòng sau, mỗi dòng gồm một số nguyên dương 7 (T < N) thể hiện cho ngày đâu tiên mà
+Bình tham gia việc mua bán cô phiêu VNI.
+Kết quả ghỉ ra file văn bản VWI.OUT: Q dòng, mỗi dòng gồm một số nguyên duy nhất là lợi nhuận lớn
+nhât mà Bình thu được ở môi truy vẫn tương ứng.
+Ràng buộc:
+œ Có 50% số test ứng với 50% số điểm của bài thoả mãn: W < 1000; Q = 1;
+©_ 30% số test khác ứng với 30% số điểm của bài thoả mãn: W < 10; = 1;
+e 20% số test còn lại ứng với 20% số điểm của bài không có ràng buộc gì thêm.
+Ví dụ:
+[xen | wớm | 7 SN
+4 7 Bình bắt đầu tham gia mua bán VNI vào ngày 1:
+1254 0 -_ Ngày L: mua 1 VNI với giá là 1.
+2 -_ Ngày 2: mua 1 VNI với giá là 2.
+3% ~_ Ngày 3: bán 2 VNI với giá là 5.
+3 ~_ Ngày 4: không mua hay bán VNI vào ngày này.
+Lợi nhuận thu được là: —1 — 2 + 2 x 5 = 7.
+Bình bắt đầu tham gia mua bán VNI vào ngày 3:
+~_ Binh không mua bán VNI vào ngày 3 và ngày 4.
+= Lợi nhuận thu được là: 0.
+dựa trên nền tảng DMOJ | theo dõi VNOI trên Github và Facebook
+https://oj.vnoi.info/contest/cvahn_ dethcs18202122/all 11/11

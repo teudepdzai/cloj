@@ -1,0 +1,102 @@
+===== PAGE img/2020-1.png =====
+21:26 29/12/26 Đề THCS 2020 - VNO.J: VNOI Online Judge
+A BS Hồn Xin chào, Nguyễn Trung Hiếu.
+@ Thông tin |: Bảng xếp hạng lút Các bài nộp
+8 Trường THPT Chuyên Chu Văn An, Hà Nội
+Xã ` ~ x-
+c2-20 Bài 1. Tìm k chữ số
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Cho hai số nguyên đương n và k. Ta định nghĩa n! = 1 x 2 x 3 x... xn.
+Yêu câu: Tìm k chữ số đầu tiên của n!, với k luôn nhỏ hơn hoặc bằng số chữ số của n!.
+Dữ liệu: Vảo từ tệp văn bản CAU1.TNP chứa hai số n và k (1 <k< 1§, l<n< 10).
+Kết quâ: Ghi ra tệp văn bản CAU1.OUT k chữ số đầu tiên của n!.
+tý dụ:
+CAUI.OUT Giải thích
+10! = 3628800, ba chữ số đầu tiên là 362.
+`éÑe ? ` -..
+® c2-20 Bài 2. Chủ đề (5 điểm)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 2: Chủ đề (5 điểm) Tên tệp chương trình: CAU2.*
+Công ty HNP tô chức một cuộc thi vẽ tranh cho thiếu nhỉ toàn thế giới và nhận được sự
+tham gia nhiệt tình của đông đảo thiếu nhi. Có n bức tranh tham gia cuộc thi. Tranh dự thi được
+đánh số từ 1 đến n và được phân loại theo chủ đề. Theo kết quả phân loại, bức tranh thứ ¡ có chủ
+đề ai (1 <¡<n).
+Ban giám khảo muốn biết có bao nhiêu chủ đề khác nhau để phân công giám khảo chấm.
+Vì số lượng bức tranh dự thi nhiều, nên công việc này tương đối khó khăn.
+Yêu cầu: Hãy giúp Ban giám khảo xác định số chủ đề khác nhau trong cuộc thi.
+Dữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng đầu tiên chứa một số nguyên n (1 <n < 109);
+- Dòng thứ hai chứa n số nguyên at, ãa, .. .. aa (1 < a¡< 105,  <i< n).
+Kết quả: Ghi ra tệp văn bản CAU2.OUT một số nguyên là số lượng chủ đề khác nhau.
+Ví dụ:
+CAU2.INP CAU2.OUT Giải thị
+11 Các chủ đề trong cu(
+12345121275 3,4.5.7. %ới Báhd›p|hang
+https://oj.vnoi.info/contest/cvahn_ c220/all 1/3
+===== PAGE img/2020-2.png =====
+21:26 29/12/26 Đề THCS 2020 - VNO.): VNOI Online Judge
+A BS Hồn Xin chào, Nguyễn Trung Hiếu.
+XỬ kCC CV ĐI Ở, 742 DIAJ1y€II Q2
+Lá ~“ x
+lớn nhất (5 điểm)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 3: Số nguyên tó lớn nhất (5 điểm) Tên tệp chương trình: CAU3.*
+
+Trong giờ ra chơi, An nghĩ ra một câu đồ như sau:
+
+An chọn một số nguyên tố P và đem dầu vào xâu ký tự T sao cho P là số nguyên tố có giá
+trị lớn nhất trong số các số nguyên tố tạo được từ các xâu con của T (xâu con của một xâu tự
+T là một chuỗi liên tiếp các Ñý tự trong 1).
+
+An đồ các bạn tìm số nguyên tố P mà An đã dấu trong xâu T.
+Yêu cầu: Cho xâu ký tự T có độ dài không quá 103 ký tự. Hãy tìm số nguyên tố P mà An đã dấu
+trong xâu T biết P có giá trị nhỏ hơn 105. Dữ liệu cho đảm bảo T chứa ít nhất một số nguyên tố.
+Dữ liệu: Vào từ tệp văn bản CAU3.INP chứa xâu T.
+Kết quả: Ghi ra tệp văn bản CAU3.OUT số P tìm được.
+Ví dụ:
+
+CAU3.INP CAU3.OUT
+
+tt1234#abchgsjid5426 | 23 Số nguyên tổ P là 23 vì T chứa các xâu con
+ứng với các số nguyên tô 2, 3, 23 và 5.
+`®* ` ~“
+c2-20 Bài 4. Mua hàng khuyến
+mãi (4 điểm)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 977M
+Điểm: 4
+đới Bahd›éšp|hạng |
+https://oj.vnoi.info/contest/cvahn_ c220/all 2/13
+===== PAGE img/2020-3.png =====
+21:26 29/12/26 Đề THCS 2020 - VNO.J: VNOI Online Judge
+#XXIk - "
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+một khách hàng thân thiết, nên trung tâm gửi cho Bình một danh sách n loại mặt hàng khuyến
+mãi, được đánh số từ 1 đến n. Mặt hàng thứ ¡ có giá khuyến mãi x; đồng, giá trị thực là y¡ đồng
+và số lượng là z¡ (1 <¡<n).
+Bình có số tiền m đồng để mua các loại mặt hàng khuyến mãi và mong, muốn đạt được
+tổng giá trị thực của các loại mặt hàng có thể mua được là lớn nhất. Vì số lượng hàng khuyến
+mãi nhiều, nên Bình không biết phải chọn mua những loại mặt hàng nào, số lượng bao nhiêu
+cho phù hợp với số tiền của mình.
+Yêu cầu: Hãy giúp Bình mua các loại mặt hàng của trung tâm mua sắm HN, sao cho không vượt
+quá số tiền m và đạt tổng giá trị thực của các loại mặt hàng có thể mua được là lớn nhất.
+Dữ liệu: Vào từ tệp văn bản CAU4.INP:
+- Dòng đầu tiên chứa hai số nguyên dương n và m (1 <n <500, 1 <m<5x109;
+- Dòng thứ ¡ trong n dòng tiếp theo ghi ba số nguyên dương x¿, y¡ và z¡ lần lượt là giá trị
+khuyến mãi, giá trị thực và số lượng của loại mặt hàng thứ ¡ (1 <x¡< 10%, 1<y¡< 10%, 1<z¡< 100,
+1<i<n).
+Kết quả: Ghi ra tệp văn bản CAU4.OUT:
+- Dòng đầu là tông giá trị đạt được;
+- Dòng thứ ¡ trong n dòng tiếp theo ghi số kị (1 < ¡ < n) là số lượng loại mặt hàng thứ ¡
+được chọn mua. Nếu có nhiều cách chọn thỏa mãn, thì đưa ra cách chọn có chỉ số loại mặt hàng
+nhỏ nhất là nhiều nhất.
+Ví dụ:
+9101 0 một loại mặt hàng thứ 5Š, tông giá trị
+233 0 là: 28.
+233 0
+364 3
+5 104 Íÿ
+dựa trên nần tảng DMOJ | theo dõi VNOI trên Github và Faceboolc
+https://oj.vnoi.info/contest/cvahn_ c220/all 3/3

@@ -1,0 +1,24 @@
+                                 BÀI I – CHỢ XUÂN
+Nhà trường tổ chức Hội chợ xuân kéo dài trong 7 ngày, giá thuê một gian hàng là K
+đồng/ngày. Lớp An có N đồng, muốn thuê một gian hàng trong 7 ngày để bán thiệp. Hỏi số
+tiền còn lại sau khi thuê gian hàng của lớp An là bao nhiêu?
+
+Dữ liệu vào (CHOXUAN.INP):
+- Dòng 1: Một số nguyên dương N (N ≤ 109) – số tiền lớp An có.
+- Dòng 2: Một số nguyên dương K (K ≤ 109) – giá thuê gian hàng trong 1 ngày.
+
+Dữ liệu ra (CHOXUAN.OUT):
+Một số nguyên là số tiền còn lại của lớp An sau khi thuê gian hàng trong 7 ngày. Nếu không
+đủ tiền thuê thì in ra -1.
+
+                    CHOXUAN.INP                        CHOXUAN.OUT
+                       1000000
+                                                           650000
+                        50000
+                        350000
+                                                              0
+                         50000
+                        200000
+                                                             -1
+                         50000
+

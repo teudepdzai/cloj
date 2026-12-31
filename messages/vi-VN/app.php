@@ -276,5 +276,17 @@ return [
     'Runtime Error' => 'Runtime Error',
     'Compile Error' => 'Compile Error',
     'System Error' => 'System Error',
-    'No Test Data' => 'No Test Data'
+    'No Test Data' => 'No Test Data',
+    'All' => 'Tất cả',
+    'Actions' => 'Hành động',
+    'Hide' => 'Ẩn',
+    'Unhide' => 'Hiện',
+    'Are you sure you want to rejudge this submission?' => 'Chấm lại bài nộp này?',
+    'Are you sure you want to hide this submission?' => 'Ẩn bài nộp này khỏi trang công khai?',
+    'Are you sure you want to delete this submission?' => 'Xóa vĩnh viễn bài nộp này?',
+    'Submission has been queued for rejudge.' => 'Đã đưa bài nộp vào hàng đợi chấm lại.',
+    'Submission has been deleted.' => 'Đã xóa bài nộp.',
+    'Submission has been hidden.' => 'Đã ẩn bài nộp.',
+    'All contests (incl. standalone)' => 'Tất cả cuộc thi (kể cả bài lẻ)',
+    'Submission has been unhidden.' => 'Đã hiện lại bài nộp.'
 ];

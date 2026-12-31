@@ -1,0 +1,127 @@
+===== PAGE img/2023_2024-1.png =====
+SỞ GIÁO DỤC VÀ ĐÀO TẠO KÌ THỊ CHỌN HỌC SINH GIỎI LỚP 9 CẤP THÀNH PHỐ
+HÀ NỘI NĂM HỌC 2023 - 2024
+ĐỀ CHÍNH THỨC NHA TẤN ĐANG
+Ngày thi: 21 tháng 01 năm 2024
+Thời gian làm bài: 150 phút
+(Đề thi gồm 03 trang)
+TỎNG QUAN ĐÈ THỊ
+¬¬ Tên tệp Tên tệp Tên tệp
+STT Tên bài chương trình dữ liệu vào kết quả ra
+HOAHOC.* HOAHOC.INP HOAHOC.OUT
+UOCCHUNG.* |  UOCCHUNG.INP UOCCHUNG.OUT
+TROCHOI.* TROCHOI.INP TROCHOI.OUT
+ROBOT.* ROBOT.INP ROBOT.OUT
+DOANTOT.* DOANTOT.INP DOANTOT.OUT
+Chú ý: Dấu * được thay thế bởi PS, CPP, PY của ngôn ngữ lập trình được sử dụng tương
+ứng là Pascal, C/C++ hoặc Python.
+Bài I (5,0 điểm) Hóa học
+===== PAGE img/2023_2024-2.png =====
+Bài I (5,0 điểm) Hóa học
+Cho phương trình hóa học sau: 3Fe + 202  Fez0Oa.
+Cho biết số mol của Fe là A, số mol của Oz là B.
+Yêu cầu: Hãy lập trình đưa ra phần nguyên số mol của chất sản phâm FesOa.
+Dữ liệu vào từ tệp văn bản HOALHOC INP-
+- Một dòng duy nhất chứa hai số tự nhiên A (A < 1018) và B (B < 1018).
+Kêt quả giun ra tệp văn bản HOAHOC.OQUT-
+- Một số tự nhiên duy nhất là kết quả của bài toán.
+Ví dụ:
+HOAHOC. TNP HOAHOC .OUT
+10 10 ` 13
+===== PAGE img/2023_2024-3.png =====
+Bài H (5,0 điểm) Ước chung
+Cho trước hai số nguyên dương A và B.
+Yêu cầu: Hãy lập trình đưa ra ước chung lớn thứ hai của A và B.
+Dữ liệu vào từ tệp văn bản UOCCHUNG.LNP:
+- Một dòng duy nhất chứa hai số tự nhiên A và B (A < 1012, B < 1012).
+Kết quả ghỉ ra tệp văn bản UOCCHUNG.OUT:
+- Một số nguyên dương duy nhất là kết quả của bài toán.
+Rèàng buộc:
+- Có 80% số test tương ứng 80% số điểm có A < 1000, B < 1000.
+- 20% số test còn lại tương ứng 20% số điểm không có ràng buộc gì thêm.
+Ví dụ:
+UOCCHUNG. TNP UOCCHŨNG . OUT
+30 40 Ma wW
+===== PAGE img/2023_2024-4.png =====
+Bài II (2,0 điểm) Trò chơi
+Bạn có một nhân vật cân được tăng chỉ sô sức mạnh. Nhân vật của bạn có N kĩ năng được đái
+thứ tự từ I đến N. Kĩ năng thứ ¡ (1 < ¡ < N) có hai loại chỉ số tăng tiến là s¡ và e¡. Trong lần đầu ti
+tăng cấp kĩ năng thứ 1, nhân vật của bạn nhận được (s¡ + e¡) chỉ số sức mạnh. Trong các lần tiếp th
+tăng cấp kĩ năng thứ 1, nhân vật của bạn chỉ nhận được thêm e¡ chỉ số sức mạnh. Bạn có thể tăng cí
+một kĩ năng bất kì không giới hạn số lần. Trò chơi diễn ra trong M phút, mỗi phút nhân vật của b;
+nhận được một lần tăng cấp kĩ năng.
+Yêu cầu: Hãy tìm chỉ số sức mạnh lớn nhất mà nhân vật của bạn có thê đạt được sau M phút chơ:
+Dữ liệu vào từ tệp văn bản TROCHOLINP:
+- Dòng đầu tiên chứa số hai số nguyên dương Ñ và M(1 <N <105,1<M < 109).
+- Dòng thứ ¡ trong N dòng tiếp theo chứa hai số nguyên dương s¡ và e¡ (Si < 109, e¡ < 109).
+Kết quả ghi ra tệp văn bản TROCHOLOUT:
+- Một số nguyên dương duy nhất là chỉ số sức mạnh lớn nhất mà nhân vật của bạn có thê đạt được.
+Ràng buộc:
+- Có 40% số test tương ứng 40% số điểm có M =2.
+- 40% số test tương ứng 40% số điểm có M < 100.
+- 20% số test còn lại tương ứng 20% số điểm không có ràng buộc gì thêm.
+Vĩ dụ:
+TROCHOT .TNP
+34 23 Cách nâng cấp tối ưu nhất là:
+22 - Nâng cấp 3 lần kĩ năng 2.
+25 - Nâng cấp 1 lần kĩ năng 3.
+5 1
+===== PAGE img/2023_2024-5.png =====
+Bài IV (3,0 điểm) Robot
+Cho một bảng số nguyên dương A có N hàng, M cột và một số nguyên dương K. Số nằm ở hàng ¡,
+cột J có tọa độ là (1, J) và có giá trị là A:¡¡. Một con robot đang đứng ở ô (I, l) và cần di chuyền đến ô
+(M,N). Khi đứng ở ô (i, j), robot chỉ có thể đi chuyển vào ba ô (¡, j + 1), (+ 1, j) hoặc ( + 1, j + 1).
+Cho Q truy vẫn, mỗi truy vấn gồm một số tự nhiên X (X < K). Với mỗi truy vấn, hãy cho biết đường đi
+của robot từ ô (1, 1) đến ô (M, N) có thể đi qua nhiều nhất bao nhiêu ô (¡, j) thỏa mãn A¡j mod K = X.
+Yêu cầu: Hãy trả lời Q truy vấn của đề bài.
+Dữ liệu vào từ tệp văn bản ROBOT.INP:
+- Dòng đầu tiên chứa ba số nguyên dương N,M, Q,K (1<N,M <1000, 1<Q< 105, 1<K< 109).
+- Trong N dòng tiếp theo, dòng thứ ¡ chứa M số nguyên dương biểu diễn bảng A (1 < A¡; < 109)
+- Trong Q dòng tiếp theo, mỗi dòng chứa một số tự nhiên X thể hiện truy vấn tương ứng.
+Kết quả ghỉ ra tệp văn bản ROBOT.OUT:
+- Gồm Q dòng, mỗi dòng chứa một số tự nhiên là kết quả của truy vấn tương ứng.
+Ràng buộc:
+- Có 20% số test tương ứng 20% số điểm có M = I.
+- 20% số test tương ứng 20% số điểm có M =2, Q < 1000.
+- 30% số test tương ứng 30% số điểm có M, N, K <300.
+- 30% số test còn lại tương ứng 30% số điểm không có ràng buộc gì thêm.
+Vĩ dụ:
+3426 5 Ở lần lượt hai truy vấn, robot có thể đi như sau:
+1117 3
+2891
+1342 BHHHHNV.==ä
+:
+B B
+===== PAGE img/2023_2024-6.png =====
+Bài V (3,0 điểm) Đoạn tốt
+Một đoạn thẳng trên trục số được biểu diễn bởi hai số L, R lần lượt là điểm đầu và điểm cuối của
+đoạn thăng đó. Một tập hợp đẹp là tập hợp mà mỗi đoạn thăng trong tập hợp đó có ít nhât I điêm
+chung với một đoạn khác trong tập. Tập hợp chỉ có 1 đoạn thăng là tập hợp đẹp. Độ tôt của một tập
+hợp đẹp là sô lượng đoạn thăng trong tập hợp đó. Ví dụ:
+- Tập hợp {(1, 2)} là tập hợp đẹp có độ tốt là I.
+- Tập hợp {(1, 5), (4, 7), (5, 8)} là tập hợp đẹp có độ tốt là 3.
+- Tập hợp {(1, 4), (3, 5), (6ó, 8)} không là tập hợp đẹp.
+Có N đoạn thắng được đánh số từ 1 đến N. Đoạn thẳng thứ ¡ được biểu diễn bởi hai số nguyên L¡ và R¡.
+Người ta thực hiện như sau: Thêm lân lượt các đoạn thăng theo thứ tự từ 1 đên N, quy tắc như sau:
+- Nếu đoạn (L¡, R¡) có điêm chung với một tập hợp đẹp đã có thì thêm (L¡, Rị) vào tập hợp đẹp đó.
+- Nếu (L¡, R¡) không có điểm chung với tập hợp đẹp nào thì tạo một tập hợp mới có I đoạn thắng là
+(L¡, R.).
+- Nếu hai tập hợp đẹp giao nhau thì gộp hai tập hợp đó thành một tập hợp đẹp lớn.
+Yêu cầu: Sau khi thêm đoạn thắng thứ i, hãy tính tích độ tốt của các tập hợp đẹp lúc đó.
+Dữ liệu vào từ tệp văn bản DOANTOT-.INP:
+- Dòng đầu tiên là số nguyên dương N (1 < N < 109).
+- Trong N dòng tiếp theo, dòng thứ ¡ chứa hai số nguyên đương L¡, R¡ (L¿ < Rị < 109).
+Kết quả ghỉ ra tệp văn bản DOANTOT.OUT:
+- Gồm N dòng, dòng thứ ¡ chứa một số nguyên đương là số tích độ tốt của các tập hợp đẹp sau khi thêm
+vào đoạn thắng thứ I, chia dư cho 10” + 7.
+Ràng buộc:
+- Có 30% số test tương ứng 30% số điểm có L¡ = Rị V 1<¡<N,NÑ <30.
+- 50% số test tương ứng 50% số điểm có R¡ < 1000 v 1<iï<N,N<....
+- 20% số test còn lại tương ứng 20% số điểm không có ràng buộc gì thêm.
+Vĩ dụ:
+6 1 Sau khi thêm đoạn thẳng thứ:
+13 1 1: Có 1 tập đẹp độ tốt 1.
+45 2 2: Có 2 tập đẹp độ tốt 1.
+57 4 3 : Có 1 tập đẹp độ tốt 1, 1 tập đẹp độ tốt 2.
+34 k 4 : Có 2 tập đẹp độ tốt 2.
+3 41 6: Có 3 tập đẹp độ tốt 2.

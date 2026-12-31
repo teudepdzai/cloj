@@ -15,7 +15,7 @@ class SolutionSearch extends Solution
     public function rules()
     {
         return [
-            [['id', 'problem_id', 'time', 'memory', 'result', 'language', 'contest_id', 'status', 'code_length'], 'integer'],
+            [['id', 'problem_id', 'time', 'memory', 'result', 'language', 'contest_id', 'status', 'hidden', 'code_length'], 'integer'],
             [['created_by', 'created_at', 'ip', 'judgetime', 'judge'], 'safe'],
             [['username', 'pass_info'], 'string'],
         ];
@@ -38,6 +38,7 @@ class SolutionSearch extends Solution
                 }
             ]);
             if (Yii::$app->user->isGuest || Yii::$app->user->identity->role != User::ROLE_ADMIN) {
+                $query->andWhere(['hidden' => 0]);
                 $lockTime = strtotime($contest->lock_board_time);
                 $endTime = strtotime($contest->end_time);
                 $currentTime = time();
@@ -59,7 +60,7 @@ class SolutionSearch extends Solution
             // Admin (giao vien) thay tat ca bai nop de theo doi; nguoi dung khac giu nguyen loc cu.
             $isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->role == User::ROLE_ADMIN;
             if (!$isAdmin) {
-                $query = $query->where(['status' => Solution::STATUS_VISIBLE]);
+                $query = $query->where(['status' => Solution::STATUS_VISIBLE, 'hidden' => 0]);
             }
         }
 
@@ -98,6 +99,7 @@ class SolutionSearch extends Solution
             'pass_info' => $this->pass_info,
             'contest_id' => $this->contest_id,
             'status' => $this->status,
+            'hidden' => $this->hidden,
         ]);
 
         $query->andFilterWhere(['like', 'created_by', $this->created_by])

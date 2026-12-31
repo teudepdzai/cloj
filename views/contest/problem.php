@@ -32,6 +32,9 @@ foreach ($problems as $key => $p) {
 $sample_input = unserialize($problem['sample_input']);
 $sample_output = unserialize($problem['sample_output']);
 $loadingImgUrl = Yii::getAlias('@web/images/loading.gif');
+$submitLimit = isset($submitLimit) ? intval($submitLimit) : 0;
+$usedAttempts = isset($usedAttempts) ? intval($usedAttempts) : 0;
+$remainingAttempts = $submitLimit > 0 ? max(0, $submitLimit - $usedAttempts) : 0;
 ?>
 <div class="problem-view">
     <div class="text-center">
@@ -105,9 +108,19 @@ $loadingImgUrl = Yii::getAlias('@web/images/loading.gif');
             <?php endif; ?>
             <hr>
             <h3 id="submit-code">Nộp bài</h3>
+            <?php if ($submitLimit > 0): ?>
+                <div class="alert <?= $remainingAttempts > 0 ? 'alert-info' : 'alert-warning' ?>">
+                    Lượt nộp bài: đã dùng <strong><?= $usedAttempts ?>/<?= $submitLimit ?></strong> — còn lại <strong><?= $remainingAttempts ?></strong> lượt.
+                    <?php if ($remainingAttempts <= 0): ?>
+                        <div><strong>Bạn đã dùng hết lượt nộp bài cho bài này.</strong></div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
             <div class="content-wrapper">
                 <?php if ($model->isContestEnd() && time() < strtotime($model->end_time) + 5 * 60): ?>
                     Kỳ thi đã kết thúc. Có thể nộp bài sau khi kết thúc 5 phút.
+                <?php elseif ($submitLimit > 0 && $remainingAttempts <= 0): ?>
+                    <div class="alert alert-warning">Bạn đã dùng hết <?= $submitLimit ?>/<?= $submitLimit ?> lượt nộp bài cho bài này. Không thể nộp thêm.</div>
                 <?php else: ?>
                     <?php if (Yii::$app->user->isGuest): ?>
                         <?= app\widgets\login\Login::widget(); ?>

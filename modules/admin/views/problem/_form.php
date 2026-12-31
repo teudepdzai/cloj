@@ -22,6 +22,10 @@ use yii\helpers\Url;
         'template' => "{label}\n<div class=\"input-group\">{input}<span class=\"input-group-addon\">MByte</span></div>",
     ])->textInput(['maxlength' => 128, 'autocomplete'=>'off']) ?>
 
+    <?= $form->field($model, 'submit_limit', [
+        'template' => "{label}\n{input}\n<div class=\"hint-block\">Số lần nộp bài tối đa của mỗi học sinh cho bài này (tính cả các lần nộp cũ). Bỏ trống nếu không giới hạn.</div>{error}",
+    ])->textInput(['maxlength' => 3, 'placeholder' => 'Không giới hạn', 'autocomplete' => 'off']) ?>
+
     <?= $form->field($model, 'status')->radioList([
         1 => Yii::t('app', 'Visible'),
         0 => Yii::t('app', 'Hidden'),

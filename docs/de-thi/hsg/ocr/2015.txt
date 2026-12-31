@@ -1,0 +1,100 @@
+===== PAGE img/2015-1.png =====
+21:29 29/12/26 Đề THCS 2015 - VNO.: VNOI Online Judge
+gxx
+A - BC 6 Bố
+Đề THCS 2015
+@ Thông tin |: Bảng xếp hạng lút Các bài nộp
+8 Trường THPT Chuyên Chu Văn An, Hà Nội
+é) Đề THCS 2015_b†
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Trong trường hợp đề bài hiển thị không chính xác, bạn có thể tải đề bài tại
+đây: Đề bài
+đới Bảhd›xếb›ñàng |
+https://oj.vnoi.info/contest/cvahn_c215/all 1/4
+===== PAGE img/2015-2.png =====
+21:29 29/12/26 Đề THCS 2015 - VNO.!: VNOI Online Judge
+Câu 1: Phương trình (6 điểm)
+Cho phương trình ax + by = c, với a, b, c là các số nguyên đương
+Yêu cầu: Tìm số lượng cặp (x,y). với x, y nguyên dương, là ngh:
+Dữ liệu: Vào từ tếp văn bản CAUI.INP một dòng duy nhất chức
+mỗi số không vượt quá 101.
+Kết quả: Ghi ra tệp văn bản CAU1.OUT số lượng các cặp ng
+phương trình.
+Vĩ dụ:
+CAUI.INP CAUI.OUT G¡
+2420 4 Các cặp nghiệm ngư
+trình 2x + 4y = 20 là
+đới Bảhd›xếb›ñàng |
+https://oj.vnoi.info/contest/cvahn_c215/all 2!14
+===== PAGE img/2015-3.png =====
+21:29 29/12/26 Đề THCS 2015 - VNO.J: VNOI Online Judge
+#XXIk : - "
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+TH Tre Tem sn men Vi nermesy "ốc.
+Cho phương trình ax + by = e, với a, b, e là các số nguyên dương.
+Yêu cầu: Tìm số lượng cặp (x,y), với x, y nguyên đương, là nghiệm của phương trình.
+D# liệu: Vào từ tập văn bản CAU1.INP một dòng duy nhất chứa ba số nguyên đương a, b, c,
+mỗi số không vượt quá 10°.
+KẾ/ quả: Ghi ra tệp văn bản CAU1.OUT số lượng các cặp nghiệm nguyên dương (x,y) của
+phương trình.
+Vĩ dụ:
+trình 2x + 4y = 20 là: (2,4). (4.3), (6,2). (8,1).
+Đề THCS 2015_b2
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 2: Chia nhóm (5 điểm) Tên tệp chương trình: CAU2.*
+Cho n số nguyên ai, a;,..., an. Người ta muốn chia n số nguyên này thành các nhóm, trong mỗi
+nhóm hiệu của số lớn nhất và số nhỏ nhất không vượt quá số nguyên dương h cho trước.
+Yêu cầu: Xác định số lượng nhóm ít nhất khi chia nhóm n số nguyên đã cho thỏa mãn điều
+kiện trên.
+Dữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng đầu chứa hai số nguyên dương n và h, n< 103, h< 109;
+- Trong n dòng tiếp theo, dòng thứ ¡ (1 < ¡ < n) chứa số nguyên a; có giá trị tuyệt đôi không
+vượt quá 10°.
+Kết quả : Ghi ra tệp văn bản CAU2.OUT số lượng nhóm ít nhất tìm được.
+Ví dụ :
+63 2 Có thê chia 6 sô đã cho thành hai nhóm. Nhóm thứ
+-7 nhât gôm các sô thứ 1, thứ 3, thứ 6 và nhóm thứ hai
+27 là các sô còn lại. Hai nhóm này đêu có hiệu của sô
+-5 lớn nhât và sô nhỏ nhật là 2 nhỏ hơn 3.
+-6
+Đề THCS 2015_b3
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5 đới Bảhd›xếb›ñàng
+https://oj.vnoi.info/contest/cvahn_c215/all 3/4
+===== PAGE img/2015-4.png =====
+21:29 29/12/26 Đề THCS 2015 - VNO.J: VNOI Online Judge
+L
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+biểu diễn số t = p.pa....pe. trong đó p; (1 < ¡ < k) là các số nguyên tố (k có thể bằng I); tiếp
+theo viết các số p, pz, ..., px theo một thứ tự nào đó liên tiếp nhau để nhận được số nguyên
+dương x.
+Yêu cầu: Tìm giá trị lớn nhất của x.
+Dữ liệu: Vào từ tệp văn bản CAU3.INP chứa số nguyên dương t không vượt quá 109.
+Kết quả: Ghi ra tệp văn bản CAU3.OUT giá trị x lớn nhất tìm được.
+Ví dụ:
+Có 476 = 2.2.7.17 nên số x lớn nhất là 72217
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 4
+Câu 4: Bảng số (4 điểm) Tên tệp chương trình: CAU4.*
+Cho trước bảng số A gồm m hàng, n cột. Mỗi ô trong bảng số chứa một số nguyên dương gọi
+là giá trị của ô. Tất cả các ô (ff nhất là 2 ô) có cùng giá trị, kề cạnh hoặc kê đỉnh tạo thành một
+vùng số. Số lượng ô trong một vùng số gọi là diện tích của vùng số đó.
+Yêu cầu: Tỉnh số lượng vùng số có trong bảng A và diện tích của vùng số lớn nhất.
+Dữ liệu: Vào từ tệp văn bản CAU4.INP:
+- Dòng đầu chứa hai số nguyên dương m, n. mỗi số không vượt quá 100;
+~ Trong m dòng tiếp theo, mỗi dòng chứa n số nguyên dương, mỗi số không vượt quá 100.
+Kết quả: Ghi ra tệp văn bản CAU4.OUT:
+- Dòng đầu ghi số lượng các vùng số có trong bảng A;
+~ Dòng thứ hai ghi diện tích của vùng số lớn nhất.
+Ví dụ:
+CAU4.INP CAU4.OUT Giải thích _
+56 § Có § vùng số gồm: 2 vùng số I; 1
+121454 s vùng sô 2; 2 vùng số 3; 2 vùng sô 4;
+131454 1 vùng sô 5. Trong § vùng sô trên,
+312334 điện tích vùng sô lớn nhật là 5.
+224533
+22 3.2 | T
+dựa trên nền tảng DMO! | theo dõi VNOI trên Github và Faceboolc
+https://oj.vnoi.info/contest/cvahn_c215/all 4/4

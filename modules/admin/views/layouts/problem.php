@@ -13,6 +13,7 @@ $model = $this->params['model'];
             ['label' => Yii::t('app', 'Problem'), 'url' => ['/admin/problem/index']],
             ['label' => Yii::t('app', 'User'), 'url' => ['/admin/user/index']],
             ['label' => Yii::t('app', 'Contest'), 'url' => ['/admin/contest/index']],
+            ['label' => 'Bài nộp', 'url' => ['/admin/solution/index']],
             ['label' => Yii::t('app', 'Rejudge'), 'url' => ['/admin/rejudge/index']],
             ['label' => Yii::t('app', 'Setting'), 'url' => ['/admin/setting/index']],
             ['label' => Yii::t('app', 'Polygon System'), 'url' => ['/polygon']]

@@ -292,6 +292,7 @@ class ContestController extends Controller
                 ->leftJoin('{{%user}} as u', 'u.id=s.created_by')
                 ->leftJoin('{{%contest_problem}} as p', 'p.problem_id=s.problem_id AND p.contest_id=s.contest_id')
                 ->where(['s.contest_id' => $model->id])
+                ->andWhere(['s.hidden' => 0])
                 ->andWhere(['between', 's.created_at', $model->start_time, $model->end_time]);
             if ($model->scenario == Contest::SCENARIO_OFFLINE) {
                 $query->andWhere(['u.role' => User::ROLE_PLAYER]);

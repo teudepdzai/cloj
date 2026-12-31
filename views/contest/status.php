@@ -23,6 +23,7 @@ foreach ($problems as $key => $p) {
 }
 $userInContest = $model->isUserInContest();
 $isContestEnd = $model->isContestEnd();
+$isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin();
 ?>
 <div class="solution-index" style="margin-top: 20px">
     <?php if ($model->isScoreboardFrozen()) :?>
@@ -42,7 +43,11 @@ $isContestEnd = $model->isContestEnd();
             [
                 'attribute' => 'id',
                 'value' => function ($model, $key, $index, $column) {
-                    return Html::a($model->id, ['/solution/detail', 'id' => $model->id], ['target' => '_blank']);
+                    $link = Html::a($model->id, ['/solution/detail', 'id' => $model->id], ['target' => '_blank']);
+                    if ($model->hidden) {
+                        $link .= ' <span class="label label-default">Đang ẩn</span>';
+                    }
+                    return $link;
                 },
                 'format' => 'raw'
             ],
@@ -134,6 +139,15 @@ $isContestEnd = $model->isContestEnd();
             ],
             'code_length',
             'created_at:datetime',
+            [
+                'header' => 'Hành động',
+                'visible' => $isAdmin,
+                'value' => function ($solution, $key, $index, $column) {
+                    return $solution->getAdminActionButtons(Yii::$app->request->url);
+                },
+                'format' => 'raw',
+                'options' => ['style' => 'min-width: 190px'],
+            ],
         ],
     ]); ?>
 <?php

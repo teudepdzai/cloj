@@ -38,9 +38,14 @@ class SolutionController extends BaseController
 
     public function actionVerdict($id)
     {
-        $query = Yii::$app->db->createCommand('SELECT id,result,contest_id,score,pass_info FROM {{%solution}} WHERE id=:id', [
-            ':id' => $id
-        ])->queryOne();
+        $model = $this->findModel($id);
+        $query = [
+            'id' => $model->id,
+            'result' => $model->result,
+            'contest_id' => $model->contest_id,
+            'score' => $model->score,
+            'pass_info' => $model->pass_info,
+        ];
 
         $hideScore = false;
         if (!empty($query['contest_id'])) {
@@ -94,6 +99,10 @@ class SolutionController extends BaseController
     protected function findModel($id)
     {
         if (($model = Solution::findOne($id)) !== null) {
+            $isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin();
+            if ($model->hidden && !$isAdmin) {
+                throw new NotFoundHttpException('The requested page does not exist.');
+            }
             return $model;
         }
 

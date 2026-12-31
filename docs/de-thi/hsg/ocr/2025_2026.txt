@@ -1,0 +1,326 @@
+===== PAGE img/2025_2026-1.png =====
+22:14 29/12/26 Trường THCS Đức Thọ
+[
+https: h Xuar
+p
+Trnưêm. [E)
+TÀI NGUYÊN 3 sh; : 3 RA? nx Tải nhiều nhất
+Đề thi HSG Tin học 9, Tp Hà Nội năm học 2025-2026
+Thứ ba - 20/01/2026 20:07 Iniani Í 5 lụt nhe toan 6
+(wiftainguyen/thu- [ˆ_ (Miftai-nguyen/savefile/thu-vien-de- †p-ho-chi-minh-nam-
+vien-bai-giang/) thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam- hoc-2023-2024-3480.html)
+hoc-2025-2026-3523.html) Đề thi HSG Toán 9, Tp Hồ Chí Minh
+. - : Su HA. năm học 2023-2024 (/Viftai-
+"` ca. ......
+vien-giao-an/) n \ 7 9e 8, Tp \ : š toan-9-tp-ho-chi-minh-nam-hoc-
+2023-2024-3480.html)
+
+(wHai- Đề thi HSG Tin học 9, Tp Hà Nội năm học 2025-2026 = ((vitai-nguyenithu-vien-
+nguyen/thu-vien-de- i de-thiloi-giai-de-thi-hsg-
+thi/) n lop-9-mon-toan-tinh-ha-
+
+SỞ GIÁO DỤC VÀ ĐÀO TẠO _ KỲ THỊ CHỌN HỌC SINH cm hiến CÁP THÀNH PHÔ Mioreei xà Am -
+HÀ NỘI NĂM HỌC 2025: ời giải đề thi lớp 9 môn Toán
+É tỉnh Hà Tĩnh năm 2019-2020 (/viftai-
+Môn thí: TÍN HỌC (
+(viRai-nguyen/thu- ĐÈ CHÍNH THỨC Ngày thỉ: J0 tháng 0I năm 2026 nguyen/thu-vien-de-thiloi-giai-de-
+Vien-tai-Iau) (ĐÌ li có 04 vang) "Thời gian làm bài: 150 phát thi-hsg-lop-9-mon-toan-tinh-ha-tinh-
+nam-2019-2020-1861.html)
+TÔNG QUAN BÀI THỊ “..
+(Wiftai- = Tañc | Tên |  Tênfile jmêm =” (/vi/tai-nguyen/thu-vien-
+nguyen/de-tai-skkn/) -) chương trình dữ liệu vào kếtquảr | _— ¡| i de-thi/dap-an-ngu-van-
+1 | Chân | CHOXUAN'  CHOXUANINP  CHOXUANOUT +r] thi-vao-lop-10-tinh-gia-
+| UEng | J2 SANG J|Í CA AVINR | - TC ếctcH20T t+—] lai-nam-2019-2020-1911.html)
+3_ | Khoảng cách | KHOANGCACH.* | KHOANGCACHLINP | KH Sa. = Đáp án Ngữ văn thi vào lớp 10 tỉnh
+Tài nguyên mới 4 | Xóeđe [ XOADOANS | XOAPOANNE | XOADOANOUE | Gia Lai năm 2019-2020 (/viftai-
+$ | Bẩnsúng | BANSUNG® BANSUNGINP | BANSUNGOUT | 3 nguyenfhu-xien-de-tti/dap-an-ngu
+"Chú ý: Dấu * được thay thể bởi PAS, CPP, PY của ngôn ngữ lập trình được sử đụng tương ứng là Pascal, CS suy 2060-66-5I8P2R-gU-
+£ (Wilai- hoặc Đrion. van-thi-vao-lop-10-tinh-gia-lai-nam-
+i nguyen/thu-vien- Ề § 2019-2020-1911.html)
+de-thifde-thi-vao: Bài L. (5,0 điểm) CHỢ XUÂN.
+lop-10-thpt "Nhà trường tổ chức Hội chợ xuân kéo dài tong 7 ngày, giá thuê một gian hàng là  đồng/ngày. Lớp “ (/vi/tai-nguyen/thu-vien-
+'op-16-thpL-mon-ngu-van- An có N đồng, muốn thuê một gia hàng trong 7 ngày để bán thiệp. Hỏi số tiền còn lại sau khi thuê gian i de-thl/dap-an-tieng-anh-
+Khanh-hoa-nam-hoc-2026- hàng của lớp An là bao nhiều? thi-vao-lop-10-inh-binh-
+2027-3619.html) R ĐANG NON ¬ duong-nam-2018-2019-1742.html)
+Đề thi vào lớp 10 THPT môn ~ _ Dòng đầu tiên chứa một số nguyên dương Ñ (N < 10) là số tiền lớp An có. Đáp án Tiếng Anh thi vào lớp 10 tỉnh
+Ngữ văn, Khánh Hòa năm ~ _ Dòng thứ hai chứa một số nguyên đương K (K < 10”) là giá thuê gian hàng tong một ngày. đáp án Tiêng Ảnh thị vào lớp 10 hy
+học 2026-2027 (/Miftai- “Kết quả ghủ ra file văn bản CHOXUAN.OUT: Một số nguyên là số tiền còn lại của lớp An, nếu không Bình Dương năm 2018-2019 (/Vi/tai-
+nguyen/thu-vien-de-thi/de- đủ tiền thuê trong 7 ngày thì ghỉ ra —1. nguyen/thu-vien-de-thi/dap-an-tieng-
+m Y lop-10-thpt Viđụ: m- = = - anh-thi-vao-lop-10-tinh-binh-duong-
+Evao-op-90thpEmon-ngu- CHOXUAN. INP | CHOXUAN.GUT. Giải thíh | nam-2018-2019-1742.html)
+yan-khanh-hoa-nam-hoc- 1000000. 650000 Ï Lớp Anc6 1000000 đồng, tổng tiền thuê là 50000 x 7 = 350000 |
+ng, tổng tiền = P= H -vien-
+2026-2027-3619.html) 50000 đồng. Vậy lớp An còn lại 1000000 — 350000 = 650000 đồng. | l Mua
+= (Ñifai- 350000 ọ Lớp An có 350000 đồng, tổng tiền thuê là 50000 x 7 = 350000 lop1 0 nnnvannane
+i nguyen/thu-vien- 50000 đồng. Vậy lớp An còn lại 350000 — 350000 = 0 đồng, p0
+— 2017-2018-thua-thien-hue-
+de-thi/de-thi-vao- 200000. ¬ Lớp An có 200000 đồng, tổng tiễn thuê là 50000 x7 = 350000 1342.hIm))
+lop-10-thpt-mon-tieng-anh- 50000 đồng. Vậy lớp An không đủ tiền để thuê, z. " 2n Văn ng
+thai nguyen nam-2026.2027- — Đáp án thì vào lớp 10 môn Văn năm
+3618.html Bài II. (6,0 điển) CÂN BẰNG 2017-2018 Thừa Thiên Huế (/Vi/tai-
+TH co, , 5 ˆ “Cho đây số nguyên Á gồm N phần từ phân biệt Á,Á;,.... 4y và số nguyên dương K, Phần tử 4, được nguyen/thu-vien-de-thi/dap-an-thi-
+Để thí vào lớp 10 THPT môn gợi là tân bằng ” nếu trong đây xuất hiện phần từ có giá tị bằng Á + K và Á, — . Ví dụ dy số vao-lop-10-mon-van-nam-2017-
+Tiêng Anh, Thái Nguyên năm 5,2,4,6 và K = 1 thì có 1 phần tử cân bằng là 5 vì dãy số có phần tử là 5 — 1 = 4 và 5 + 1 = 6. 2018-thua-thien-hue-1342.html)
+2026-2027 (/viftai- 'Yêu cầu: Đếm số lượng phần tử "cân bằng K” của dãy số 4.
+nguyen/thu-vien-de-thi/de- Dữ liệu vào từ file văn bản CANBANG.INP: “š (Wiftai-nguyen/thu-vien-
+thi-vao-lop-10-thpt-mon- ~__ Dòng đầu tiên chứa hai số nguyên dương N và K (N < 105; K < 10). i de-thi/de-thi-hsg-dia-li-9-
+tieng-anh-thai-nguyen-nam- - _ Đồng thứ hai chữa N số nguyên Áy,4ạ,...Áy (l4(| < 10;1 < í < N). ng tp-ha-noi-nam-hoc-
+2026-2027-3618.html) ~ 2023-2024-3447.html)
+S— 'NilGi Đề thi HSG Địa lí 9, TP Hà Nội năm
+Ẽ (witai: học 2023-2024 (/iftai-nguyen/thu-
+Ỉ nguyen/thu-vien- vien-de-thi/derthi-hsg-dia-li-9-tp-ha-
+de-thi/de-thi-vao- nMilsĐỒ? ÿ
+noi-nam-hoc-202392f3#ĐĐÿ titml)
+https://thcshoangxuanhan.edu.vn/wi/tai-nguyen/thu-vien-de-thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam-hoc-2025-2026-3523.html 1/6
+===== PAGE img/2025_2026-2.png =====
+22:14 29/12/26 Trường THCS Đức Thọ
+lop-10-thpt-mon-tieng-anh- Kết quả ghỉ ra file văn bản CANBANG.OUT: Gồm một số nguyên là kết quả của bài toán. LẾNNẨ: (00Ýinguyenthuvien-
+dong-nai-nam-hoc-2026- Vidụ: ì || - de-thilo-giai-de-thEheg-
+2027-3617.htm) - TH Sa “— Ù toan-9-tinh-quang-binh-
+Đề thì vào lớp 10 THPT môn n = IESTTĐTTEEPTTRPTIg nam-2018-2019-1289.htm))
+Tiếng Anh, Đồng Nai năm 4117856 | Lời giải đề thi HSG Toán 9 tỉnh
+học 2026-2027 (Wiftai- s2 1 C61phầntữ6Gl*cânbằng" | Quảng Bình năm 2018-2019 (/vi/tai-
+nguyen/thu-vien-de-thi/de- 4-117856 nguyen/thu-vien-de-thi/loi-giai-de-
+thi-vao-lop-10-thpt-mon- Rằng buộc: —————— thi-hsg-toan-9-tinh-quang-binh-nam-
+tieng-anh-dong-nai-nam-hoc- ~ _ C6 70% số testứng với 70% số điểm có K = 1;N < 103 và 0 < 4, < 103. 2018-2019-1289.html)
+2026-2027-3617.html) ~ _ 2% số tesiếp theo ứng với 20% số điểm có K = 1;0 < Á, < 108. - -
+~ _. 10% số test còn lại ứng với 10% số điểm không có rằng buộc gì thêm. < (Wwi/tai-nguyen/thu-vien-
+< (ÑNiftai- Bài II. (40 điển) KHOẢNG CÁCH i ế de-thi/dap-an-tieng-anh-
+i nguyen/thu-vien- Điền 26 kí tự Tiếng Anh in thường theo thứ tự từ điễn 1m thi-vao-lop-10-tinh-tien-
+de-thi/de-thi-vao- thành một vòng tròn cách đều nhau 1 đơn vị như hình bên, s”” () giangnam-2018-2019-1734-html)
+lop-10-thpt-mon-ngu-van- Khoảng cách giữa hai kí tự là số bước di chuyển ngắn nhất từ ID) (3) Đáp án Tiếng Anh thi vào lớp 10 tỉnh
+tuyen-quang-nam-hoc-2026- kí tự này đến kí tự lúa. Ví dụ khoảng cách giữa hai kí tự “4” và 0Ì (S) Tiền Giang năm 2018-2019 (/vi/tai-
+2027-3616.html) “€ là 2; khoảng cách giữa 'a” và 'Z là 1, Ø) nguyen/thu-vien-de-thi/dap-an-tieng-
+Đề thi vào lớp 10 THPT môn . Khoảng cách của một xâu là khoảng cách lớn nhất giữa bai @ (s) anh-thi-vao-lop-10-tinh-tien-giang-
+Ngữ văn, Tuyên Quang năm kítự bất kì của xâu đó. Ví đụ tính khoảng cách của xâu "ad: nam-2018-2019-1734.html)
+học 2026-2027 (/viftai- - Khoảng chà của và là3, h
+9 ˆ ' ~ _ Khoảng cách của '4' và 'c là 2. l= ¡ (wiftai-nguyen/thu-vien-
+nguyen/thu-vien-de-thi/de- ~ - Khoảng cách củađ' và ' là 1, vi H i ˆ de-dhiloi-giai-de-thi-hsg-
+thi-vao-lop-10-thpt-mon-ngu- 'Vậy khoảng cách của xâu "ađc” là max(3,2,1) = 3. ICI 8 HE] Ì toen-9-tinh-ninh-blnh-
+van-tuyen-quang-nam-hoo- Cho xâu Š gồm Ñ kí tự được đánh chỉ số từ 1 đến N và ® 9Ø ` nen
+2026-2027-3616.html) truy vấn, mỗi truy vấn yêu cầu tính khoảng cách của xâu con nam-2018-2019-1288.html)
+từ vị trí 1 đến vị trí R trong xâu Š (1 < L < R < N). Lời giải đề thi HSG Toán 9 tỉnh Ninh
+“š (Nifai- Dữ liệu vào từ file văn bản KHOANGCACH.INP: Bình năm 2018-2019 (/vi/tai-
+i ế nguyen/thu-vien- ~ _ Dòng đầu tiên chứa xâu Š chỉ gồm các kí tự Tiếng Anh in thường gồm W kí tự (1 < N < 105). nguyen/thu-vien-de-thi/loi-giai-de-
+de-thi/de-thi-vao- - Dông Mr me K SEN ANH 9(0<10). . thi-hsg-toan-9-tinh-ninh-binh-nam-
+lop-104hpt-mon-ngu-van-tp- - đang P-ksrng dòng gồm hai số nguyên L„ R (1 < Ù < R < N) mô tả đoạn con của xâu $ 2018-2019-1288.himl)
+hue-nam-hoc-2026-2027- “ết quả ghỉ ra flle văn bản KHOANGCACH.OUT: Gồm Q dòng, mỗi dòng gồm một số nguyên là kết I= ¡ (WMiftai-nguyen/thu-vien-
+3615.html) quả của truy vấn tương ứng. ị Í ị
+Đà thì vào lớp 10 THPT môn Vidụ: II '”] de-thilo-giai-de-thhsg-
+Ngữ văn, Tp Huế năm học [KEQAWGESet.TwE [KiQMGEleE.9E]_ —— ——  GHimip ———| n 010 1288 ND
+2026-2027 (/viftai- abcyzz 2 Truy vấn 1: khoảng cách của xâu "abc” là 2. nam-2018-2019-1285.htm)
+nguyenlthu-vien-de thữde- 3 4 “Truy vấn 2: khoảng cách của xâu "bcyz” là 4. Lời giải đề thi HSG Toán 9 tỉnh Bình
+thivao-lop-10-hpE-mon-ngu- 13 9 “Truy vấn 3: khoảng cách của xâu °zz” là 0. Phước năm 2018-2019 (/vi/tai-
+25 nguyen/thu-vien-de-thi/loi-giai-de-
+van-tp-hue-nam-hoc-2026- s6
+2027-3815.ntml) — thi-hsg-toan-9-tinh-binh-phuoc-nam-
+1# buộc: 2018-2019-1285.html)
+— (Wilai- - C6 50% số test ứng với 30% số điểm có Q =1/N<103.
+~ _ 20% số testtiếp theo ứng với 20% số điểm có Ợ = 1.
+i ế nguyen/thu-vien- ~ _ 20% số test tiếp theo ứng với 20% số điểm có N < 103. ma R
+de-thi/de-thi-vao- ~ __ 10% số test còn lại ứng với 10% số điểm không có ràng buộc gì thêm.
+lop-10-thpf-mon-ngu-van- Trang 2/4
+dong-thap-nam-hoc-2026- Đang truy cập 200
+2027-3614.html)
+Đề thi vào lớp 10 THPT môn Máy chủ tìm 1
+Ngữ văn, Đồng Tháp năm kiếm
+học 2026-2027 (Witai- Khách viếng 199
+nguyeníthu-vien-de-thi/de- thăm
+thi-vao-lop-10-thpt-mon-ngu-
+van-dong-thap-nam-hoc- Hôm nay 52,862
+2026-2027-3614.html)
+“š (Wiftai- Tháng hiện tại 1,344,987
+i ế nguyen/thu-vien- Tổng lượt truy — 125,004,985
+de-thi/de-thi-vao- cập
+lop-10-thpt-chuyen-hung-
+yen-ngu-van-nam-hoo-2026-
+2027-3613.html)
+Đề thi vào lớp 10 THPT
+Chuyên Hưng Yên, Ngữ văn
+năm học 2026-2027 (/Vi/tai-
+nguyen/thu-vien-de-thi/de-
+thi-vao-lop-10-thpt-chuyen-
+hung-yen-ngu-van-nam-hoc-
+2026-2027-3613.html)
+Z (Niftai-
+i ế nguyen/thu-vien-
+de-thi/de-thi-vao-
+lop-10-thpt-mon-ngu-van-
+tinh-lao-cai-nam-hoc-2026-
+2027-3612.html)
+Đề thi vào lớp 10 THPT môn
+Ngữ văn, tỉnh Lào Cai năm
+học 2026-2027 (Wiftai-
+https://thcshoangxuanhan.edu.vn/wi/tai-nguyen/thu-vien-de-thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam-hoc-2025-2026-3523.html 2/6
+===== PAGE img/2025_2026-3.png =====
+22:14 29/12/26 Trường THCS Đức Thọ
+Bài IV, (30 điểm) XÓA ĐOẠN
+
+'Cho dãy số nguyên Á gồm N phần tử Á;, 4;,..., Á;y và số nguyên S. Bạn có thể xóa đi một đoạn con
+liên tiếp bất kỳ trong dãy (tức là chọn hai chỉ số L,# với 1<L<&<N và xóa các phần tử
+AuArxs,...,Ág). Quy ước: Nếu xóa hết dãy thì tổng còn lại bằng 0.
+
+'Yêu cầu: Tìm độ dài nhỏ nhất của đoạn con cần xóa sao cho tổng các phần tử còn lại của dãy không vượt
+quá. Nếu không cần xóa đoạn nào thì kết quả là 0, nếu không có cách xóa thỏa mãn thì kết quả là =1.
+.Đữ liệu vào từ fll văn bản XOADOAN.INP:
+
+~ _ Dòng đầu tiên chứa số nguyên đương N(N < 105).
+
+~ __ Đồng thứ bai chứa N số nguyên Á,42,....Á„ (lÁ,| < 109;1 < í < N).
+
+~ _. Dòng thứ ba chứa số nguyên S (|$| < 101%).
+
+Xết quả ghi ra fl văn bản XOADOAN.OUT: Gồm một sổ nguyên là kết quả của bài toán.
+Vidụ:
+XOADOAN.OUT Giải thích
+4-5 44 -2 xóa đoạn [3,4] có tổng là 8 = tổng còn lại là 5 — 8 = =3 < 0.
+9 Kết quả là 2.
+3 “Tổng dãy ban đầu là 7, cần tổng dãy nhỏ hơn hoặc bằng 0. Có thể
+421 xóa đoạn [1,3] có tổng là 7 = tổng còn lại là 7 ~ 7 = 0 < 0. |
+° Kết quả là 3, |
+mm. |
+Không có cách xóa thỏa mãn.
+"Tổng dãy ban đầu là 3, cần tổng dãy nhô hơn hoặc bằng 5.
+Không cần xóa đoạn nào.
+®ằng buộc:
+
+~ _ C640% số test ứng với 40% số điểm có N < 100; A, > 0.
+
+~ _ 20% số testiếp theo ứng với 20% số điểm có Ñ < 5000; Á, >: 0.
+
+~ _ 20% số testiếp theo ứng với 20% số điểm có 4, > 0.
+
+- ˆ20% số test còn lại ứng với 20% số điểm không có rằng buộc gì thêm.
+
+Bài V. (3,0 điển) BẢN SÚNG.
+
+Trong một buổi tập bắn súng, có N tắm bia được xếp thành một hàng dọc, đánh số từ 1 tới N. Độ bên
+la các tắm bìa được mô tả bởi dãy số , ấm bia thứ í có độ bền ban đầu là Á,. Một tắm bia được oi là
+bị phá hủy nếu độ bền của nó giảm xuống nhỏ hơn hoặc bằng 0 (khi này coi độ bằn của ầm bia là 0),
+
+`Xạ thì được quyền chọn một loại đạn có sức công phá X (với X là số nguyên đương tủy ý) để sử dụng
+cho toàn bộ buổi tập. Mỗi lần bắn, xạ thù bắn một viên đạn thẳng dọc theo hàng các tắm bia, viên đạn sẽ
+trúng tắm bia đầu tiên chưa bị phá hủy (ắm bia thứ í có chỉ số nhỏ nhất và độ bền 4; > 0). Do đạn có tính
+"uyên phá nên sẽ gây ảnh hưởng lên tắm bia thứ í và các tắm bia thứ ƒ phía sau nó ( > ¡). Độ bền của
+tênMiaứ ( < J < N) bị giảm mộtlượng theo công th: max(0,X — ( ~ 0®).
+
+`VÍ dụ: với X = 5, có 6 tắm bia với độ bằn lần lượt là 0,2,5, 0, 1,2), viên đạn đầu tiên trúng vào tắm
+Viathứ 2, sẽ gây ảnh hưởng cho các tắm bia thứ 2,3,5,6 (vì tắm bia 1 và 4 có độ bền bằng 0), độ bền của
+các lắm bia bị giảm được tính như sau:
+
+“Trang 3/4
+https://thcshoangxuanhan.edu.vn/wi/tai-nguyen/thu-vien-de-thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam-hoc-2025-2026-3523.html 3/6
+===== PAGE img/2025_2026-4.png =====
+22:14 29/12/26 Trường THCS Đức Thọ
+~ _ Tấm bia thứ 2: max(0,5 = (2 — 2)?) = max(0,5 ~ 0°) = 5.
+~_ Tấm bia thứ 3: max(0,5 — (3 — 2)?) = max(0,5 — 12) = 4.
+~ _ Tấm bia thứ 5: max(0,5 = (5 — 2)?) = max(0,5 — 3) = 0.
+~ _ Tấmbia thứ 6: max(0,5 ~ (6 — 2)?) = max(0,5 ~ 4°) = 0
+'Vậy sau lượt bắn này, độ bền của các tắm bia là (0,0,1, 0, 1, 2].
+'Yêu cầu: Hãy tìm giá trị sức công phá X nhỏ nhất sao cho xạ thủ có thể phá hủy toàn bộ các tắm bia
+khi bắn không quá K lần.
+Đữ liệu vào từ file văn bản BANSUNG.INP:
+~_ Dòng đầu chứa hai số nguyên đương N,K (N < 2 x 105; K < 10) tương ứng là số tắm bia và số
+lần bắn tối đa.
+~ _ Dòng tiếp theo chứa Ñ số nguyên đương mô tả dãy Á (4, < 10; 1 < í < N).
+ĂẾt quả ghỉ ra file văn bản BANSUNG.OUT: Gồm một số nguyên dương X nhỏ nhất tìm được.
+Vidụ:
+Í BANSUNG.TNP | BANSUNG.OUT
+s3 5
+611321
+31 J8 - |
+| 373
+Giải thích:
+ví dụ đầu tiên, chọn X = 5.
+Ở lần bắn đầu tiên, tắm bia í đầu tiên có 4, > 0 là tắm bia 1. Quá trình ảnh hưởng như sau:
+~ _ Sức công phá gây lên tắm bia 1 là: max(0,5 ~ (1 — 1)?) = 5.
+~ _ Sức công phá gây lên tắm bia 2 là: max(0,5 — (2 — 1)?) = 4.
+~ _ Tương tự, sức công phá gây lên các tắm bia thứ 3,4, 5,6 lần lượt là 1,0,0,0.
+~_ Vậy độ bền còn lại là 4 = [1,3,0,3,2,1].
+Ở lần bắn thứ hai, tắm bia í đầu tiên có Á, > 0 vẫn là tắm bia 1. Quá trình ảnh hưởng như sau:
+~ _ Sức công phá lên các tắm bia thứ 1,2,4, 5,6 lần lượt là 5,4,0,0,0.
+~ _ Độ bền các tắm bia là A4 = [0,0,0,3,2, 1].
+Ở lần bắn thứ ba, tắm bia £ đầu tiên có 4, > 0 là tắm bia 4. Sức công phá lên các tắm bia thứ 4,5,6
+lần lượt là 5,4, 1. Khi này tắt cả các tắm bia đều bị phá hủy.
+Rùng buộc:
+~_ C630% số test ứng với 30% số điểm có N,K < 30; 4, < 30.
+~_ 20% số testtiếp theo ứng với 20% số điểm có K = 1.
+~ _ 30% số test tiếp theo ứng với 30% số điểm có N < 1000.
+~_ 20% số test còn lại với 20% số điểm không có rằng buộc gì thêm.
+Tổng số điểm của bài viết là: 0 trong 0 đánh giá
+Click để đánh giá bài viết
+Tweet (http://twitter.com/share)
+J Ý kiến bạn đọc Sắp xếp theo bình luận mới v
+Bạn cần đăng nhập với tư cách là Thành viên chính thức để có thể bình luận
+Những tin mới hơn
+[Đề thi HSG Tin học 9, tỉnh Hà Tĩnh năm học 2025-2026 (/vitai-nguyen/thu-vien-de-
+thi/de-thi-hsg-tin-hoc-9-tinh-ha-tinh-nam-hoc-2025-2026-3524.html) (20/01/2026)
+L¡_ Đề thi HSG Ngữ văn 9, Tp Hà Nội năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-ngu-van-9-tp-ha-noi-nam-hoc-2025-2026-3525.html) (20/01/2026)
+L¡. Đề thi HSG Ngữ văn 9, Tp Hải Phòng năm học 2025-2026 (/vi/tai-nguyenithu-vien-
+de-thi/de-thi-hsg-ngu-van-9-tp-hai-phong-nam-hoc-2025-2026-3526.html)
+(20/01/2026)
+L¡_ Đáp án đề thi HSG Ngữ văn 9, tỉnh Hà Tĩnh năm học 2025-2026 (/vi/tai-nguyen/thu-
+vien-de-thi/dap-an-de-thi-hsg-ngu-van-9-tinh-ha-tinh-nam-hoc-2025-2026-3527.html)
+(20/01/2026)
+https://thcshoangxuanhan.edu.vn/wi/tai-nguyen/thu-vien-de-thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam-hoc-2025-2026-3523.html 4/6
+===== PAGE img/2025_2026-5.png =====
+22:14 29/12/26 Trường THCS Đức Thọ
+L¡ Đề thi HSG Ngữ văn 9, tỉnh Nghệ An năm học 2025-2026 (/vi/tai-nguyen/thu-vien-
+de-thi/de-thi-hsg-ngu-van-9-tinh-nghe-an-nam-hoc-2025-2026-3528.html)
+(20/01/2026)
+[¡ Đề thi HSG Ngữ văn 9, tỉnh Thanh Hóa năm học 2025-2026 (/vitai-nguyen/thu-
+'vien-de-thi/de-thi-hsg-ngu-van-9-tinh-thanh-hoa-nam-hoc-2025-2026-3529.html)
+(20/01/2026)
+[:_ Đề thi HSG Toán 9, Tp Hải Phòng năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-toan-9-tp-hai-phong-nam-hoc-2025-2026-3530.html) (20/01/2026)
+L_ Đề thi H§G Toán 9, tỉnh Bắc Ninh năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-toan-9-tinh-bac-ninh-nam-hoc-2025-2026-3531..html) (20/01/2026)
+L¡__ Đề thi HSG Tiếng Anh 9, tỉnh Bắc Ninh năm học 2025-2026 (vi/tai-nguyen/thu-
+vien-de-thi/de-thi-hsg-tieng-anh-9-tinh-bac-ninh-nam-hoc-2025-2026-3532.html)
+(23/01/2026)
+L¡ Đề thi H§G Ngữ văn 9, tỉnh Bắc Ninh năm học 2025-2026 (/vitai-nguyen/thu-vien-
+de-thi/de-thi-hsg-ngu-van-9-tinh-bac-ninh-nam-hoc-2025-2026-3533.html)
+(23/01/2026)
+Những tin cũ hơn
+L¡ Đề thi HSG KHTN 9, tình Nghệ An năm học 2025-2026 (/vitai-nguyen/thu-vien-de-
+thi/de-thi-hsg-khtn-9-tinh-nghe-an-nam-hoc-2025-2026-3522.html) (20/01/2026)
+L_ Đề thi HSG KHTN 9, tỉnh Hà Tĩnh năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-khtn-9-tinh-ha-tinh-nam-hoc-2025-2026-3521.html) (20/01/2026)
+L¡_ Đề thi H§G KHTN 9, Tp Hải Phòng năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-khin-9-tp-hai-phong-nam-hoc-2025-2026-3520.html) (20/01/2026)
+L:_ Đề thi HSG KHTN 9, Tp Hà Nội năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-khtn-9-tp-ha-noi-nam-hoc-2025-2026-3519.html) (20/01/2026)
+[:_ Đề thi H$G KHTN 9, tỉnh Bắc Ninh năm học 2025-2026 (/vi/tai-nguyen/thu-vien-de-
+thi/de-thi-hsg-khtn-9-tinh-bac-ninh-nam-hoc-2025-2026-3518.html) (20/01/2026)
+L¡ Đề thi H§G Lịch sử và Địa lí 9, tỉnh Thanh Hóa năm học 2025-2026 (/vi/tai-
+nguyen/thu-vien-de-thi/de-thi-hsg-lich-su-va-dia-li-9-tinh-thanh-hoa-nam-hoc-2025-
+2026-3517.html) (20/01/2026)
+[:_ Đề thi HSG Lịch sử và Địa lí 9, tỉnh Hà Tĩnh năm học 2025-2026 (/vi/tai-
+nguyení/thu-vien-de-thi/de-thi-hsg-lich-su-va-dia-li-9-tinh-ha-tinh-nam-hoc-2025-2026-
+3516.html) (20/01/2026)
+[:_ Đề thi HSG Tiếng Anh 9, tinh Thanh Hóa năm học 2025-2026 (/vi/tai-nguyen/thu-
+vien-de-thi/de-thi-hsg-tieng-anh-9-tinh-thanh-hoa-nam-hoc-2025-2026-3515.html)
+(20/01/2026)
+[:_ Đề thi HSG Tiếng Anh 9, tỉnh Nghệ An năm học 2025-2026 (/vi/tai-nguyen/thu-
+vien-de-thi/de-thi-hsg-tieng-anh-9-tinh-nghe-an-nam-hoc-2025-2026-3514.html)
+(20/01/2026)
+L¡ Đề thi HSG Tiếng Anh 9, tinh Hà Tĩnh năm học 2025-2026 (/vi/tai-nguyen/thu-vien-
+de-thi/de-thi-hsg-tieng-anh-9-tinh-ha-tinh-nam-hoc-2025-2026-3513.html)
+(20/01/2026)
+CÁC CHUYÊN MỤC CHÍNH CÔNG TY CHỦ QUẢN
+- TÔ CHỨC (forgansTJN TỨC (wifnews/) TRƯỜNG THCS ĐỨC THỌ (QUẢN LÍ: NGƯT ĐẶNG
+HA THỊ TRÂM - BÍ THƯ ĐĂNG BỌ, HIỆU TRƯỞNG)
+LIÊN HỆ (/vi/contacUJTÀI NGUYÊN (/iftai-nguyen/) Địa chỉ: Xã Đức Thọ, nh Hà Tĩnh
+EBOOK (/vi/doc-sachljĂN BẢN (/viínvlaws/) []_ Điện thoại: Liên hệ
+m ¬-HÀN4IEU (Si. Email: thcshoangxuanhan@gmail.com
+ỨNG DỤNG (ine NMMỆU (vat ñau) (mailto:thcshoangxuanhan@gmail.com)
+(hftp://wowslider.com) 'Website: hftp:Jthcshoangxuanhan.edu.vn
+(hftp:/thcshoangxuanhan.edu.vn)
+© Bản quyền thuộc về Trường THCS Đức Thọ (thcshoangxuanhan.edu.vn). Mã nguồn NukeViet CIIS
+(http:/nukeviet.vn/). Thiết kế bởi Nguyễn Ngọc Hiùng (thcshoangxuanhan.edu.vn). | Điều khoản sử dụng
+(Wisiteterms/)
+https://thcshoangxuanhan.edu.vn/wi/tai-nguyen/thu-vien-de-thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam-hoc-2025-2026-3523.html 5J6
+===== PAGE img/2025_2026-6.png =====
+22:14 29/12/26 Trường THCS Đức Thọ
+https://thcshoangxuanhan.edu.vn/wi/tai-nguyen/thu-vien-de-thi/de-thi-hsg-tin-hoc-9-tp-ha-noi-nam-hoc-2025-2026-3523.html 6/6

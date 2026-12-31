@@ -67,7 +67,7 @@ class ProblemController extends BaseController
         if (!Yii::$app->user->isGuest) {
             $solved = (new Query())->select('problem_id')
                 ->from('{{%solution}}')
-                ->where(['created_by' => Yii::$app->user->id, 'result' => Solution::OJ_AC])
+                ->where(['created_by' => Yii::$app->user->id, 'result' => Solution::OJ_AC, 'hidden' => 0])
                 ->all();
             foreach ($solved as $k) {
                 $solvedProblem[$k['problem_id']] = true;
@@ -87,7 +87,7 @@ class ProblemController extends BaseController
 
         $dataProvider = new ActiveDataProvider([
             'query' => Solution::find()->with('user')
-                ->where(['problem_id' => $model->id, 'result' => Solution::OJ_AC])
+                ->where(['problem_id' => $model->id, 'result' => Solution::OJ_AC, 'hidden' => 0])
                 ->orderBy(['time' => SORT_ASC, 'memory' => SORT_ASC, 'code_length' => SORT_ASC]),
             'pagination' => [
                 'pageSize' => 10,
@@ -148,16 +148,23 @@ class ProblemController extends BaseController
                 ->from('{{%solution}}')
                 ->where([
                     'problem_id' => $id,
-                    'created_by' => Yii::$app->user->id
+                    'created_by' => Yii::$app->user->id,
+                    'hidden' => 0
                 ])
                 ->orderBy('id DESC')
                 ->limit(10)
                 ->all();
         }
+        $submitLimit = intval($model->submit_limit);
+        $usedAttempts = Yii::$app->user->isGuest ? 0 : Problem::getUsedSubmitCount($model->id, Yii::$app->user->id);
         if ($solution->load(Yii::$app->request->post())) {
             if (Yii::$app->user->isGuest) {
                 Yii::$app->session->setFlash('error', 'Please login.');
                 return $this->redirect(['/site/login']);
+            }
+            if ($submitLimit > 0 && $usedAttempts >= $submitLimit) {
+                Yii::$app->session->setFlash('error', 'Bạn đã dùng hết ' . $submitLimit . '/' . $submitLimit . ' lượt nộp bài cho bài này. Không thể nộp thêm.');
+                return $this->refresh();
             }
             $solution->problem_id = $model->id;
             $solution->status = Solution::STATUS_VISIBLE;
@@ -170,7 +177,9 @@ class ProblemController extends BaseController
         return $this->render($view, [
             'solution' => $solution,
             'model' => $model,
-            'submissions' => $submissions
+            'submissions' => $submissions,
+            'submitLimit' => $submitLimit,
+            'usedAttempts' => $usedAttempts
         ]);
     }
 

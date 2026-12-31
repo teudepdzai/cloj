@@ -195,7 +195,7 @@ class Contest extends \yii\db\ActiveRecord
             SELECT u.id as user_id, username, nickname, result, s.problem_id, s.created_at, s.id, s.score
             FROM `solution` `s`
             LEFT JOIN `user` `u` ON u.id=s.created_by
-            WHERE `contest_id`=:id ORDER BY `s`.`id`
+            WHERE `contest_id`=:id AND s.hidden=0 ORDER BY `s`.`id`
         ', [':id' => $this->id])->queryAll();
     }
 
@@ -205,7 +205,7 @@ class Contest extends \yii\db\ActiveRecord
             SELECT u.id as user_id, username, result, s.problem_id, s.created_at, s.id, s.score, s.language, s.source
             FROM `solution` `s`
             LEFT JOIN `user` `u` ON u.id=s.created_by
-            WHERE `contest_id`=:id AND `result`=:result AND s.created_at <= :end
+            WHERE `contest_id`=:id AND `result`=:result AND s.created_at <= :end AND s.hidden=0
         ', [':id' => $this->id, ':result' => Solution::OJ_AC, ':end' => $this->end_time])->queryAll();
 
         $problems = $this->getProblems();
@@ -605,7 +605,7 @@ class Contest extends \yii\db\ActiveRecord
             return $db->createCommand(
                 "SELECT `cp`.`num`, `p`.`title`, `p`.`id`, `p`.`description`, 
                 `p`.`input`, `p`.`output`, `p`.`sample_input`, `p`.`sample_output`, `p`.`hint`, `p`.`time_limit`, 
-                `p`.`memory_limit` 
+                `p`.`memory_limit`, `p`.`submit_limit` 
                 FROM `problem` `p` 
                 LEFT JOIN `contest_problem` `cp` ON cp.problem_id=p.id 
                 WHERE (`cp`.`num`={$id}) AND (`cp`.`contest_id`={$contestID})"
@@ -725,7 +725,7 @@ class Contest extends \yii\db\ActiveRecord
         $statuses = Yii::$app->db->createCommand('
             SELECT `s`.`result`, `s`.`problem_id`
             FROM `solution` `s` LEFT JOIN `user` `u` ON u.id=s.created_by
-            WHERE `contest_id`=:id AND `s`.`created_at`<=:endtime AND `s`.`created_by`=:uid
+            WHERE `contest_id`=:id AND `s`.`created_at`<=:endtime AND `s`.`created_by`=:uid AND `s`.`hidden`=0
         ', [':id' => $this->id, ':endtime' => $this->end_time, ':uid' => Yii::$app->user->id])->queryAll();
         $res = [];
         foreach ($statuses as $status) {

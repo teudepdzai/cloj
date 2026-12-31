@@ -1,0 +1,93 @@
+===== PAGE img/2018-1.png =====
+21:18 29/12/26 Đề THCS 2018 - VNO.J: VNOI Online Judge
+#Xxp
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+@ Thông tin |: Bảng xếp hạng lút Các bài nộp
+8 Trường THPT Chuyên Chu Văn An, Hà Nội
+`. ` ~“ - .K
+® c218 Bài 1. Tìm số đặc biệt
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 6
+Câu 1: Tìm số đặc biệt (6 điểm) Tên tệp chương trình: CAUI1.*
+Một số nguyên dương được gọi là đặc biệt nều tông bình phương các chữ số của nó (rong
+đạng biêu điên thập phân) là một số nguyên tô.
+Ví dụ: 12 là số đặc biệt vì 12 + 22 = 5 là số nguyên tố.
+Yêu cầu: Cho số nguyên dương n. Hãy tìm số đặc biệt nhỏ nhất lớn hơn n.
+Dữ liệu: Vào từ tệp văn bản CAUI.INP chứa số nguyên dương n (7 < < 709).
+Kết quả: Ghi vào tệp văn bản CAU1.OUT số đặc biệt nhỏ nhất lớn hơn n.
+Ví dụ:
+N» « `
+@) c218 Bài 2. Tặng quà (5 ở)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 2: Tặng quà (5 điềm) Tên tệp chương trình: CAU2.*
+- Đề động viên khích lệ học sinh tham gia dự thi học sinh giỏi năm nay, trường ITS có
+chuân bị n phản quả cho n thí sinh dự thi. Trên hộp quà thứ ¡ có ghi số nguyên ai Sau khi tặng
+quả cho các thí sinh, trường sẽ có thêm những cặp quà đặc biệt cho mỗi cặp thí sinh có cặp số
+trên hộp quà là a¡ a; (¡ # j) mà ai + a¡= 0.
+'Yêu cầu: Hãy cho biết trường phải chuân bị thêm bao nhiêu cặp quả đặc biệt.
+Dữ liệu: Vào từ tệp văn bản CAU2.INP:
+- Dòng thứ nhất chứa số nguyên dương n (7 <  < 109):
+- Dòng thứ hai chứa n số nguyên at, a,... , aạ đôi một khác nhau (|ø| < 10, 1 < ¡ <n).
+Kết quả: Ghi ra tệp văn bản CAU2.OUT số lượng cặp quà đặc biệt.
+Vĩ dụ:
+CAU2.INP CAU2.OUT Giải thích
+ýí 2 Có hai cặp có tông b đới Bzùd›ššgi lạng
+6-301-132 -3+3=0
+-I+1=0
+https://oj.vnoi.info/contest/cvahn_ c218/all 1/3
+===== PAGE img/2018-2.png =====
+21:18 29/12/26 Đề THCS 2018 - VNO.J: VNOI Online Judge
+#Xxp : - "
+A BS LẺ Xin chào, Nguyễn Trung Hiếu.
+® c218 Bài 3. Xâu chung lớn
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 5
+Câu 3: Xâu chung lớn nhất (5 điêm) Tên tệp chương trình: CAU3.*
+Cho hai xâu X và Y độ dài tối đa mỗi xâu không quá 1000 kí tự, bao gồm các chữ cái và
+các chữ số.
+Yêu cầu: Hãy tìm xâu Z là xâu con chung liên tiếp của hai xâu X và Y gồm toàn các chữ số tạo
+thành một số có giá trị lớn nhất.
+.Dữ liệu: Vào từ tệp văn bản CAU3.INP:
+- Dòng thứ nhất chứa xâu X:
+- Dòng thứ hai chứa xâu Y.
+Kết quả: Ghi ra tệp văn bản CAU3.OUT xâu Z tìm được.
+Ví dụ:
+CAU3INP |CAU3.OUT
+abl23abcba57 | 23 - Các xâu con gồm toản chữ số của xâu X là: 1 12 2 3 123
+cba12abcbad23 23 57 ' -
+~ Các xâu con gồm toàn chữ số của xâu Y là: 1 12 2 3 23
+~ Xâu con chung liên tiếp gồm toàn chữ số có giá trị lớn nhất: 23
+ c218 Bài 4. Lật ô (4 ở)
+Giới hạn thời gian: 1.0s / Giới hạn bộ nhớ: 256M
+Điểm: 4
+đới Bảhở›Ýšgi hạng |
+https://oj.vnoi.info/contest/cvahn_ c218/all 2/13
+===== PAGE img/2018-3.png =====
+21:18 29/12/26 Đề THCS 2018 - VNO.: VNOI Online Judge
+— KP v„ ` . "
+— A )@ é LẺ Xin chào, Nguyễn Trung Hiếu.
+thứ ¡ và cột thứ j có ghi một số nguyên dương a;¡. Tùng muốn lật các ô vuông trên tắm bìa. Khi
+Tùng lật ô vuông có ghi số nguyên dương a;; thì tất cả các ô vuông có ghi số nguyên bằng số
+nguyên dương a¡; cũng được lật lên. Tùng có nhiều nhất k lần lật các ô vuông trên tắm bìa.
+Ví dụ
+ILlahla[iihi|
+|2z|t|2|t|3|3|
+Với tâm bìa như hình trên m=3, n=6, k=2 thì Tùng có thẻ lật các ô vuông như sau:
+-_ Lật ô vuông có ghi số nguyên dương 1 và ô vuông có ghi số nguyên dương 3 sẽ có 12 ô
+vuông bị lật.
+-_ Lật ô vuông có ghi số nguyên dương 1 và ô vuông có ghi số nguyên dương 4 sẽ có 13 ô
+vuông bị lật.
+Yêu cầu: Hãy giúp Tùng tìm cách lật ô vuông không quá K lân sao cho số ô vuông được lật là
+nhiều nhất.
+Dữ liệu: Vào từ tệp văn bản CAU4.INP gồm:
+© Dòng l: Ghi số nguyên dương m, n, k. (m < 300, n< 300, k< m*n)
+e©_M dòng tiếp theo, mỗi dòng ghỉ N số nguyên dương a;¡ là số ghi trên ô vuông ở dòng thứ ¡
+và cột thứ j ( a¿¡ < 103, I<¡ <m, 1 <j <n).
+Kết quả: Ghi ra tệp văn bản CAU4.OUT số lượng ô vuông nhiêu nhất lật được.
+362 13
+121311
+214143
+121411
+dựa trên nần tảng DMOJ | theo dõi VNOI trên Github và Faceboolc
+https://oj.vnoi.info/contest/cvahn_ c218/all 3/3

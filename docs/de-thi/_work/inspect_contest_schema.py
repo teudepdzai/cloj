@@ -1,0 +1,16 @@
+import pymysql
+conn = pymysql.connect(host='localhost', user='oj_app', password='12345', database='onlinejudge', charset='utf8mb4', cursorclass=pymysql.cursors.DictCursor)
+cur = conn.cursor()
+cur.execute("SHOW TABLES")
+print("tables:", [list(r.values())[0] for r in cur.fetchall()])
+cur.execute("DESCRIBE contest")
+print("contest cols:", [(r['Field'], r['Type']) for r in cur.fetchall()])
+cur.execute("SELECT id,title,status,type,start_time,end_time,group_id FROM contest ORDER BY id")
+for r in cur.fetchall():
+    print("contest", r)
+cur.execute("SELECT id,title,source,time_limit,memory_limit,spj FROM problem WHERE source LIKE '%HSG%' OR title LIKE '%HSG%' ORDER BY id")
+print("HSG problems:", cur.fetchall())
+cur.execute("SELECT id,title,source FROM problem WHERE source REGEXP '201[6-9]|2020' ORDER BY id")
+print("year-sourced problems:", cur.fetchall()[:50])
+cur.execute("SELECT id,title,source FROM problem ORDER BY id DESC LIMIT 20")
+print("latest problems:", cur.fetchall())

@@ -276,5 +276,17 @@ return [
     'Runtime Error' => 'Runtime Error',
     'Compile Error' => 'Compile Error',
     'System Error' => 'System Error',
-    'No Test Data' => 'No Test Data'
+    'No Test Data' => 'No Test Data',
+    'All' => 'All',
+    'Actions' => 'Actions',
+    'Hide' => 'Hide',
+    'Unhide' => 'Unhide',
+    'Are you sure you want to rejudge this submission?' => 'Are you sure you want to rejudge this submission?',
+    'Are you sure you want to hide this submission?' => 'Are you sure you want to hide this submission?',
+    'Are you sure you want to delete this submission?' => 'Are you sure you want to delete this submission?',
+    'Submission has been queued for rejudge.' => 'Submission has been queued for rejudge.',
+    'Submission has been deleted.' => 'Submission has been deleted.',
+    'Submission has been hidden.' => 'Submission has been hidden.',
+    'All contests (incl. standalone)' => 'All contests (incl. standalone)',
+    'Submission has been unhidden.' => 'Submission has been unhidden.'
 ];

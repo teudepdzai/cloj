@@ -19,7 +19,11 @@ $this->title = Yii::t('app', 'Status');
             [
                 'attribute' => 'id',
                 'value' => function ($model, $key, $index, $column) {
-                    return Html::a($model->id, ['/solution/detail', 'id' => $model->id], ['target' => '_blank', 'data-pjax' => 0]);
+                    $link = Html::a($model->id, ['/solution/detail', 'id' => $model->id], ['target' => '_blank', 'data-pjax' => 0]);
+                    if ($model->hidden) {
+                        $link .= ' <span class="label label-default">Đang ẩn</span>';
+                    }
+                    return $link;
                 },
                 'format' => 'raw'
             ],
@@ -110,6 +114,15 @@ $this->title = Yii::t('app', 'Status');
                     return Html::tag('span', Yii::$app->formatter->asRelativeTime($model->created_at), ['title' => $model->created_at]);
                 },
                 'format' => 'raw'
+            ],
+            [
+                'header' => 'Hành động',
+                'visible' => !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin(),
+                'value' => function ($model, $key, $index, $column) {
+                    return $model->getAdminActionButtons(Yii::$app->request->url);
+                },
+                'format' => 'raw',
+                'options' => ['style' => 'min-width: 190px'],
             ]
         ],
     ]); ?>

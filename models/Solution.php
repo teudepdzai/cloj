@@ -49,7 +49,7 @@ class Solution extends ActiveRecord
     {
         return [
             [['problem_id', 'created_by', 'time', 'memory', 'result', 'language', 'contest_id', 'status',
-              'code_length', 'score'], 'integer'],
+              'hidden', 'code_length', 'score'], 'integer'],
             [['created_at', 'judgetime'], 'safe'],
             [['language', 'source'], 'required'],
             [['language'], 'in', 'range' => [
@@ -78,6 +78,7 @@ class Solution extends ActiveRecord
             'language' => Yii::t('app', 'Language'),
             'contest_id' => Yii::t('app', 'Contest ID'),
             'status' => Yii::t('app', 'Status'),
+            'hidden' => Yii::t('app', 'Hidden'),
             'code_length' => Yii::t('app', 'Code Length'),
             'judgetime' => Yii::t('app', 'Judgetime'),
             'pass_info' => Yii::t('app', 'Pass Info'),
@@ -354,6 +355,79 @@ class Solution extends ActiveRecord
             $cache->set($key, $contest, 60);
         }
         return $contest;
+    }
+
+    public function getAdminActionButtons($returnUrl = null)
+    {
+        if (Yii::$app->user->isGuest || !Yii::$app->user->identity->isAdmin()) {
+            return '';
+        }
+        $return = $returnUrl !== null ? $returnUrl : Yii::$app->request->url;
+        $base = ['return' => $return];
+        $actions = [];
+        $actions[] = \yii\helpers\Html::a(
+            'Chấm lại',
+            \yii\helpers\Url::to(array_merge(['/admin/solution/rejudge', 'id' => $this->id], $base)),
+            [
+                'class' => 'btn btn-xs btn-default',
+                'title' => 'Chấm lại bài nộp này',
+                'data-method' => 'post',
+                'data-confirm' => 'Chấm lại bài nộp này?',
+                'data-pjax' => '0',
+            ]
+        );
+        if ($this->hidden) {
+            $actions[] = \yii\helpers\Html::a(
+                'Hiện',
+                \yii\helpers\Url::to(array_merge(['/admin/solution/hide', 'id' => $this->id, 'hidden' => 0], $base)),
+                [
+                    'class' => 'btn btn-xs btn-success',
+                    'title' => 'Hiện lại bài nộp này',
+                    'data-method' => 'post',
+                    'data-pjax' => '0',
+                ]
+            );
+        } else {
+            $actions[] = \yii\helpers\Html::a(
+                'Ẩn',
+                \yii\helpers\Url::to(array_merge(['/admin/solution/hide', 'id' => $this->id, 'hidden' => 1], $base)),
+                [
+                    'class' => 'btn btn-xs btn-warning',
+                    'title' => 'Ẩn bài nộp này khỏi trang công khai',
+                    'data-method' => 'post',
+                    'data-confirm' => 'Ẩn bài nộp này khỏi trang công khai?',
+                    'data-pjax' => '0',
+                ]
+            );
+        }
+        $actions[] = \yii\helpers\Html::a(
+            'Xóa',
+            \yii\helpers\Url::to(array_merge(['/admin/solution/delete', 'id' => $this->id], $base)),
+            [
+                'class' => 'btn btn-xs btn-danger',
+                'title' => 'Xóa vĩnh viễn bài nộp này',
+                'data-method' => 'post',
+                'data-confirm' => 'Xóa vĩnh viễn bài nộp này?',
+                'data-pjax' => '0',
+            ]
+        );
+        return '<div class="btn-group btn-group-xs admin-submission-actions" role="group">' . implode('', $actions) . '</div>';
+    }
+
+    public static function refreshProblemStatistics($problemId)
+    {
+        $accepted = (int)Yii::$app->db->createCommand(
+            'SELECT COUNT(*) FROM {{%solution}} WHERE problem_id=:pid AND result=:result',
+            [':pid' => $problemId, ':result' => self::OJ_AC]
+        )->queryScalar();
+        $submit = (int)Yii::$app->db->createCommand(
+            'SELECT COUNT(*) FROM {{%solution}} WHERE problem_id=:pid',
+            [':pid' => $problemId]
+        )->queryScalar();
+        Yii::$app->db->createCommand()->update('{{%problem}}', [
+            'accepted' => $accepted,
+            'submit' => $submit,
+        ], ['id' => $problemId])->execute();
     }
 
     public function canViewErrorInfo()

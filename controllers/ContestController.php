@@ -15,6 +15,7 @@ use yii\filters\VerbFilter;
 use app\models\ContestAnnouncement;
 use app\models\ContestUser;
 use app\models\Contest;
+use app\models\Problem;
 use app\models\Solution;
 use app\models\SolutionSearch;
 use app\models\Discuss;
@@ -83,10 +84,13 @@ class ContestController extends BaseController
         if ((!$model->isContestEnd() || $model->isScoreboardFrozen()) && (Yii::$app->user->isGuest || Yii::$app->user->id != $model->created_by)) {
             throw new ForbiddenHttpException('You are not allowed to perform this action.');
         }
-        $submissions = Yii::$app->db->createCommand(
-            'SELECT id, result, created_at, score, pass_info FROM {{%solution}} WHERE problem_id=:pid AND contest_id=:cid AND created_by=:uid ORDER BY id DESC',
-            [':pid' => $pid, ':cid' => $model->id, ':uid' => $uid]
-        )->queryAll();
+        $isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin();
+        $sql = 'SELECT id, result, created_at, score, pass_info FROM {{%solution}} WHERE problem_id=:pid AND contest_id=:cid AND created_by=:uid'
+            . ($isAdmin ? '' : ' AND hidden=0')
+            . ' ORDER BY id DESC';
+        $submissions = Yii::$app->db->createCommand($sql, [
+            ':pid' => $pid, ':cid' => $model->id, ':uid' => $uid
+        ])->queryAll();
         return $this->render('submission', [
             'submissions' => $submissions
         ]);
@@ -339,9 +343,16 @@ class ContestController extends BaseController
         $solution = new Solution();
 
         $problem = $model->getProblemById(intval($pid));
+        $submitLimit = intval($problem['submit_limit'] ?? 0);
+        $usedAttempts = (!Yii::$app->user->isGuest && !empty($problem))
+            ? Problem::getUsedSubmitCount($problem['id'], Yii::$app->user->id) : 0;
 
         if (!Yii::$app->user->isGuest && $solution->load(Yii::$app->request->post())) {
 
+            if ($submitLimit > 0 && $usedAttempts >= $submitLimit) {
+                Yii::$app->session->setFlash('error', 'Bạn đã dùng hết ' . $submitLimit . '/' . $submitLimit . ' lượt nộp bài cho bài này. Không thể nộp thêm.');
+                return $this->refresh();
+            }
             if (!$model->isUserInContest()) {
                 Yii::$app->db->createCommand()->insert('{{%contest_user}}', [
                     'contest_id' => $model->id,
@@ -370,7 +381,8 @@ class ContestController extends BaseController
                 ->where([
                     'problem_id' => $problem['id'] ?? null,
                     'contest_id' => $model->id,
-                    'created_by' => Yii::$app->user->id
+                    'created_by' => Yii::$app->user->id,
+                    'hidden' => 0
                 ])
                 ->orderBy('id DESC')
                 ->limit(10)
@@ -381,14 +393,18 @@ class ContestController extends BaseController
                 'model' => $model,
                 'solution' => $solution,
                 'problem' => $problem,
-                'submissions' => $submissions
+                'submissions' => $submissions,
+                'submitLimit' => $submitLimit,
+                'usedAttempts' => $usedAttempts
             ]);
         } else {
             return $this->render('/contest/problem', [
                 'model' => $model,
                 'solution' => $solution,
                 'problem' => $problem,
-                'submissions' => $submissions
+                'submissions' => $submissions,
+                'submitLimit' => $submitLimit,
+                'usedAttempts' => $usedAttempts
             ]);
         }
     }

@@ -219,7 +219,7 @@ class User extends ActiveRecord implements IdentityInterface
     public function getSolutionStats()
     {
         $data = Yii::$app->db->createCommand(
-            'SELECT problem_id, language, result FROM {{%solution}} WHERE created_by=:uid',
+            'SELECT problem_id, language, result FROM {{%solution}} WHERE created_by=:uid AND hidden=0',
             [':uid' => $this->id]
         )->queryAll();
 
@@ -267,7 +267,7 @@ class User extends ActiveRecord implements IdentityInterface
         return (new Query())->select('s.id, p.title, p.id as problem_id, s.created_at, s.result')
             ->from('{{%solution}} s')
             ->leftJoin('{{%problem}} p', 'p.id=s.problem_id')
-            ->where('s.created_by=:id AND s.status=:status', [':id' => $this->id, ':status' => Solution::STATUS_VISIBLE])
+            ->where('s.created_by=:id AND s.status=:status AND s.hidden=0', [':id' => $this->id, ':status' => Solution::STATUS_VISIBLE])
             ->orderBy('s.id DESC')
             ->limit(10)
             ->all();
