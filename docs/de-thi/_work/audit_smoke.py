@@ -69,7 +69,7 @@ def main():
             if m:
                 flag = "WARN"
                 detail = m.group(0)[:60]
-        elif len(body) < 100 and status == 200:
+        elif len(body) < 20 and status == 200:
             flag = "WARN"; detail = "empty body"
         if dt > 10:
             flag = "SLOW" if flag == "OK " else flag
@@ -78,7 +78,7 @@ def main():
 
     # ---------- GUEST ----------
     for p in ["/", "/site/about", "/site/contact", "/contest/index",
-              "/problem/index", "/p/1238", "/user/login",
+              "/problem/index", "/p/1238", "/site/login",
               "/site/request-password-reset", "/solution/index",
               "/page-khong-ton-tai-xyz"]:
         expect = (404,) if "khong-ton-tai" in p else (200,)

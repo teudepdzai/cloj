@@ -49,17 +49,19 @@ class ContestPrint extends ActiveRecord
             if ($this->isNewRecord) {
                 $this->user_id = Yii::$app->user->id;
                 try {
-                    $client = stream_socket_client('tcp://0.0.0.0:2121', $errno, $errmsg, 1);
-                    $uids = Yii::$app->db->createCommand('SELECT id FROM user WHERE role=' . User::ROLE_ADMIN)->queryColumn();
-                    $content = 'Contest: ' . $this->contest->title .  ' - A new print request has been submitted.';
-                    foreach ($uids as $uid) {
-                        fwrite($client, json_encode([
-                            'uid' => $uid,
-                            'content' => $content
-                        ]) . "\n");
+                    $client = @stream_socket_client('tcp://127.0.0.1:2121', $errno, $errmsg, 1);
+                    if ($client) {
+                        $uids = Yii::$app->db->createCommand('SELECT id FROM user WHERE role=' . User::ROLE_ADMIN)->queryColumn();
+                        $content = 'Contest: ' . $this->contest->title . ' - A new print request has been submitted.';
+                        foreach ($uids as $uid) {
+                            fwrite($client, json_encode([
+                                'uid' => $uid,
+                                'content' => $content
+                            ]) . "\n");
+                        }
                     }
-                } catch (\Exception $e) {
-                    echo 'Caught exception: ',  $e->getMessage(), "\n";
+                } catch (\Throwable $e) {
+                    \Yii::error('Socket notify print request: ' . $e->getMessage(), __METHOD__);
                 }
             }
             return true;

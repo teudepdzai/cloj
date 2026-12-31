@@ -43,15 +43,20 @@ class ResendVerificationEmailForm extends Model
             return false;
         }
 
-        return Yii::$app
-            ->mailer
-            ->compose(
-                ['html' => 'emailVerify-html', 'text' => 'emailVerify-text'],
-                ['user' => $user]
-            )
-            ->setFrom([Yii::$app->setting->get('emailUsername') => Yii::$app->setting->get('ojName')])
-            ->setTo($this->email)
-            ->setSubject('Account registration at ' . Yii::$app->setting->get('ojName'))
-            ->send();
+        try {
+            return Yii::$app
+                ->mailer
+                ->compose(
+                    ['html' => 'emailVerify-html', 'text' => 'emailVerify-text'],
+                    ['user' => $user]
+                )
+                ->setFrom([Yii::$app->setting->get('emailUsername') => Yii::$app->setting->get('ojName')])
+                ->setTo($this->email)
+                ->setSubject('Account registration at ' . Yii::$app->setting->get('ojName'))
+                ->send();
+        } catch (\Throwable $e) {
+            \Yii::error('Gui email xac thuc tai khoản that bai: ' . $e->getMessage(), __METHOD__);
+            return false;
+        }
     }
 }

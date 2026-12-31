@@ -77,7 +77,7 @@ class ContestController extends Controller
                 ->exists();
             $has_problem2 = (new Query())->select('id')
                 ->from('{{%problem}}')
-                ->where('id=:id', [':id' => $pid])
+                ->where('id=:id', [':id' => $new_pid])
                 ->exists();
             if ($has_problem1 && $has_problem2) {
                 $problem_in_contest = (new Query())->select('problem_id')
@@ -365,10 +365,10 @@ class ContestController extends Controller
 
         if ($active == 1) {
             Solution::updateAll(['status' => Solution::STATUS_VISIBLE], ['contest_id' => $model->id]);
-            $this->redirect(['status', 'id' => $id]);
+            return $this->redirect(['status', 'id' => $id]);
         } else if ($active == 2) {
             Solution::updateAll(['status' => Solution::STATUS_HIDDEN], ['contest_id' => $model->id]);
-            $this->redirect(['status', 'id' => $id]);
+            return $this->redirect(['status', 'id' => $id]);
         }
 
         return $this->render('status', [
@@ -404,10 +404,12 @@ class ContestController extends Controller
             $newAnnouncement->contest_id = $model->id;
             $newAnnouncement->save();
             try {
-                $client = stream_socket_client('tcp://0.0.0.0:2121', $errno, $errmsg, 1);
-                fwrite($client, json_encode(['content' => Yii::t('app', 'New announcement: ') . $newAnnouncement->content])."\n");
-            } catch (\Exception $e) {
-                echo 'Caught exception: ',  $e->getMessage(), "\n";
+                $client = @stream_socket_client('tcp://127.0.0.1:2121', $errno, $errmsg, 1);
+                if ($client) {
+                    fwrite($client, json_encode(['content' => Yii::t('app', 'New announcement: ') . $newAnnouncement->content]) . "\n");
+                }
+            } catch (\Throwable $e) {
+                \Yii::error('Socket notify announcement: ' . $e->getMessage(), __METHOD__);
             }
             Yii::$app->session->setFlash('success', Yii::t('app', 'Submitted successfully'));
             return $this->refresh();
@@ -459,6 +461,9 @@ class ContestController extends Controller
         }
         if ($new_clarify->load(Yii::$app->request->post())) {
             if (empty($new_clarify->content)) {
+                if ($discuss === null) {
+                    throw new NotFoundHttpException('The requested page does not exist.');
+                }
                 $discuss->load(Yii::$app->request->post());
                 $discuss->update();
                 return $this->refresh();
@@ -471,14 +476,18 @@ class ContestController extends Controller
             }
             $new_clarify->save();
 
-            try {
-                $client = stream_socket_client('tcp://0.0.0.0:2121', $errno, $errmsg, 1);
-                fwrite($client, json_encode([
-                    'uid' => $discuss->created_by,
-                    'content' => Yii::t('app', 'New reply') . ': '. $new_clarify->content
-                ])."\n");
-            } catch (\Exception $e) {
-                echo 'Caught exception: ',  $e->getMessage(), "\n";
+            if ($discuss !== null) {
+                try {
+                    $client = @stream_socket_client('tcp://127.0.0.1:2121', $errno, $errmsg, 1);
+                    if ($client) {
+                        fwrite($client, json_encode([
+                            'uid' => $discuss->created_by,
+                            'content' => Yii::t('app', 'New reply') . ': ' . $new_clarify->content
+                        ]) . "\n");
+                    }
+                } catch (\Throwable $e) {
+                    \Yii::error('Socket notify clarify reply: ' . $e->getMessage(), __METHOD__);
+                }
             }
 
             Yii::$app->session->setFlash('success', Yii::t('app', 'Submitted successfully'));

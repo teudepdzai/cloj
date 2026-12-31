@@ -7,7 +7,12 @@ $this->title = $model->id;
 $json = NULL;
 
 if (!$model->canViewErrorInfo()) {
-    return 'No permission to view error messages yet';
+    $this->title = Yii::t('app', 'Run Info');
+    echo '<div class="alert alert-warning" style="margin: 20px;">'
+        . 'Bạn chưa được phép xem thông tin lỗi chi tiết của bài nộp này. '
+        . 'Thông tin sẽ mở khi kết thúc contest hoặc khi bài nộp được công khai.'
+        . '</div>';
+    return;
 }
 ?>
 <div class="solution-view">

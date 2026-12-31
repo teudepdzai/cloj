@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin
+Disallow: /site/request-password-reset
+Disallow: /user/setting

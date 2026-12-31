@@ -43,6 +43,10 @@ class LoginForm extends Model
                 $this->addError('username', Yii::t('app', 'Username does not exist.'));
             } elseif (!$user->validatePassword($this->password)) {
                 $this->addError('password', Yii::t('app', 'Incorrect password.'));
+            } elseif ($user->status == User::STATUS_INACTIVE) {
+                $this->addError('username', 'Tài khoản chưa được kích hoạt. Vui lòng xác thực email hoặc liên hệ quản trị viên.');
+            } elseif ($user->status == User::STATUS_DISABLE) {
+                $this->addError('username', 'Tài khoản đã bị vô hiệu hoá. Vui lòng liên hệ quản trị viên.');
             }
         }
     }

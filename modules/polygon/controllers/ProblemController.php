@@ -174,13 +174,16 @@ class ProblemController extends Controller
             ':pid' => $model->id
         ])->queryOne();
         if (Yii::$app->request->isPost) {
-            $ext = substr(strrchr($_FILES["file"]["name"], '.'), 1);
+            $filename = basename($_FILES["file"]["name"]);
+            $dot = strrchr($filename, '.');
+            $ext = $dot ? strtolower(substr($dot, 1)) : '';
             if ($ext != 'in' && $ext != 'out' && $ext != 'ans') {
                 throw new BadRequestHttpException($ext);
             }
             $inputFile = file_get_contents($_FILES["file"]["tmp_name"]);
-            file_put_contents($_FILES["file"]["tmp_name"], preg_replace("(\r\n)","\n", $inputFile));
-            @move_uploaded_file($_FILES["file"]["tmp_name"], Yii::$app->params['polygonProblemDataPath'] . $model->id . '/' . $_FILES["file"]["name"]);
+            $inputFile = preg_replace("/\r\n/", "\n", $inputFile);
+            file_put_contents($_FILES["file"]["tmp_name"], $inputFile);
+            @move_uploaded_file($_FILES["file"]["tmp_name"], Yii::$app->params['polygonProblemDataPath'] . $model->id . '/' . $filename);
         }
         return $this->render('tests', [
             'model' => $model,

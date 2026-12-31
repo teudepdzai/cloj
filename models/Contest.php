@@ -750,7 +750,7 @@ class Contest extends \yii\db\ActiveRecord
         if (Yii::$app->user->identity->isAdmin()) {
             return true;
         }
-        if ($this->id == Yii::$app->user->id) {
+        if ($this->created_by == Yii::$app->user->id) {
             return true;
         }
         if (!empty($this->group_id)) {

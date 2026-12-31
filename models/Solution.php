@@ -165,7 +165,7 @@ class Solution extends ActiveRecord
             case Solution::PYLANG:
                 $res = 'py';
                 break;
-            case Solution::PYLANG:
+            case Solution::PASCALLANG:
                 $res = 'pas';
                 break;
             default:
@@ -447,6 +447,11 @@ class Solution extends ActiveRecord
             }
 
             if ($contest['type'] == Contest::TYPE_HOMEWORK) {
+                return true;
+            }
+
+            // Contest IOI: điểm công khai trong lúc thi, thông tin lỗi chi tiết cũng xem được
+            if ($contest['type'] == Contest::TYPE_IOI) {
                 return true;
             }
 

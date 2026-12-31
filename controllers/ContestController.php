@@ -246,17 +246,19 @@ class ContestController extends BaseController
             $newClarify->save();
 
             try {
-                $client = stream_socket_client('tcp://0.0.0.0:2121', $errno, $errmsg, 1);
-                $uids = Yii::$app->db->createCommand('SELECT id FROM user WHERE role=' . User::ROLE_ADMIN)->queryColumn();
-                $content = 'Contest: ' . $model->title .  ' - There are new questions and answers, please go to the homepage to check and reply.';
-                foreach ($uids as $uid) {
-                    fwrite($client, json_encode([
-                        'uid' => $uid,
-                        'content' => $content
-                    ]) . "\n");
+                $client = @stream_socket_client('tcp://127.0.0.1:2121', $errno, $errmsg, 1);
+                if ($client) {
+                    $uids = Yii::$app->db->createCommand('SELECT id FROM user WHERE role=' . User::ROLE_ADMIN)->queryColumn();
+                    $content = 'Contest: ' . $model->title . ' - There are new questions and answers, please go to the homepage to check and reply.';
+                    foreach ($uids as $uid) {
+                        fwrite($client, json_encode([
+                            'uid' => $uid,
+                            'content' => $content
+                        ]) . "\n");
+                    }
                 }
-            } catch (\Exception $e) {
-                echo 'Caught exception: ',  $e->getMessage(), "\n";
+            } catch (\Throwable $e) {
+                Yii::error('Socket notify clarify: ' . $e->getMessage(), __METHOD__);
             }
             Yii::$app->session->setFlash('success', Yii::t('app', 'Submitted successfully'));
             return $this->refresh();

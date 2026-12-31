@@ -51,7 +51,10 @@ class GenerateUserForm extends Model
     {
         $pieces = explode("\n", trim($this->names));
 
-        User::deleteAll("username LIKE '" . $this->prefix . "%'");
+        \Yii::$app->db->createCommand(
+            'DELETE FROM {{%user}} WHERE username LIKE :prefix',
+            [':prefix' => $this->prefix . '%']
+        )->execute();
         ContestUser::deleteAll(['contest_id' => $this->contest_id]);
 
         set_time_limit(0);

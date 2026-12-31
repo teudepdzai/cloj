@@ -63,7 +63,7 @@ class SolutionController extends BaseController
             'score' => $hideScore ? null : intval($query['score'] ?? 0),
             'pass_info' => $hideScore ? '' : ($query['pass_info'] ?? '')
         ];
-        return json_encode($res);
+        return $this->asJson($res);
     }
 
     public function actionSource($id)

@@ -47,16 +47,21 @@ class PasswordResetRequestForm extends Model
             }
         }
 
-        return Yii::$app
-            ->mailer
-            ->compose(
-                ['html' => 'passwordResetToken-html', 'text' => 'passwordResetToken-text'],
-                ['user' => $user]
-            )
-            ->setCharset('UTF-8')
-            ->setFrom([Yii::$app->setting->get('emailUsername') => Yii::$app->setting->get('ojName')])
-            ->setTo($this->email)
-            ->setSubject('Reset password - ' . Yii::$app->setting->get('ojName'))
-            ->send();
+        try {
+            return Yii::$app
+                ->mailer
+                ->compose(
+                    ['html' => 'passwordResetToken-html', 'text' => 'passwordResetToken-text'],
+                    ['user' => $user]
+                )
+                ->setCharset('UTF-8')
+                ->setFrom([Yii::$app->setting->get('emailUsername') => Yii::$app->setting->get('ojName')])
+                ->setTo($this->email)
+                ->setSubject('Reset password - ' . Yii::$app->setting->get('ojName'))
+                ->send();
+        } catch (\Throwable $e) {
+            \Yii::error('Gui email dat lai mat khau that bai: ' . $e->getMessage(), __METHOD__);
+            return false;
+        }
     }
 }

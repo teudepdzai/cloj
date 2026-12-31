@@ -141,9 +141,9 @@ class UploadForm extends Model
     {
         $basedir = Yii::$app->params['judgeProblemDataPath'] . $pid;
         @mkdir($basedir);
-        $fp = @fopen($basedir . "/$filename", "w");
+        $fp = @fopen($basedir . "/" . basename($filename), "w");
         if ($fp) {
-            fputs($fp, preg_replace("(\r\n)", "\n", $fileContent));
+            fputs($fp, preg_replace("/\r\n/", "\n", $fileContent));
             fclose($fp);
         } else {
             echo "Error while opening ".$basedir . "/$filename.";

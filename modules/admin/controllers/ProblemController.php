@@ -285,13 +285,16 @@ class ProblemController extends Controller
         $this->layout = 'problem';
         $model = $this->findModel($id);
         if (Yii::$app->request->isPost) {
-            $ext = substr(strrchr($_FILES["file"]["name"], '.'), 1);
+            $filename = basename($_FILES["file"]["name"]);
+            $dot = strrchr($filename, '.');
+            $ext = $dot ? strtolower(substr($dot, 1)) : '';
             if ($ext != 'in' && $ext != 'out' && $ext != 'ans') {
                 throw new BadRequestHttpException($ext);
             }
             $fileContent = file_get_contents($_FILES["file"]["tmp_name"]);
-            file_put_contents($_FILES["file"]["tmp_name"], preg_replace("(\r\n)","\n", $fileContent));
-            @move_uploaded_file($_FILES["file"]["tmp_name"], Yii::$app->params['judgeProblemDataPath'] . $model->id . '/' . $_FILES["file"]["name"]);
+            $fileContent = preg_replace("/\r\n/", "\n", $fileContent);
+            file_put_contents($_FILES["file"]["tmp_name"], $fileContent);
+            @move_uploaded_file($_FILES["file"]["tmp_name"], Yii::$app->params['judgeProblemDataPath'] . $model->id . '/' . $filename);
         }
         return $this->render('test_data', [
             'model' => $model

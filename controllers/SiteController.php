@@ -61,7 +61,7 @@ class SiteController extends BaseController
             SELECT id, title FROM {{%contest}}
             WHERE status = :status AND type != :type AND end_time >= :time
             ORDER BY start_time DESC LIMIT 3
-        ', [':status' => Contest::STATUS_VISIBLE, ':type' => Contest::TYPE_HOMEWORK, ':time' => date('Y:m:d h:i:s', time())])->queryAll();
+        ', [':status' => Contest::STATUS_VISIBLE, ':type' => Contest::TYPE_HOMEWORK, ':time' => date('Y-m-d H:i:s', time())])->queryAll();
 
         $newsQuery = (new Query())->select('id, title, content, created_at')
             ->from('{{%discuss}}')

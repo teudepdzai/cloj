@@ -33,7 +33,7 @@ class SystemInfo
         if (!($str = @file('/proc/uptime')))
             return false;
 
-        $vi = (substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2) === 'vi');
+        $vi = (substr($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 0, 2) === 'vi');
 
         $uptime = '';
         $str = explode(' ', implode('', $str));

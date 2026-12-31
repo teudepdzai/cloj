@@ -50,7 +50,7 @@ function __($message)
         'Back to top' => 'Back to top',
     );
 
-    if (substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2) === 'vi') {
+    if (substr($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 0, 2) === 'vi') {
         print isset($messages[$message]) ? $messages[$message] : $message;
     } else {
         print $message;
