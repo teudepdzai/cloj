@@ -32,3 +32,7 @@ polygon/config.ini
 # Workerman runtime files
 vendor/workerman/*.log
 vendor/workerman/*.pid
+
+# Python caches
+__pycache__/
+*.pyc
