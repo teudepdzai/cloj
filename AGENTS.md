@@ -1,7 +1,7 @@
 # AGENTS.md — Hướng dẫn cho trợ lý AI làm việc trên repo CLOJ
 
 > Tài liệu này dành cho AI (OpenCode/Claude/...) cần hiểu nhanh hiện trạng, kiến trúc,
-> quy tắc và bẫy khi làm việc trên dự án. Cập nhật lần cuối: 2026-12-31.
+> quy tắc và bẫy khi làm việc trên dự án. Cập nhật lần cuối: 2027-01-01.
 > README.md (cài đặt, tính năng) vẫn là tài liệu chính cho con người.
 
 ## 1. Dự án là gì
@@ -43,7 +43,11 @@ mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu c
 
 ## 4. Database — ngữ nghĩa các cột hay nhầm
 
-- `problem.submit_limit`: **0 = không giới hạn**, 1..255 = tối đa lượt nộp. `getUsedSubmitCount()` tính **tất cả** solution `hidden=0` của user cho bài đó (mọi contest + tự do) — chủ đích, giữ nguyên.
+- `problem.submit_limit`: **0 = không giới hạn**, 1..255 = tối đa lượt nộp. `getUsedSubmitCount()` tính **tất cả** solution `hidden=0` của user cho bài đó (mọi contest + tự do) — trừ bài nộp trong contest ảo (`contest.virtual_of <> 0`).
+- `problem.tags`: từ 01/2027 **được dùng làm tên contest** chứa bài (nhiều contest nối bằng dấu phẩy; script `retag_contests.py`). Trang bài vẫn hiện mục "Thuộc contest" lấy từ `contest_problem` (không phụ thuộc tags).
+- `contest.virtual_of`: 0 = contest thật; >0 = id contest gốc của bản **luyện tập ảo** (shadow row riêng từng user, tiêu đề `[Ảo] ...`, `created_by` = chủ). Contest ảo bị ẩn khỏi danh sách/trang chủ/dropdown admin, chỉ chủ + admin xem được, không tính rating (`calRating` return sớm), bài nộp không tiêu tốn lượt nộp chính thức và không tính số contest tham gia.
+- `problem.submit/accepted`: bộ đếm thô; **judge/dispatcher cập nhật khi chấm** (kể cả bài nộp tạm trong contest ảo) → test có nộp bài thật vào contest ảo phải snapshot + khôi phục `submit/accepted/solved` của bài liên quan khi dọn dẹp.
+- `user` danh hiệu: `User::getRankInfo()` tính bậc cao nhất trong 3 cách (số bài AC distinct + số contest chính thức có bài nộp + rating Elo); mốc ở `User::RANK_TIERS`; hiển thị ở `/rating/index`, `/rating/problem`, `/user/view`.
 - `problem.status`: 0 ẩn, 1 hiện, 2 riêng tư.
 - `contest.type`: 0 educational, 1/2 rank, **3 homework, 4 OI, 5 IOI**. Contest HSG 15–18 hiện là **IOI (5)**: điểm hiện ngay trong lúc thi, BXH không khóa.
 - `solution.status`: 0 = ẩn chi tiết lỗi (mặc định khi nộp trong contest; admin bật lại bằng toggle), 1 = hiện. IOI + homework + hết contest → được xem (`Solution::canViewErrorInfo`).
@@ -64,11 +68,12 @@ mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu c
 - 44 bài **1234–1277**, mỗi bài 15 test, `submit_limit=5`, tiêu đề **phải có năm**, không trùng lặp.
 - Contest **15** (12 bài: 1238–1245, 1234–1237), **16** (17 bài, DELROW=1272 ở num 10), **17** (5 bài: 1262–1266), **18** (10 bài: 1273–1277 đầu, rồi 1267–1271).
 - Trong DB có **bài nộp thật của học sinh** (tối đa id hiện tại ~275, một số thuộc contest 18) — **TUYỆT ĐỐI không xóa/đụng**, chúng tính vào giới hạn lượt nộp.
+- Tags 6 bài bổ sung (1272–1277) và toàn bộ bài thuộc contest đã đổi sang tên contest (vd `[BDDTCL] HSG Hà Nội 2018–2022`); `verify_hsg_final.py` kiểm tra theo giá trị mới.
 - Verify toàn diện: `python3 docs/de-thi/_work/verify_hsg_final.py` (chạy sau khi flush cache).
 
 ## 7. Quy tắc vàng khi sửa đổi
 
-1. **Không bao giờ** DELETE/UPDATE solution của học sinh khi test; test phải dùng row tạm rồi dọn (xóa solution + solution_info + khôi phục bộ đếm `problem.submit/accepted/solved` + `ALTER TABLE solution AUTO_INCREMENT = max_trước+1`).
+1. **Không bao giờ** DELETE/UPDATE solution của học sinh khi test; test phải dùng row tạm rồi dọn (xóa solution + solution_info + khôi phục bộ đếm `problem.submit/accepted/solved` + `ALTER TABLE solution AUTO_INCREMENT = max_trước+1`). **Tuyệt đối không tin `cur.lastrowid` sau `executemany`** (PyMySQL trả id của dòng ĐẦU → từng xóa nhầm solution 275 và phải khôi phục từ binlog); luôn insert từng dòng hoặc query lại id, và chỉ xóa id > max baseline. Snapshot bộ đếm problem trước khi nộp bài test vào judge để khôi phục sau.
 2. UPDATE `problem`/`contest` bằng SQL thô → **flush cache Yii ngay** (nếu không, app dùng giá trị cũ — đã từng gây nộp lọt giới hạn).
 3. Sửa file PHP từ Windows (đường dẫn `\\wsl.localhost\...`) → opcache có thể còn giữ bản cũ: `touch` file hoặc restart fpm rồi mới test.
 4. Mọi script/payload phức tạp → **viết thành file** (`.py`, `.sh`, `.sql`) rồi chạy; PowerShell trên Windows phá quoting của `wsl bash -lc` rất dễ đau (dấu `\"`, `$()`, `|`, ngoặc đơn).
@@ -87,7 +92,11 @@ mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu c
 
 | Script | Kiểm tra gì |
 |---|---|
-| `verify_hsg_final.py` | Toàn trạng HSG: DB, file data, HTTP 44 trang, contest IOI, giới hạn 5, bộ đếm khớp bài nộp thật |
+| `verify_hsg_final.py` | Toàn trạng HSG: DB, file data, HTTP 44 trang, contest IOI, giới hạn 5, bộ đếm khớp bài nộp thật, tags = tên contest |
+| `test_features_jan2027.py` | E2E tính năng 01/2027: tags/Thuộc contest, tỉ lệ accept, `/site/judge-status`, danh hiệu rank, calRating idempotent, contest ảo (tạo/nộp/chặn người khác/không tốn lượt), so sánh 2 bài nộp admin; tự dọn sạch |
+| `run_regression_jan2027.sh` | Chạy lần lượt toàn bộ bộ test hồi quy + verify + smoke |
+| `lint_jan2027.sh` | `php -l` các file PHP của đợt tính năng 01/2027 |
+| `retag_contests.py` | Chuyển `problem.tags` thành tên các contest chứa bài (idempotent) |
 | `audit_smoke.py` | 76 request smoke 3 vai trò (khách/học sinh/admin), bắt 5xx/trống/chậm |
 | `test_fixes_e2e.py` | Đợt sửa 1: admin 500, upload test-data (CRLF, traversal), login chặn, mail try/catch, verdict JSON, uploads deny |
 | `test_logic_fixes.py` | Thảo luận: khách bị chặn, status ép PUBLIC, search không lộ bài ẩn |
@@ -114,7 +123,19 @@ mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu c
 - Style commit: message tiếng Anh, tiêu đề ≤ ~72 ký tự, body gạch đầu dòng chi tiết (xem `git log`).
 - `.gitignore` hiện có: binary judge, `judge/config.ini`, `config/db.php`, pid/log workerman, `__pycache__`, `*.pyc`.
 
-## 11. Đã sửa xong (2026-12-31, commit `18f9947` + đợt tiếp)
+## 11. Tính năng 01/2027 (migration `m270101_000001_contest_virtual_of`)
+
+- **Tags → contest**: `problem.tags` = tên contest; trang bài hiện "Thuộc contest" kèm link; danh sách bài lọc theo tag vẫn hoạt động.
+- **Tỉ lệ accept**: cột trên `/problem/index` + dòng trên trang bài, tính từ `problem.accepted/submit`.
+- **Danh hiệu/rating**: `User::RANK_TIERS` (Tân binh → Huyền thoại) theo số bài giải HOẶC số contest tham gia HOẶC rating Elo; hiển thị ở `/rating` + trang user; sửa BXH số bài (`/rating/problem`) tính cả bài nộp contest (`status=1` filter đã bỏ).
+- **Virtual contest**: `/contest/virtual?id=<contest>` tạo shadow row `virtual_of=<id>` cho user (idempotent), clone `contest_problem` + `contest_user`; chỉ chủ/admin xem (`canView`), cấm register/standing2 người khác; nộp bài trong contest ảo vẫn được judge chấm nhưng `getUsedSubmitCount` bỏ qua, `calRating` bỏ qua, ẩn khỏi danh sách/trang chủ/form admin; mục "Contest luyện tập ảo của bạn" ở `/contest/index`.
+- **So sánh 2 bài nộp (admin)**: `/admin/solution/compare?a=&b=` (ROLE_ADMIN) — thẻ tổng quan 2 bài + bảng subtask/test từ `solution_info.run_info` (verdict/thời gian/bộ nhớ), đánh dấu khác biệt, tổng điểm Δ; nút truy cập ở `/admin/solution/index`.
+- **Trạng thái judge công khai**: `/site/judge-status` (guest xem được) — số đang chờ, đã chấm 1h/hôm nay, lần chấm gần nhất, cảnh báo kẹt quá 5 phút; link ở footer.
+- **Sửa calRating**: guard `virtual_of`; bỏ `return` sớm khi 1 user đã có `rating_change` (giờ chỉ skip user đó → idempotent); guard `$rankResult` thiếu user; sửa `usort` comparator dùng `<=>` đúng chiều; prefix `{{%contest_user}}`.
+- Migration bookkeeping: 3 migration cũ chưa ghi nhận (`m261223_000001_solution_hidden`, `m261223_000002_solution_info_fk`, `m261229_000001_problem_submit_limit`) đã `migrate/mark`, sau đó `m270101_000001_contest_virtual_of` đã apply (bảng `migration` có đủ).
+- Đã test: `test_features_jan2027.py` PASS (toàn bộ), `verify_hsg_final.py` PASS, `audit_smoke.py` PASS (78 request, cảnh báo SLOW 285s của `/contest/view?id=15` là ảo giác đồng hồ WSL), các test hồi quy khác PASS. DB sạch: 112 solution max 275, 112 solution_info, AUTO_INCREMENT 276, không contest ảo/tạm, rating users NULL.
+
+## 12. Đã sửa xong đợt trước (2026-12-31, commit `18f9947` + đợt tiếp)
 
 Đợt 1 + bảo mật + hiệu suất: xem message 2 commit gần nhất trong `git log`. nổi bật:
 500 `/admin` (2 chỗ `HTTP_ACCEPT_LANGUAGE`), `/admin/update` (URL chết + thiếu view), ngày trang chủ,
@@ -125,7 +146,7 @@ login chặn INACTIVE/DISABLE, mail try/catch, nginx deny PHP uploads, robots.tx
 thảo luận chặn khách + ép status, search nhóm OR (chặn lộ bài ẩn), `Setting::get` guard,
 VerifyEmailForm token 1 lần, sắp xếp lại kiểm tra thời gian trước giới hạn lượt nộp trong luồng nộp contest.
 
-## 12. Việc còn lại (todo đã thống nhất với người dùng)
+## 13. Việc còn lại (todo đã thống nhất với người dùng)
 
 **Đợt 2 (cần test kỹ, ảnh hưởng luồng đang chạy):**
 1. Bật lại CSRF cho `modules/admin/controllers/ProblemController`, `modules/polygon/controllers/ProblemController`, `controllers/ImageController` (hiện `enableCsrfValidation=false`) — phải test mọi luồng upload/import/SPJ compile.
@@ -138,4 +159,4 @@ VerifyEmailForm token 1 lần, sắp xếp lại kiểm tra thời gian trước
 6. `SignupForm` + view đăng ký bị bỏ hoang — nối lại hoặc gỡ (README ghi "đăng ký công khai đã tắt" → có thể chỉ cần gỡ code chết).
 7. Nâng cấp: Yii 2.0.47 → bản 2.0.x mới; swiftmailer (EOL) → symfony/mailer; bootstrap 3, jquery 3.6.1, workerman 4.1.4.
 8. HTTPS (tự ký hoặc Let's Encrypt nếu có domain).
-9. Lỗi còn biết nhưng chưa sửa (rủi ro thấp, cần cân nhắc): `calRating` return sớm + `usort` trên mảng assoc (BXH/rating edge case); `chr(65+num)` nhãn câu hỏi >26 bài; `Solution::afterSave` dùng `user->identity->language` (fatal nếu lưu ngoài web session); DiscussController gán `entity=PROBLEM` cứng khi trả lời thread contest; `UserController::actionSetting` fatal nếu user chưa có profile row; đăng xuất bằng link GET; mật khẩu tài khoản dự thi plaintext trong `contest_user.user_password`.
+9. Lỗi còn biết nhưng chưa sửa (rủi ro thấp, cần cân nhắc): `chr(65+num)` nhãn câu hỏi >26 bài; `Solution::afterSave` dùng `user->identity->language` (fatal nếu lưu ngoài web session); DiscussController gán `entity=PROBLEM` cứng khi trả lời thread contest; `UserController::actionSetting` fatal nếu user chưa có profile row; đăng xuất bằng link GET; mật khẩu tài khoản dự thi plaintext trong `contest_user.user_password`.

@@ -90,9 +90,11 @@ def main():
     cur.execute("SELECT id, source, tags FROM problem WHERE id BETWEEN 1272 AND 1277 ORDER BY id")
     added_meta = cur.fetchall()
     check([r["id"] for r in added_meta] == list(range(1272, 1278)), "có đủ 6 bài bổ sung 1272..1277")
-    check(added_meta[0]["source"] == "HSG Hà Nội 2021" and added_meta[0]["tags"] == "hsg2021"
-          and all(r["source"] == "HSG Hà Nội 2024–2025" and r["tags"] == "hsg2024_2025" for r in added_meta[1:]),
-          "đúng nguồn/tag cho 6 bài bổ sung")
+    check(added_meta[0]["source"] == "HSG Hà Nội 2021"
+          and added_meta[0]["tags"] == "[BDDTCL] HSG Hà Nội 2018–2022"
+          and all(r["source"] == "HSG Hà Nội 2024–2025"
+                  and r["tags"] == "[BDDTCL] HSG Hà Nội 2024–2026" for r in added_meta[1:]),
+          "đúng nguồn/tag-contest cho 6 bài bổ sung")
 
     cur.execute("SELECT * FROM contest WHERE id BETWEEN 15 AND 18 ORDER BY id")
     contests = {c["id"]: c for c in cur.fetchall()}

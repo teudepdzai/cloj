@@ -78,7 +78,7 @@ def main():
 
     # ---------- GUEST ----------
     for p in ["/", "/site/about", "/site/contact", "/contest/index",
-              "/problem/index", "/p/1238", "/site/login",
+              "/problem/index", "/p/1238", "/site/login", "/site/judge-status",
               "/site/request-password-reset", "/solution/index",
               "/page-khong-ton-tai-xyz"]:
         expect = (404,) if "khong-ton-tai" in p else (200,)
@@ -123,7 +123,7 @@ def main():
     hit("student", "/admin/problem/index", (200, 302, 403), "học sinh vào admin -> 403")
 
     # ---------- ADMIN (user1) ----------
-    for p in ["/admin", "/admin/problem/index", "/admin/problem/update?id=1238",
+    for p in ["/admin", "/admin/solution/compare", "/admin/problem/index", "/admin/problem/update?id=1238",
               "/admin/contest/index", "/admin/contest/update?id=15",
               "/admin/user/index", "/admin/solution/index",
               "/admin/setting/index", "/admin/news/index",
