@@ -24,6 +24,8 @@ mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu c
 
 - Site: `http://localhost` (HTTP, chưa có HTTPS). Socket realtime: WorkMan PHPSocketIO cổng **2120** (bridge Text cổng 2121).
 - Log: `runtime/logs/app.log` (xoay vòng bởi `/etc/logrotate.d/cloj`, copytruncate). Log nginx: `/var/log/nginx/error.log` (500 không vào app.log thì xem ở đây). Log fpm: `/var/log/php8.3-fpm.log`.
+- **Backup DB**: `scripts/backup_db.sh` chạy hằng ngày qua `/etc/cron.daily/cloj-backup-db`
+  → `/var/backups/cloj-db/*.sql.gz` (giữ 14 ngày; log `/var/log/cloj-backup.log`).
 - Backup cấu hình hệ thống (perf tuning): `/root/cloj-backups/*.bak-clojperf`.
 
 ## 3. Đường dẫn quan trọng
@@ -98,7 +100,16 @@ mysql -uoj_app -p12345 onlinejudge                          # DB (mật khẩu c
 
 ## 10. Git
 
-- Branch `main`. Remote `cloj` = github.com/teudepdzai/cloj (**chưa push được từ máy này — thiếu SSH key**; remote `origin` = upstream gốc).
+- Branch `main`. Remote `cloj` = github.com/teudepdzai/cloj — **push được, nhưng phải chạy dưới user `judge`**
+  (SSH key ở `/home/judge/.ssh/id_ed25519`, user root KHÔNG có key):
+  `runuser -u judge -- git -C /home/judge/onlinejudge push cloj main`
+- **Quy tắc ownership**: command git nên chạy bằng user `judge` (hoặc `chown -R judge:judge` sau khi chạy bằng root),
+  nếu không object mới thuộc root và `judge` sẽ không push được lần sau. Riêng `judge/data`, `runtime`,
+  `web/uploads`, `web/assets` phải thuộc `www-data` (web ghi test-data).
+- Remote có thể bị **force-update bởi chủ repo** (GitHub Desktop trên Windows) → luôn `git fetch cloj` trước;
+  nếu phân nhánh thì ưu tiên `git merge cloj/main` (rebase dễ kẹt với file untracked trong `docs/`).
+- Branch `cloj/master` trên GitHub = bản deploy Render (`cloj.onrender.com`) — đừng đụng khi push `main`.
+- Remote `origin` = upstream gốc (VietThienTran/onlinejudge) — chỉ để tham khảo.
 - `vendor/` được commit có chủ đích (server offline, không chạy composer). `judge/data/` cũ được track; data mới sinh bởi script vẫn track được.
 - Style commit: message tiếng Anh, tiêu đề ≤ ~72 ký tự, body gạch đầu dòng chi tiết (xem `git log`).
 - `.gitignore` hiện có: binary judge, `judge/config.ini`, `config/db.php`, pid/log workerman, `__pycache__`, `*.pyc`.

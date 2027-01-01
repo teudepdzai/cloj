@@ -1,0 +1,3 @@
+#!/bin/bash
+# CLOJ daily DB backup — chạy bởi /etc/cron.daily (cron đã active)
+/home/judge/onlinejudge/scripts/backup_db.sh >> /var/log/cloj-backup.log 2>&1
