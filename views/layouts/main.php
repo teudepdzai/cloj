@@ -128,6 +128,7 @@ AppAsset::register($this);
             &nbsp;&nbsp;
             <a href="https://thcscatlinh.edu.vn/"><img src="<?= Yii::getAlias('@web') ?>/images/school-logo.png" style="height:18px;vertical-align:middle"> Website trường</a>
         </p>
+        <p class="text-info" style="margin-bottom: 4px"><?= Html::a('Trạng thái hệ thống chấm bài', ['/site/judge-status']) ?> &middot; cập nhật tự động từ hàng đợi chấm</p>
         <p class="text-muted" style="font-size: 12px; margin-bottom: 0">Nền tảng mã nguồn mở <a href="http://www.hustoj.org">HUSTOJ</a></p>
     </div>
 </footer>

@@ -109,7 +109,16 @@ $this->registerJs($plotJS);
 ?>
 <div class="user-view">
 
-    <h1><?= $model->getColorName() ?> <small><?= $model->getRatingLevel() ?></small></h1>
+    <?php $rankInfo = $model->getRankInfo(); ?>
+    <h1><?= $model->getColorName() ?> <small><?= \app\models\User::rankBadgeHtml($rankInfo) ?></small></h1>
+    <p class="text-muted">
+        Đã giải <b><?= $rankInfo['solved'] ?></b> bài · Tham gia <b><?= $rankInfo['contests'] ?></b> contest
+        · Rating: <b><?= $model->rating === null ? 'Chưa có' : $model->rating ?></b>
+        <?php if ($rankInfo['next_title']): ?>
+            · Còn <b><?= $rankInfo['need_solved'] ?></b> bài hoặc
+            <b><?= $rankInfo['need_contests'] ?></b> contest để lên <b><?= Html::encode($rankInfo['next_title']) ?></b>
+        <?php endif; ?>
+    </p>
     <hr>
     <?php if ($model->role != \app\models\User::ROLE_PLAYER): ?>
         <div class="row">

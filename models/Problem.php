@@ -204,10 +204,16 @@ class Problem extends ActiveRecord
      */
     public static function getUsedSubmitCount($problemId, $userId)
     {
-        return (int) (new Query())
+        $query = (new Query())
             ->from('{{%solution}}')
-            ->where(['problem_id' => $problemId, 'created_by' => $userId, 'hidden' => 0])
-            ->count();
+            ->where(['problem_id' => $problemId, 'created_by' => $userId, 'hidden' => 0]);
+        // Bài nộp của contest "luyện tập ảo" không tính vào giới hạn nộp chính thức
+        $virtualIds = (new Query())->select('id')->from('{{%contest}}')
+            ->where(['not', ['virtual_of' => 0]])->column();
+        if ($virtualIds) {
+            $query->andWhere(['or', ['contest_id' => null], ['not in', 'contest_id', $virtualIds]]);
+        }
+        return (int) $query->count();
     }
 
     public function getPreviousProblemID() {

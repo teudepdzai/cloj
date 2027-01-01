@@ -58,6 +58,20 @@ $this->title = Yii::t('app', 'Problems');
                     },
                     'format' => 'raw',
                     'options' => ['width' => '100px']
+                ],
+                [
+                    'header' => 'Tỉ lệ accept',
+                    'value' => function ($model, $key, $index, $column) {
+                        if ($model->submit <= 0) {
+                            return '<span class="text-muted">—</span>';
+                        }
+                        $pct = (int) round($model->accepted * 100 / $model->submit);
+                        $cls = $pct >= 50 ? 'text-success' : ($pct >= 20 ? 'text-warning' : 'text-danger');
+                        return '<span class="' . $cls . '"><b>' . $pct . '%</b></span>'
+                            . '<br><small class="text-muted">' . $model->accepted . '/' . $model->submit . '</small>';
+                    },
+                    'format' => 'raw',
+                    'options' => ['width' => '90px']
                 ]
             ],
         ]); ?>

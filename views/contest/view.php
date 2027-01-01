@@ -39,6 +39,15 @@ $submissionStatistics = $model->getSubmissionStatistics();
     <div class="contest-desc">
         <?= Yii::$app->formatter->asMarkdown($model->description) ?>
     </div>
+    <?php if (!Yii::$app->user->isGuest && !$model->virtual_of && !empty($problems)): ?>
+        <p style="margin-bottom: 10px">
+            <?= Html::a('<span class="glyphicon glyphicon-repeat"></span> Luyện tập ảo (thi lại contest này)',
+                ['/contest/virtual', 'id' => $model->id],
+                ['class' => 'btn btn-default',
+                 'title' => 'Tạo bản sao contest riêng để luyện lại — điểm không ảnh hưởng bảng chính thức, bài nộp không tốn lượt nộp chính thức']) ?>
+            <span class="text-muted" style="font-size: 12px">Chế độ ảo: bảng xếp hạng riêng của bạn.</span>
+        </p>
+    <?php endif; ?>
     <hr>
     <div class="table-responsive">
         <table class="table table-bordered table-problem-list">

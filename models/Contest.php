@@ -158,6 +158,7 @@ class Contest extends \yii\db\ActiveRecord
     {
         $res = (new Query())->select('id, title')
             ->from('{{%contest}}')
+            ->where(['virtual_of' => 0])
             ->orderBy('id DESC')
             ->all();
         $list = ['' => 'None'];
@@ -427,15 +428,15 @@ class Contest extends \yii\db\ActiveRecord
 
         usort($result, function($a, $b) {
             if ($a['solved'] != $b['solved']) { 
-                return $a['solved'] < $b['solved'];
+                return $b['solved'] <=> $a['solved'];
             } else if ($a['time'] != $b['time']) { 
                 if ($this->type == self::TYPE_RANK_SINGLE) {
-                    return $a['time'] < $b['time'];
+                    return $b['time'] <=> $a['time'];
                 } else {
-                    return $a['time'] > $b['time'];
+                    return $a['time'] <=> $b['time'];
                 }
             } else {
-                return $a['submit'] < $b['submit'];
+                return $a['submit'] <=> $b['submit'];
             }
         });
 
@@ -565,19 +566,19 @@ class Contest extends \yii\db\ActiveRecord
         usort($result, function($a, $b) use ($type) {
             if ($type == self::TYPE_OI) {
                 if ($a['total_score'] != $b['total_score']) { 
-                    return $a['total_score'] < $b['total_score'];
+                    return $b['total_score'] <=> $a['total_score'];
                 } else if ($a['correction_score'] != $b['correction_score']) { 
-                    return $a['correction_score'] < $b['correction_score'];
+                    return $b['correction_score'] <=> $a['correction_score'];
                 } else {
-                    return $a['total_time'] > $b['total_time'];
+                    return $a['total_time'] <=> $b['total_time'];
                 }
             } else { 
                 if ($a['solved'] != $b['solved']) { 
-                    return $a['solved'] < $b['solved'];
+                    return $b['solved'] <=> $a['solved'];
                 } else if ($a['correction_score'] != $b['correction_score']) {
-                    return $a['correction_score'] < $b['correction_score'];
+                    return $b['correction_score'] <=> $a['correction_score'];
                 } else {
-                    return $a['total_time'] > $b['total_time'];
+                    return $a['total_time'] <=> $b['total_time'];
                 }
             }
         });
@@ -620,6 +621,9 @@ class Contest extends \yii\db\ActiveRecord
 
     public function calRating()
     {
+        if ($this->virtual_of) {
+            return; // contest luyện tập ảo: không ảnh hưởng rating chính thức
+        }
         $users = Yii::$app->db->createCommand('
             SELECT `u`.`id` as `user_id`, `rating`, `rating_change`
             FROM `user` `u`
@@ -640,23 +644,27 @@ class Contest extends \yii\db\ActiveRecord
 
         $userCount = 0;
         foreach ($users as $user) {
-            if ($rankResult[$user['user_id']]['solved'] != 0) {
-                if ($user['rating_change'] != NULL) {
-                    return;
-                }
+            $uid = $user['user_id'];
+            if (isset($rankResult[$uid]) && $rankResult[$uid]['solved'] != 0) {
                 $userCount++;
             }
         }
         foreach ($users as $user) {
+            $uid = $user['user_id'];
+            $info = isset($rankResult[$uid]) ? $rankResult[$uid] : ['solved' => 0, 'rank' => $userCount];
+            if ($info['solved'] == 0) {
+                continue;
+            }
+            if ($user['rating_change'] != NULL) {
+                continue; // đã tính rating cho contest này — bản cũ huỷ bỏ TOÀN BỘ việc tính
+            }
             $old = $user['rating'] == NULL ? self::RATING_INIT_SCORE : $user['rating'];
             $exp = 0;
 
-            if ($rankResult[$user['user_id']]['solved'] == 0) {
-                continue;
-            }
             if ($user['rating']) {
                 foreach ($users as $u) {
-                    if ($user['user_id'] != $u['user_id'] && $rankResult[$u['user_id']]['solved'] > 0) {
+                    $uid2 = $u['user_id'];
+                    if ($uid != $uid2 && isset($rankResult[$uid2]) && $rankResult[$uid2]['solved'] > 0) {
                         $exp += 1.0 / (1.0 + pow(10, ($u['rating'] ? $u['rating'] : self::RATING_INIT_SCORE) - $old) / 400.0);
                     }
                 }
@@ -677,20 +685,28 @@ class Contest extends \yii\db\ActiveRecord
             } else {
                 $eloK = 10;
             }
-            $newRating = intval($old + $eloK * (($userCount - $rankResult[$user['user_id']]['rank']) - $exp));
+            $newRating = intval($old + $eloK * (($userCount - $info['rank']) - $exp));
 
             Yii::$app->db->createCommand()->update('{{%user}}', [
                 'rating' => $newRating
             ], ['id' => $user['user_id']])->execute();
-            Yii::$app->db->createCommand()->update('{{contest_user}}', [
+            Yii::$app->db->createCommand()->update('{{%contest_user}}', [
                 'rating_change' => $newRating - $old,
-                'rank' => $rankResult[$user['user_id']]['rank'] + 1
+                'rank' => $info['rank'] + 1
             ], ['user_id' => $user['user_id'], 'contest_id' => $this->id])->execute();
         }
     }
 
     public function canView()
     {
+        // Contest luyện tập ảo: chỉ chủ sở hữu và admin được xem
+        if ($this->virtual_of) {
+            if (Yii::$app->user->isGuest) {
+                return false;
+            }
+            return Yii::$app->user->identity->isAdmin()
+                || $this->created_by == Yii::$app->user->id;
+        }
         if ($this->status == Contest::STATUS_VISIBLE && $this->getRunStatus() == Contest::STATUS_ENDED) {
             return true;
         }

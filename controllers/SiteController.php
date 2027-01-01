@@ -59,7 +59,7 @@ class SiteController extends BaseController
     {
         $contests = Yii::$app->db->createCommand('
             SELECT id, title FROM {{%contest}}
-            WHERE status = :status AND type != :type AND end_time >= :time
+            WHERE status = :status AND type != :type AND virtual_of = 0 AND end_time >= :time
             ORDER BY start_time DESC LIMIT 3
         ', [':status' => Contest::STATUS_VISIBLE, ':type' => Contest::TYPE_HOMEWORK, ':time' => date('Y-m-d H:i:s', time())])->queryAll();
 
@@ -89,6 +89,20 @@ class SiteController extends BaseController
             'news' => $news,
             'discusses' => $discusses
         ]);
+    }
+
+    public function actionJudgeStatus()
+    {
+        $stats = Yii::$app->db->createCommand('
+            SELECT
+                SUM(result < 2) AS waiting,
+                SUM(result >= 2 AND judgetime >= DATE_SUB(NOW(), INTERVAL 1 HOUR)) AS judged_1h,
+                SUM(result >= 2 AND DATE(judgetime) = CURDATE()) AS judged_today,
+                MAX(CASE WHEN result >= 2 THEN judgetime END) AS last_judged,
+                MIN(CASE WHEN result < 2 THEN created_at END) AS oldest_waiting
+            FROM {{%solution}}
+        ')->queryOne();
+        return $this->render('judge_status', ['stats' => $stats]);
     }
 
     public function actionPrint()

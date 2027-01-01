@@ -122,6 +122,36 @@ class SolutionController extends Controller
         return $this->redirect($this->getReturnUrl());
     }
 
+    public function actionCompare($a = null, $b = null)
+    {
+        $sols = ['a' => null, 'b' => null];
+        $infos = ['a' => null, 'b' => null];
+        $error = null;
+        foreach (['a' => $a, 'b' => $b] as $k => $id) {
+            $id = (int) $id;
+            if ($id <= 0) {
+                continue;
+            }
+            $sols[$k] = Solution::findOne($id);
+            if ($sols[$k] === null) {
+                $error = "Mã bài nộp $id không tồn tại.";
+            } else {
+                $infos[$k] = SolutionInfo::findOne(['solution_id' => $id]);
+            }
+        }
+        if ($error !== null) {
+            Yii::$app->session->setFlash('error', $error);
+        }
+        return $this->render('compare', [
+            'a' => $sols['a'],
+            'b' => $sols['b'],
+            'infoA' => $infos['a'],
+            'infoB' => $infos['b'],
+            'idA' => $a,
+            'idB' => $b,
+        ]);
+    }
+
     protected function findModel($id)
     {
         if (($model = Solution::findOne($id)) !== null) {

@@ -27,6 +27,8 @@ $resultList = [
 ?>
 <div class="solution-index">
     <h1><?= Html::encode($this->title) ?></h1>
+    <p><a href="<?= \yii\helpers\Url::to(['/admin/solution/compare']) ?>" class="btn btn-default btn-sm">
+        <span class="glyphicon glyphicon-sort"></span> So sánh 2 bài nộp</a></p>
 
     <?php $form = ActiveForm::begin([
         'action' => ['index'],

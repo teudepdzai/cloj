@@ -176,6 +176,16 @@ class ProblemController extends BaseController
             Yii::$app->session->setFlash('success', 'Đã nộp bài! Hệ thống đang chấm — điểm sẽ hiện ngay ở mục Bài nộp của tôi bên dưới.');
             return $this->refresh();
         }
+        $cids = (new Query())->select('contest_id')->from('{{%contest_problem}}')
+            ->where(['problem_id' => $model->id])->column();
+        $contestsOf = [];
+        if ($cids) {
+            $contestsOf = (new Query())->select('id, title')->from('{{%contest}}')
+                ->where(['id' => $cids])
+                ->andWhere(['virtual_of' => 0])
+                ->all();
+        }
+
         $view = ($view == 'view' ? 'view' : 'classic');
 
         return $this->render($view, [
@@ -183,7 +193,8 @@ class ProblemController extends BaseController
             'model' => $model,
             'submissions' => $submissions,
             'submitLimit' => $submitLimit,
-            'usedAttempts' => $usedAttempts
+            'usedAttempts' => $usedAttempts,
+            'contestsOf' => $contestsOf
         ]);
     }
 

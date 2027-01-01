@@ -111,10 +111,30 @@ $remainingAttempts = $submitLimit > 0 ? max(0, $submitLimit - $usedAttempts) : 0
                     <td><?= Yii::t('app', 'Memory Limit') ?></td>
                     <td><?= $model->memory_limit ?> MB</td>
                 </tr>
+                <tr>
+                    <td>Tỉ lệ accept</td>
+                    <td>
+                        <?php if ($model->submit > 0): ?>
+                            <b><?= (int) round($model->accepted * 100 / $model->submit) ?>%</b>
+                            <span class="text-muted">(<?= $model->accepted ?>/<?= $model->submit ?> lượt nộp)</span>
+                        <?php else: ?>
+                            <span class="text-muted">Chưa có dữ liệu</span>
+                        <?php endif; ?>
+                    </td>
+                </tr>
                 </tbody>
             </table>
         </div>
 
+        <?php if (!empty($contestsOf)): ?>
+            <div class="alert alert-info">
+                <span class="glyphicon glyphicon-tasks"></span>
+                Thuộc contest:
+                <?php foreach ($contestsOf as $i => $c): ?>
+                    <?= $i > 0 ? ' &middot; ' : '' ?><?= Html::a(Html::encode($c['title']), ['/contest/view', 'id' => $c['id']]) ?>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
         <?php if ($submitLimit > 0): ?>
             <div class="alert <?= $remainingAttempts > 0 ? 'alert-info' : 'alert-warning' ?>">
                 Lượt nộp bài: đã dùng <strong><?= $usedAttempts ?>/<?= $submitLimit ?></strong> — còn lại <strong><?= $remainingAttempts ?></strong> lượt.

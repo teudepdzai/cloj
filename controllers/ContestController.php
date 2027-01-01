@@ -44,11 +44,24 @@ class ContestController extends BaseController
                 '<>', 'status', Contest::STATUS_HIDDEN
             ])->andWhere([
                 'group_id' => 0
+            ])->andWhere([
+                'virtual_of' => 0
             ])->orderBy(['id' => SORT_DESC]),
         ]);
 
+        $myVirtuals = [];
+        if (!Yii::$app->user->isGuest) {
+            $myVirtuals = (new Query())->select('id, title')
+                ->from('{{%contest}}')
+                ->where(['created_by' => Yii::$app->user->id])
+                ->andWhere(['not', ['virtual_of' => 0]])
+                ->orderBy(['id' => SORT_DESC])
+                ->all();
+        }
+
         return $this->render('index', [
             'dataProvider' => $dataProvider,
+            'myVirtuals' => $myVirtuals,
         ]);
     }
 
@@ -121,6 +134,10 @@ class ContestController extends BaseController
         }
         $model = $this->findModel($id);
 
+        if ($model->virtual_of) {
+            throw new ForbiddenHttpException('Contest luyện tập ảo không cho đăng ký.');
+        }
+
         if ($model->scenario == Contest::SCENARIO_OFFLINE) {
             throw new ForbiddenHttpException('You are not allowed to perform this action.');
         }
@@ -140,6 +157,64 @@ class ContestController extends BaseController
         return $this->render('register', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Tạo (hoặc vào lại) contest "luyện tập ảo" cá nhân từ một contest thật.
+     * Bản sao thuộc riêng người dùng hiện tại: BXH riêng, không ảnh hưởng
+     * rating chính thức, bài nộp không tiêu tốn lượt nộp chính thức.
+     */
+    public function actionVirtual($id)
+    {
+        if (Yii::$app->user->isGuest) {
+            Yii::$app->session->setFlash('error', 'Please login.');
+            return $this->redirect(['/site/login']);
+        }
+        $model = $this->findModel($id);
+        if (!$model->canView()) {
+            return $this->render('/contest/forbidden', ['model' => $model]);
+        }
+        if ($model->virtual_of) {
+            return $this->redirect(['/contest/view', 'id' => $id]);
+        }
+        $uid = Yii::$app->user->id;
+        $shadow = (new Query())->from('{{%contest}}')
+            ->where(['virtual_of' => $id, 'created_by' => $uid])
+            ->one();
+        if ($shadow) {
+            return $this->redirect(['/contest/view', 'id' => $shadow['id']]);
+        }
+        Yii::$app->db->createCommand()->insert('{{%contest}}', [
+            'title' => '[Ảo] ' . $model->title,
+            'start_time' => date('Y-m-d H:i:s'),
+            'end_time' => date('Y-m-d H:i:s', time() + 365 * 86400),
+            'status' => Contest::STATUS_VISIBLE,
+            'description' => 'Bản luyện tập ảo của contest "' . $model->title . '". Điểm không ảnh hưởng bảng xếp hạng chính thức và bài nộp không tiêu tốn lượt nộp chính thức.',
+            'type' => $model->type,
+            'group_id' => 0,
+            'scenario' => Contest::SCENARIO_ONLINE,
+            'created_by' => $uid,
+            'virtual_of' => $id,
+        ])->execute();
+        $newId = (int) Yii::$app->db->getLastInsertID();
+        $rows = (new Query())->select(['problem_id', 'num'])
+            ->from('{{%contest_problem}}')
+            ->where(['contest_id' => $id])
+            ->orderBy(['num' => SORT_ASC])
+            ->all();
+        foreach ($rows as $r) {
+            Yii::$app->db->createCommand()->insert('{{%contest_problem}}', [
+                'problem_id' => $r['problem_id'],
+                'contest_id' => $newId,
+                'num' => $r['num'],
+            ])->execute();
+        }
+        Yii::$app->db->createCommand()->insert('{{%contest_user}}', [
+            'user_id' => $uid,
+            'contest_id' => $newId,
+        ])->execute();
+        Yii::$app->session->setFlash('success', 'Đã vào chế độ luyện tập ảo — chúc bạn may mắn!');
+        return $this->redirect(['/contest/view', 'id' => $newId]);
     }
 
     public function actionPrint($id)
@@ -318,7 +393,7 @@ class ContestController extends BaseController
         $this->layout = 'basic';
         $model = $this->findModel($id);
 
-        if ($model->status != Contest::STATUS_VISIBLE) {
+        if ($model->status != Contest::STATUS_VISIBLE || !$model->canView()) {
             return $this->render('/contest/forbidden', ['model' => $model]);
         }
         $rankResult = $model->getRankData(true);

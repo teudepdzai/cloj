@@ -273,6 +273,114 @@ class User extends ActiveRecord implements IdentityInterface
             ->all();
     }
 
+    /**
+     * Các mốc danh hiệu (rank) theo số bài đã giải / số contest đã tham gia /
+     * rating Elo. Mảng index càng lớn càng cao.
+     */
+    const RANK_TIERS = [
+        ['title' => 'Tân binh',   'solved' => 0,   'contests' => 0,  'color' => '#8a8a8a'],
+        ['title' => 'Đồng',       'solved' => 5,   'contests' => 1,  'color' => '#a97142'],
+        ['title' => 'Bạc',        'solved' => 15,  'contests' => 3,  'color' => '#8c9aa6'],
+        ['title' => 'Vàng',       'solved' => 30,  'contests' => 6,  'color' => '#c99700'],
+        ['title' => 'Bạch kim',   'solved' => 50,  'contests' => 10, 'color' => '#2bb3a3'],
+        ['title' => 'Kim cương',  'solved' => 80,  'contests' => 15, 'color' => '#3b82f6'],
+        ['title' => 'Cao thủ',    'solved' => 120, 'contests' => 25, 'color' => '#e0533d'],
+        ['title' => 'Huyền thoại','solved' => 200, 'contests' => 40, 'color' => '#7c3aed'],
+    ];
+
+    /**
+     * 0 nếu chưa có rating; ngược lại quy đổi rating Elo sang bậc danh hiệu.
+     */
+    public static function ratingTier($rating)
+    {
+        if ($rating === null) {
+            return -1;
+        }
+        if ($rating < 1150) {
+            return 1;
+        } else if ($rating < 1400) {
+            return 2;
+        } else if ($rating < 1650) {
+            return 3;
+        } else if ($rating < 1900) {
+            return 4;
+        } else if ($rating < 2150) {
+            return 5;
+        } else if ($rating < 2400) {
+            return 6;
+        }
+        return 7;
+    }
+
+    /**
+     * Thông tin danh hiệu của user: số bài đã giải, số contest đã tham gia
+     * (có bài nộp chính thức, không tính contest ảo), rating và mốc kế tiếp.
+     */
+    public function getRankInfo()
+    {
+        static $cache = [];
+        $uid = (int) $this->id;
+        if (isset($cache[$uid])) {
+            return $cache[$uid];
+        }
+        $solved = (int) (new Query())->from('{{%solution}}')
+            ->where(['created_by' => $uid, 'result' => Solution::OJ_AC, 'hidden' => 0])
+            ->select('COUNT(DISTINCT problem_id)')->scalar();
+        $contests = (int) (new Query())->from('{{%solution}} s')
+            ->innerJoin('{{%contest}} c', 'c.id = s.contest_id')
+            ->where(['s.created_by' => $uid, 's.hidden' => 0, 'c.virtual_of' => 0])
+            ->andWhere(['not', ['s.contest_id' => null]])
+            ->select('COUNT(DISTINCT s.contest_id)')->scalar();
+
+        $solvedTier = 0;
+        $contestTier = 0;
+        foreach (self::RANK_TIERS as $i => $tier) {
+            if ($solved >= $tier['solved']) {
+                $solvedTier = $i;
+            }
+            if ($contests >= $tier['contests']) {
+                $contestTier = $i;
+            }
+        }
+        $ratingTier = self::ratingTier($this->rating);
+        $level = max($solvedTier, $contestTier, $ratingTier);
+        if ($this->role == self::ROLE_ADMIN) {
+            $info = [
+                'title' => 'Quản trị viên',
+                'color' => '#24292f',
+                'level' => count(self::RANK_TIERS) - 1,
+                'solved' => $solved,
+                'contests' => $contests,
+                'rating' => $this->rating,
+                'next_title' => null,
+                'need_solved' => null,
+                'need_contests' => null,
+            ];
+        } else {
+            $tier = self::RANK_TIERS[$level];
+            $next = isset(self::RANK_TIERS[$level + 1]) ? self::RANK_TIERS[$level + 1] : null;
+            $info = [
+                'title' => $tier['title'],
+                'color' => $tier['color'],
+                'level' => $level,
+                'solved' => $solved,
+                'contests' => $contests,
+                'rating' => $this->rating,
+                'next_title' => $next ? $next['title'] : null,
+                'need_solved' => $next ? max(0, $next['solved'] - $solved) : null,
+                'need_contests' => $next ? max(0, $next['contests'] - $contests) : null,
+            ];
+        }
+        $cache[$uid] = $info;
+        return $info;
+    }
+
+    public static function rankBadgeHtml($info)
+    {
+        return '<span class="label" style="background:' . Html::encode($info['color'])
+            . '; font-size: 100%; padding: 3px 8px">' . Html::encode($info['title']) . '</span>';
+    }
+
     public function getRatingLevel($rating = -1)
     {
         if ($rating == -1)

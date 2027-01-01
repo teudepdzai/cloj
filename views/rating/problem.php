@@ -22,7 +22,7 @@ $this->title = Yii::t('app', 'Rating');
                     <h3 class="rating-two-name">
                         <?= Html::a(User::getColorNameByRating($top3users[1]['nickname'], $top3users[1]['rating']), ['/user/view', 'id' => $top3users[1]['id']]) ?>
                     </h3>
-                    <span><?= $top3users[1]['solved'] ?></span>
+                    <span><?= $top3users[1]['solved'] ?> bài</span>
                 </div>
                 <?php endif; ?>
                 <?php if (isset($top3users[0])): ?>
@@ -33,7 +33,7 @@ $this->title = Yii::t('app', 'Rating');
                     <h3 class="rating-one-name">
                         <?= Html::a(User::getColorNameByRating($top3users[0]['nickname'], $top3users[0]['rating']), ['/user/view', 'id' => $top3users[0]['id']]) ?>
                     </h3>
-                    <span><?= $top3users[0]['solved'] ?></span>
+                    <span><?= $top3users[0]['solved'] ?> bài</span>
                 </div>
                 <?php endif; ?>
                 <?php if (isset($top3users[2])): ?>
@@ -44,11 +44,17 @@ $this->title = Yii::t('app', 'Rating');
                     <h3 class="rating-three-name">
                         <?= Html::a(User::getColorNameByRating($top3users[2]['nickname'], $top3users[2]['rating']), ['/user/view', 'id' => $top3users[2]['id']]) ?>
                     </h3>
-                    <span><?= $top3users[2]['solved'] ?></span>
+                    <span><?= $top3users[2]['solved'] ?> bài</span>
                 </div>
                 <?php endif; ?>
             </div>
             <hr>
+            <div class="alert alert-info" style="font-size: 13px">
+                Danh hiệu tính theo <b>số bài đã giải</b> hoặc <b>số contest đã tham gia</b> hoặc rating Elo:
+                <?= implode(' · ', array_map(function ($t) {
+                    return $t['solved'] . '+ bài / ' . $t['contests'] . '+ contest → ' . Html::encode($t['title']);
+                }, User::RANK_TIERS)) ?>.
+            </div>
             <div class="table-responsive">
                 <table class="table">
                     <thead>
@@ -56,11 +62,17 @@ $this->title = Yii::t('app', 'Rating');
                         <th>#</th>
                         <th width="200"><?= Yii::t('app','User')?></th>
                         <th><?= Yii::t('app','Total Problem Solved')?></th>
+                        <th>Contest</th>
+                        <th>Danh hiệu</th>
                     </tr>
                     </thead>
                     <tbody>
                     <?php foreach ($users as $k => $user): ?>
                         <?php $num = $k + $currentPage * $defaultPageSize + 1; ?>
+                        <?php
+                        $uObj = User::findOne($user['id']);
+                        $ri = $uObj ? $uObj->getRankInfo() : null;
+                        ?>
                         <tr>
                             <th scope="row"><?= $num ?></th>
                             <td>
@@ -69,6 +81,8 @@ $this->title = Yii::t('app', 'Rating');
                             <td>
                                 <?= $user['solved'] ?>
                             </td>
+                            <td><?= $ri ? $ri['contests'] : 0 ?></td>
+                            <td><?= $ri ? User::rankBadgeHtml($ri) : '—' ?></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
