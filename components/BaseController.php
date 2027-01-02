@@ -13,6 +13,34 @@ class BaseController extends Controller
         $this->setLanguage();
     }
 
+    /**
+     * Khách (chưa đăng nhập) chỉ được xem trang chủ và các trang xác thực
+     * (đăng nhập, quên/đổi mật khẩu, xác minh email, captcha, lỗi).
+     * Mọi trang nội dung khác đều chuyển hướng về trang đăng nhập.
+     */
+    public function beforeAction($action)
+    {
+        if (Yii::$app->user->isGuest) {
+            $route = $action->getUniqueId();
+            $allowed = [
+                'site/index',
+                'site/login',
+                'site/logout',
+                'site/captcha',
+                'site/error',
+                'site/request-password-reset',
+                'site/reset-password',
+                'site/resend-verification-email',
+                'site/verify-email',
+            ];
+            if (!in_array($route, $allowed, true)) {
+                Yii::$app->user->loginRequired();
+                return false;
+            }
+        }
+        return parent::beforeAction($action);
+    }
+
     public function setLanguage()
     {
         if(isset($_GET['lang']) && $_GET['lang'] != "") {

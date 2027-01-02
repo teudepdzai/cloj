@@ -11,17 +11,17 @@ class RatingController extends BaseController
 {
     public function actionIndex()
     {
-        // Xếp hạng theo bậc danh hiệu (số bài giải / contest / rating Elo),
-        // rồi đến số bài giải, số contest, rating và id.
+        // Xếp hạng kiểu CodeFun: theo tỉ lệ số bài đã giải / tổng số bài hiển thị
+        // (tương đương số bài giải giảm dần), rồi số contest, rating và id.
         $all = User::find()->all();
         usort($all, function ($a, $b) {
             $ra = $a->getRankInfo();
             $rb = $b->getRankInfo();
-            if ($ra['level'] != $rb['level']) {
-                return $rb['level'] <=> $ra['level'];
-            }
             if ($ra['solved'] != $rb['solved']) {
                 return $rb['solved'] <=> $ra['solved'];
+            }
+            if ($ra['ratio'] != $rb['ratio']) {
+                return $rb['ratio'] <=> $ra['ratio'];
             }
             if ($ra['contests'] != $rb['contests']) {
                 return $rb['contests'] <=> $ra['contests'];
@@ -52,7 +52,7 @@ class RatingController extends BaseController
 
     public function actionProblem()
     {
-        $query = (new Query())->select('u.id, u.nickname, u.rating, s.solved')
+        $query = (new Query())->select('u.id, u.nickname, u.rating, u.role, s.solved')
             ->from('{{%user}} AS u')
             ->innerJoin('(SELECT COUNT(DISTINCT problem_id) AS solved, created_by FROM {{%solution}} WHERE result=4 AND hidden=0 GROUP BY created_by ORDER BY solved DESC) as s',
                 'u.id=s.created_by')

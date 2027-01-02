@@ -1,8 +1,14 @@
 <?php
 
 use yii\helpers\Html;
+use app\models\User;
 
 $this->title = Yii::t('app', 'Rating');
+$tiers = User::RANK_TIERS;
+$totalProblems = User::getTotalVisibleProblems();
+$threshold = function ($ratio) {
+    return rtrim(rtrim(number_format($ratio * 100, 2, '.', ''), '0'), '.');
+};
 ?>
 <p style="text-align: center">
     <?= Html::a(Yii::t('app', 'Total Problem Solved'), ['problem'], ['class' => 'btn btn-secondary']) ?>
@@ -10,15 +16,15 @@ $this->title = Yii::t('app', 'Rating');
 </p>
 <div class="rating-index">
     <div class="row"><div class="col-md-8 col-md-offset-2"><div class="alert alert-info" style="margin-top: 10px">
-        <b>Danh hiệu được tính theo một trong ba cách:</b>
+        <b>Hệ thống xếp hạng kiểu CodeFun:</b> danh hiệu và màu tên tính theo tỉ lệ
+        <b>số bài đã giải / tổng số bài hiển thị</b> (hiện có <b><?= $totalProblems ?></b> bài).
         <ul style="margin: 6px 0 0 0">
-            <li>Theo số bài đã giải: <?= implode(' · ', array_map(function ($t) {
-                return $t['solved'] . '+ bài → ' . Html::encode($t['title']);
-            }, \app\models\User::RANK_TIERS)) ?>.</li>
-            <li>Theo số contest đã tham gia: <?= implode(' · ', array_map(function ($t) {
-                return $t['contests'] . '+ contest → ' . Html::encode($t['title']);
-            }, \app\models\User::RANK_TIERS)) ?>.</li>
-            <li>Theo rating Elo sau các contest có tính điểm (bậc cao nhất đạt được sẽ được tính).</li>
+            <?php foreach ($tiers as $tier): ?>
+                <li>
+                    <span class="user-<?= Html::encode($tier['type']) ?>"><b><?= Html::encode($tier['title']) ?></b></span>:
+                    từ <b><?= $threshold($tier['min_ratio']) ?>%</b> số bài
+                </li>
+            <?php endforeach; ?>
         </ul>
     </div></div></div>
     <div class="row">
@@ -31,8 +37,8 @@ $this->title = Yii::t('app', 'Rating');
                     </div>
                     <h3 class="rating-two-name"><?= Html::a($top3users[1]->colorName, ['/user/view', 'id' => $top3users[1]->id]) ?></h3>
                     <?php $r1 = $top3users[1]->getRankInfo(); ?>
-                    <span><?= \app\models\User::rankBadgeHtml($r1) ?></span>
-                    <span><?= $top3users[1]->rating === null ? '—' : $top3users[1]->rating ?></span>
+                    <div><?= User::rankBadgeHtml($r1) ?></div>
+                    <div><?= $r1['solved'] ?>/<?= $r1['total'] ?> bài (<?= $r1['percent'] ?>%)</div>
                 </div>
                 <?php endif; ?>
                 <div class="col-md-4 col-xs-4">
@@ -41,8 +47,8 @@ $this->title = Yii::t('app', 'Rating');
                     </div>
                     <h3 class="rating-one-name"><?= Html::a($top3users[0]->colorName, ['/user/view', 'id' => $top3users[0]->id]) ?></h3>
                     <?php $r0 = $top3users[0]->getRankInfo(); ?>
-                    <span><?= \app\models\User::rankBadgeHtml($r0) ?></span>
-                    <span><?= $top3users[0]->rating === null ? '—' : $top3users[0]->rating ?></span>
+                    <div><?= User::rankBadgeHtml($r0) ?></div>
+                    <div><?= $r0['solved'] ?>/<?= $r0['total'] ?> bài (<?= $r0['percent'] ?>%)</div>
                 </div>
                 <?php if (isset($top3users[2])): ?>
                 <div class="col-md-4 col-xs-4">
@@ -51,21 +57,21 @@ $this->title = Yii::t('app', 'Rating');
                     </div>
                     <h3 class="rating-three-name"><?= Html::a($top3users[2]->colorName, ['/user/view', 'id' => $top3users[2]->id]) ?></h3>
                     <?php $r2 = $top3users[2]->getRankInfo(); ?>
-                    <span><?= \app\models\User::rankBadgeHtml($r2) ?></span>
-                    <span><?= $top3users[2]->rating === null ? '—' : $top3users[2]->rating ?></span>
+                    <div><?= User::rankBadgeHtml($r2) ?></div>
+                    <div><?= $r2['solved'] ?>/<?= $r2['total'] ?> bài (<?= $r2['percent'] ?>%)</div>
                 </div>
                 <?php endif; ?>
             </div>
             <hr>
             <div class="table-responsive">
-                <table class="table">
+                <table class="table rating-table">
                     <thead>
                     <tr>
                         <th>#</th>
                         <th><?= Yii::t('app','User')?></th>
-                        <th>Rating</th>
                         <th>Danh hiệu</th>
-                        <th>Số bài</th>
+                        <th>Đã giải</th>
+                        <th>Tỉ lệ</th>
                         <th>Contest</th>
                     </tr>
                     </thead>
@@ -79,12 +85,10 @@ $this->title = Yii::t('app', 'Rating');
                                 <?= Html::a($user->colorName, ['/user/view', 'id' => $user->id]) ?>
                             </td>
                             <td>
-                                <?= $user->rating === null ? '<span class="text-muted">—</span>' : $user->rating ?>
+                                <?= User::rankBadgeHtml($ri) ?>
                             </td>
-                            <td>
-                                <?= \app\models\User::rankBadgeHtml($ri) ?>
-                            </td>
-                            <td><?= $ri['solved'] ?></td>
+                            <td><?= $ri['solved'] ?>/<?= $ri['total'] ?></td>
+                            <td><?= $ri['percent'] ?>%</td>
                             <td><?= $ri['contests'] ?></td>
                         </tr>
                     <?php endforeach; ?>

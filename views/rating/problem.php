@@ -1,10 +1,14 @@
 <?php
 
 use app\models\User;
-
 use yii\helpers\Html;
 
 $this->title = Yii::t('app', 'Rating');
+$tiers = User::RANK_TIERS;
+$totalProblems = User::getTotalVisibleProblems();
+$threshold = function ($ratio) {
+    return rtrim(rtrim(number_format($ratio * 100, 2, '.', ''), '0'), '.');
+};
 ?>
 <p style="text-align: center">
     <?= Html::a(Yii::t('app', 'Total Problem Solved'), ['problem'], ['class' => 'btn btn-primary']) ?>
@@ -20,7 +24,7 @@ $this->title = Yii::t('app', 'Rating');
                         2
                     </div>
                     <h3 class="rating-two-name">
-                        <?= Html::a(User::getColorNameByRating($top3users[1]['nickname'], $top3users[1]['rating']), ['/user/view', 'id' => $top3users[1]['id']]) ?>
+                        <?= Html::a(User::getColorNameBySolved($top3users[1]['nickname'], $top3users[1]['solved'], $top3users[1]['role'] ?? null, $top3users[1]['rating'] ?? null), ['/user/view', 'id' => $top3users[1]['id']]) ?>
                     </h3>
                     <span><?= $top3users[1]['solved'] ?> bài</span>
                 </div>
@@ -31,7 +35,7 @@ $this->title = Yii::t('app', 'Rating');
                         1
                     </div>
                     <h3 class="rating-one-name">
-                        <?= Html::a(User::getColorNameByRating($top3users[0]['nickname'], $top3users[0]['rating']), ['/user/view', 'id' => $top3users[0]['id']]) ?>
+                        <?= Html::a(User::getColorNameBySolved($top3users[0]['nickname'], $top3users[0]['solved'], $top3users[0]['role'] ?? null, $top3users[0]['rating'] ?? null), ['/user/view', 'id' => $top3users[0]['id']]) ?>
                     </h3>
                     <span><?= $top3users[0]['solved'] ?> bài</span>
                 </div>
@@ -42,7 +46,7 @@ $this->title = Yii::t('app', 'Rating');
                         3
                     </div>
                     <h3 class="rating-three-name">
-                        <?= Html::a(User::getColorNameByRating($top3users[2]['nickname'], $top3users[2]['rating']), ['/user/view', 'id' => $top3users[2]['id']]) ?>
+                        <?= Html::a(User::getColorNameBySolved($top3users[2]['nickname'], $top3users[2]['solved'], $top3users[2]['role'] ?? null, $top3users[2]['rating'] ?? null), ['/user/view', 'id' => $top3users[2]['id']]) ?>
                     </h3>
                     <span><?= $top3users[2]['solved'] ?> bài</span>
                 </div>
@@ -50,10 +54,12 @@ $this->title = Yii::t('app', 'Rating');
             </div>
             <hr>
             <div class="alert alert-info" style="font-size: 13px">
-                Danh hiệu tính theo <b>số bài đã giải</b> hoặc <b>số contest đã tham gia</b> hoặc rating Elo:
-                <?= implode(' · ', array_map(function ($t) {
-                    return $t['solved'] . '+ bài / ' . $t['contests'] . '+ contest → ' . Html::encode($t['title']);
-                }, User::RANK_TIERS)) ?>.
+                <b>Hệ thống xếp hạng kiểu CodeFun:</b> danh hiệu và màu tên tính theo tỉ lệ
+                <b>số bài đã giải / tổng số bài hiển thị</b> (hiện có <b><?= $totalProblems ?></b> bài):
+                <?= implode(' · ', array_map(function ($tier) use ($threshold) {
+                    return '<span class="user-' . Html::encode($tier['type']) . '"><b>'
+                        . Html::encode($tier['title']) . '</b></span> ≥ ' . $threshold($tier['min_ratio']) . '%';
+                }, $tiers)) ?>.
             </div>
             <div class="table-responsive">
                 <table class="table">
@@ -76,7 +82,7 @@ $this->title = Yii::t('app', 'Rating');
                         <tr>
                             <th scope="row"><?= $num ?></th>
                             <td>
-                                <?= Html::a(User::getColorNameByRating($user['nickname'], $user['rating']), ['/user/view', 'id' => $user['id']]) ?>
+                                <?= Html::a(User::getColorNameBySolved($user['nickname'], $user['solved'], $user['role'] ?? null, $user['rating'] ?? null), ['/user/view', 'id' => $user['id']]) ?>
                             </td>
                             <td>
                                 <?= $user['solved'] ?>

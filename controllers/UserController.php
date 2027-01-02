@@ -56,14 +56,14 @@ class UserController extends BaseController
             $totalScore += $contest['rating_change'];
             $contest['total'] = $totalScore;
             $contest['url'] = Url::toRoute(['/contest/view', 'id' => $contest['contest_id']]);
-            $contest['level'] = $model->getRatingLevel($totalScore);
             $contest['start_time'] = strtotime($contest['start_time']);
         }
 
         return $this->render('view', [
             'model' => $model,
             'contests' => Json::encode($contests),
-            'contestCnt' => count($contests)
+            'contestCnt' => count($contests),
+            'calendar' => $model->getSubmissionCalendar()
         ]);
     }
 

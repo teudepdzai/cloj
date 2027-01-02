@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """E2E kiểm tra đợt sửa logic tương tác:
-   1. Khách không đăng được phản hồi thảo luận (redirect login, không ghi DB)
+   1. Khách bị chặn khỏi diễn đàn (redirect login, không ghi DB)
    2. User đăng nhập trả lời bình thường; status tự ý trong POST bị ép về PUBLIC
    3. Tìm kiếm bài: không rò rỉ bài ẩn (4 bài status=0); q rỗng không lỗi
    Dọn sạch hàng tạm sau khi chạy."""
@@ -59,14 +59,17 @@ def main():
 
         # ---- 1. khách bị chặn ----
         g = requests.Session()
-        r = g.get(BASE + "/discuss/view?id=1", timeout=30)
+        r = g.get(BASE + "/discuss/view?id=1", timeout=30, allow_redirects=False)
+        check(r.status_code in (302, 303) and "/site/login" in r.headers.get("Location", ""),
+              f"khách GET thảo luận -> redirect login (status={r.status_code})")
+        r = g.get(BASE + "/site/login", timeout=30)
         token = csrf_of(r.text)
-        check(bool(token), "trang thảo luận có CSRF token cho khách")
+        check(bool(token), "trang đăng nhập có CSRF token cho khách")
         r = g.post(BASE + "/discuss/view?id=1",
                    data={"Discuss[content]": "zz guest probe", "_csrf": token},
                    allow_redirects=False, timeout=30)
         loc = r.headers.get("Location", "")
-        check(r.status_code == 302 and "site/login" in loc,
+        check(r.status_code in (302, 303) and "site/login" in loc,
               f"khách POST phản hồi -> redirect login (status={r.status_code}, Location={loc or '-'})")
         cur.execute("SELECT COUNT(*) AS n FROM discuss")
         check(cur.fetchone()["n"] == n0, "phản hồi của khách KHÔNG được ghi xuống DB")
@@ -92,13 +95,17 @@ def main():
         if row:
             temp_id = row["id"]
 
-        # ---- 3. tìm kiếm không rò rỉ bài ẩn ----
-        r = g.get(BASE + "/problem/index", timeout=30)
+        # ---- 3. tìm kiếm không rò rỉ bài ẩn (học sinh đã đăng nhập) ----
+        r = g.get(BASE + "/problem/index", timeout=30, allow_redirects=False)
+        check(r.status_code in (302, 303) and "/site/login" in r.headers.get("Location", ""),
+              "khách GET /problem/index bị chuyển hướng đăng nhập")
+        r = stu.get(BASE + "/problem/index", timeout=30)
         tok2 = csrf_of(r.text)
+        check(r.status_code == 200 and bool(tok2), "học sinh vào /problem/index + có CSRF token")
 
         def search(q):
-            return g.post(BASE + "/problem/index",
-                          data={"q": q, "_csrf": tok2}, timeout=30)
+            return stu.post(BASE + "/problem/index",
+                            data={"q": q, "_csrf": tok2}, timeout=30)
 
         r = search("Tổng các chữ số lẻ")
         check(r.status_code == 200 and "Tổng các chữ số lẻ" not in r.text,
@@ -109,7 +116,7 @@ def main():
         r = search("Phương trình")
         check(r.status_code == 200 and "Phương trình" in r.text,
               "tìm bài hiển thị vẫn hoạt động (Phương trình)")
-        r = g.post(BASE + "/problem/index", data={"_csrf": tok2}, timeout=30)
+        r = stu.post(BASE + "/problem/index", data={"_csrf": tok2}, timeout=30)
         check(r.status_code == 200, "POST q rỗng không gây lỗi (isset guard)")
     finally:
         if temp_id is not None and temp_id > 1:

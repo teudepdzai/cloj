@@ -94,9 +94,10 @@ def main():
         r = stu.get(BASE + "/solution/result?id=264", timeout=30)
         check(r.status_code == 200 and "solution-view" in r.text,
               "/solution/result contest IOI: xem được kết quả chi tiết (điểm công khai)")
-        r = guest.get(BASE + "/solution/result?id=1", timeout=30)
-        check(r.status_code == 200 and "solution-view" in r.text,
-              "/solution/result bài tự do (isShareCode=1): khách xem được")
+        r = guest.get(BASE + "/solution/result?id=1", timeout=30, allow_redirects=False)
+        check(r.status_code in (302, 303)
+              and "/site/login" in r.headers.get("Location", ""),
+              "/solution/result bài tự do: khách bị chuyển hướng đăng nhập")
 
         r = stu.get(BASE + "/solution/verdict?id=264", timeout=30)
         ct = r.headers.get("Content-Type", "")

@@ -274,207 +274,254 @@ class User extends ActiveRecord implements IdentityInterface
     }
 
     /**
-     * Các mốc danh hiệu (rank) theo số bài đã giải / số contest đã tham gia /
-     * rating Elo. Mảng index càng lớn càng cao.
+     * Hệ thống danh hiệu kiểu CodeFun.VN: xếp theo tỉ lệ số bài đã giải trên
+     * tổng số bài đang hiển thị. Ngưỡng và màu tên lấy theo CodeFun.
      */
     const RANK_TIERS = [
-        ['title' => 'Tân binh',   'solved' => 0,   'contests' => 0,  'color' => '#8a8a8a'],
-        ['title' => 'Đồng',       'solved' => 5,   'contests' => 1,  'color' => '#a97142'],
-        ['title' => 'Bạc',        'solved' => 15,  'contests' => 3,  'color' => '#8c9aa6'],
-        ['title' => 'Vàng',       'solved' => 30,  'contests' => 6,  'color' => '#c99700'],
-        ['title' => 'Bạch kim',   'solved' => 50,  'contests' => 10, 'color' => '#2bb3a3'],
-        ['title' => 'Kim cương',  'solved' => 80,  'contests' => 15, 'color' => '#3b82f6'],
-        ['title' => 'Cao thủ',    'solved' => 120, 'contests' => 25, 'color' => '#e0533d'],
-        ['title' => 'Huyền thoại','solved' => 200, 'contests' => 40, 'color' => '#7c3aed'],
+        ['type' => 'newbie',      'title' => 'Newbie',      'min_ratio' => 0.0],
+        ['type' => 'beginner',    'title' => 'Beginner',    'min_ratio' => 0.02],
+        ['type' => 'novice',      'title' => 'Novice',      'min_ratio' => 0.05],
+        ['type' => 'coder',       'title' => 'Coder',       'min_ratio' => 0.10],
+        ['type' => 'expert',      'title' => 'Expert',      'min_ratio' => 0.25],
+        ['type' => 'master',      'title' => 'Master',      'min_ratio' => 0.375],
+        ['type' => 'hacker',      'title' => 'Hacker',      'min_ratio' => 0.55],
+        ['type' => 'grandmaster', 'title' => 'Grandmaster', 'min_ratio' => 0.90],
     ];
 
+    private static $solvedCache = [];
+    private static $contestCache = [];
+    private static $totalVisibleProblems = null;
+
     /**
-     * 0 nếu chưa có rating; ngược lại quy đổi rating Elo sang bậc danh hiệu.
+     * Tổng số bài đang hiển thị (status=1), dùng làm mẫu số cho tỉ lệ xếp hạng.
      */
-    public static function ratingTier($rating)
+    public static function getTotalVisibleProblems()
     {
-        if ($rating === null) {
-            return -1;
+        if (self::$totalVisibleProblems === null) {
+            $total = (int) Problem::find()
+                ->where(['status' => Problem::STATUS_VISIBLE])
+                ->count();
+            self::$totalVisibleProblems = max(1, $total);
         }
-        if ($rating < 1150) {
-            return 1;
-        } else if ($rating < 1400) {
-            return 2;
-        } else if ($rating < 1650) {
-            return 3;
-        } else if ($rating < 1900) {
-            return 4;
-        } else if ($rating < 2150) {
-            return 5;
-        } else if ($rating < 2400) {
-            return 6;
+        return self::$totalVisibleProblems;
+    }
+
+    public function getSolvedCount()
+    {
+        $uid = (int) $this->id;
+        if (!isset(self::$solvedCache[$uid])) {
+            self::$solvedCache[$uid] = (int) (new Query())->from('{{%solution}}')
+                ->where(['created_by' => $uid, 'result' => Solution::OJ_AC, 'hidden' => 0])
+                ->select('COUNT(DISTINCT problem_id)')->scalar();
         }
-        return 7;
+        return self::$solvedCache[$uid];
+    }
+
+    public function getContestCount()
+    {
+        $uid = (int) $this->id;
+        if (!isset(self::$contestCache[$uid])) {
+            self::$contestCache[$uid] = (int) (new Query())->from('{{%solution}} s')
+                ->innerJoin('{{%contest}} c', 'c.id = s.contest_id')
+                ->where(['s.created_by' => $uid, 's.hidden' => 0, 'c.virtual_of' => 0])
+                ->andWhere(['not', ['s.contest_id' => null]])
+                ->select('COUNT(DISTINCT s.contest_id)')->scalar();
+        }
+        return self::$contestCache[$uid];
     }
 
     /**
-     * Thông tin danh hiệu của user: số bài đã giải, số contest đã tham gia
-     * (có bài nộp chính thức, không tính contest ảo), rating và mốc kế tiếp.
+     * Chọn bậc danh hiệu theo tỉ lệ (0..1). Trả về [index, tier].
+     */
+    public static function rankTierByRatio($ratio)
+    {
+        $level = 0;
+        foreach (self::RANK_TIERS as $i => $tier) {
+            if ($ratio >= $tier['min_ratio']) {
+                $level = $i;
+            } else {
+                break;
+            }
+        }
+        return [$level, self::RANK_TIERS[$level]];
+    }
+
+    /**
+     * Thông tin danh hiệu từ số bài giải. Dùng chung cho model và các bảng BXH
+     * chỉ có sẵn cột solved (không cần load cả User).
+     */
+    public static function buildRankInfo($solved, $role = null, $rating = null)
+    {
+        $solved = max(0, (int) $solved);
+        $total = self::getTotalVisibleProblems();
+        $ratio = $total > 0 ? min(1.0, $solved / $total) : 0.0;
+        list($level, $tier) = self::rankTierByRatio($ratio);
+        $isAdmin = ((int) $role === self::ROLE_ADMIN);
+        $next = (!$isAdmin && isset(self::RANK_TIERS[$level + 1])) ? self::RANK_TIERS[$level + 1] : null;
+        $needSolved = null;
+        if ($next !== null) {
+            $needSolved = max(0, (int) ceil($next['min_ratio'] * $total) - $solved);
+        }
+        return [
+            'type' => $isAdmin ? 'admin' : $tier['type'],
+            'title' => $isAdmin ? 'Admin' : $tier['title'],
+            'level' => $level,
+            'solved' => $solved,
+            'total' => $total,
+            'ratio' => $ratio,
+            'percent' => round($ratio * 100, 2),
+            'rating' => $rating,
+            'next_title' => $next ? $next['title'] : null,
+            'next_type' => $next ? $next['type'] : null,
+            'next_min_ratio' => $next ? $next['min_ratio'] : null,
+            'need_solved' => $needSolved,
+        ];
+    }
+
+    public static function rankInfoForSolved($solved, $role = null, $rating = null)
+    {
+        return self::buildRankInfo($solved, $role, $rating);
+    }
+
+    /**
+     * Thông tin danh hiệu của user: số bài đã giải, tỉ lệ, số contest chính thức
+     * đã tham gia (không tính contest ảo), rating và mốc kế tiếp.
      */
     public function getRankInfo()
     {
-        static $cache = [];
-        $uid = (int) $this->id;
-        if (isset($cache[$uid])) {
-            return $cache[$uid];
-        }
-        $solved = (int) (new Query())->from('{{%solution}}')
-            ->where(['created_by' => $uid, 'result' => Solution::OJ_AC, 'hidden' => 0])
-            ->select('COUNT(DISTINCT problem_id)')->scalar();
-        $contests = (int) (new Query())->from('{{%solution}} s')
-            ->innerJoin('{{%contest}} c', 'c.id = s.contest_id')
-            ->where(['s.created_by' => $uid, 's.hidden' => 0, 'c.virtual_of' => 0])
-            ->andWhere(['not', ['s.contest_id' => null]])
-            ->select('COUNT(DISTINCT s.contest_id)')->scalar();
-
-        $solvedTier = 0;
-        $contestTier = 0;
-        foreach (self::RANK_TIERS as $i => $tier) {
-            if ($solved >= $tier['solved']) {
-                $solvedTier = $i;
-            }
-            if ($contests >= $tier['contests']) {
-                $contestTier = $i;
-            }
-        }
-        $ratingTier = self::ratingTier($this->rating);
-        $level = max($solvedTier, $contestTier, $ratingTier);
-        if ($this->role == self::ROLE_ADMIN) {
-            $info = [
-                'title' => 'Quản trị viên',
-                'color' => '#24292f',
-                'level' => count(self::RANK_TIERS) - 1,
-                'solved' => $solved,
-                'contests' => $contests,
-                'rating' => $this->rating,
-                'next_title' => null,
-                'need_solved' => null,
-                'need_contests' => null,
-            ];
-        } else {
-            $tier = self::RANK_TIERS[$level];
-            $next = isset(self::RANK_TIERS[$level + 1]) ? self::RANK_TIERS[$level + 1] : null;
-            $info = [
-                'title' => $tier['title'],
-                'color' => $tier['color'],
-                'level' => $level,
-                'solved' => $solved,
-                'contests' => $contests,
-                'rating' => $this->rating,
-                'next_title' => $next ? $next['title'] : null,
-                'need_solved' => $next ? max(0, $next['solved'] - $solved) : null,
-                'need_contests' => $next ? max(0, $next['contests'] - $contests) : null,
-            ];
-        }
-        $cache[$uid] = $info;
+        $info = self::buildRankInfo($this->getSolvedCount(), $this->role, $this->rating);
+        $info['contests'] = $this->getContestCount();
         return $info;
     }
 
     public static function rankBadgeHtml($info)
     {
-        return '<span class="label" style="background:' . Html::encode($info['color'])
-            . '; font-size: 100%; padding: 3px 8px">' . Html::encode($info['title']) . '</span>';
+        return '<span class="rank-badge user-' . Html::encode($info['type']) . '" title="'
+            . Html::encode('Danh hiệu: ' . $info['title']) . '">'
+            . Html::encode($info['title']) . '</span>';
     }
 
-    public function getRatingLevel($rating = -1)
+    public static function getColorNameBySolved($nickname, $solved, $role = null, $rating = null)
     {
-        if ($rating == -1)
-            $rating = $this->rating;
-        if ($this->role == self::ROLE_ADMIN) {
-            return Yii::t('app', 'Headquarters');
-        } else if ($rating == NULL) {
-            return Yii::t('app', 'Unrated');
-        } else if ($rating < 1150) {
-            return Yii::t('app', 'Bronze');
-        } else if ($rating < 1400) {
-            return Yii::t('app', 'Silver');
-        } else if ($rating < 1650) {
-            return Yii::t('app', 'Gold');
-        } else if ($rating < 1900) {
-            return Yii::t('app', 'Platinum');
-        } else if ($rating < 2150) {
-            return Yii::t('app', 'Diamond');
-        } else if ($rating < 2400) {
-            return Yii::t('app', 'Master');
-        } else {
-            return Yii::t('app', 'Challenger');
-        }
-    }
-
-    public static function getColorNameByRating($nickname, $rating)
-    {
-        $nickname = Html::encode($nickname);
-        $colors = [
-            'user-black',
-            'user-gray',
-            'user-green',
-            'user-cyan',
-            'user-blue',
-            'user-orange',
-            'user-violet',
-            'user-yellow',
-            'user-fire',
-            'user-red',
-            'user-admin'
-        ];
-        if (empty($rating)) {
-            $tmp = $colors[0];
-        } else if ($rating < 1150) {
-            $tmp = $colors[1];
-        } else if ($rating < 1400) {
-            $tmp = $colors[2];
-        } else if ($rating < 1650) {
-            $tmp = $colors[3];
-        } else if ($rating < 1900) {
-            $tmp = $colors[4];
-        } else if ($rating < 2150) {
-            $tmp = $colors[5];
-        } else {
-            $tmp = $colors[6];
-        }
-        return "<span class=\"{$tmp} rated-user\">{$nickname}</span>";
+        $info = self::buildRankInfo($solved, $role, $rating);
+        $raw = (string) $nickname;
+        return '<span class="user-' . Html::encode($info['type']) . ' rated-user" title="'
+            . Html::encode($info['title'] . ' ' . $raw) . '">'
+            . Html::encode($raw) . '</span>';
     }
 
     public function getColorName()
     {
-        $rating = $this->rating;
-        $nickname = Html::encode($this->nickname);
-        $colors = [
-            'user-black',
-            'user-gray',
-            'user-green',
-            'user-cyan',
-            'user-blue',
-            'user-orange',
-            'user-violet',
-            'user-yellow',
-            'user-fire',
-            'user-red',
-            'user-admin'
-        ];
-        if ($this->role == self::ROLE_ADMIN) {
-            $tmp = $colors[10];
-        } else if ($rating == NULL) {
-            $tmp = $colors[0];
-        } else if ($rating < 1150) {
-            $tmp = $colors[1];
-        } else if ($rating < 1400) {
-            $tmp = $colors[2];
-        } else if ($rating < 1650) {
-            $tmp = $colors[3];
-        } else if ($rating < 1900) {
-            $tmp = $colors[4];
-        } else if ($rating < 2150) {
-            $tmp = $colors[5];
-        } else {
-            $tmp = $colors[6];
+        return self::getColorNameBySolved($this->nickname, $this->getSolvedCount(), $this->role, $this->rating);
+    }
+
+    /**
+     * Tên có màu theo danh hiệu cho các bảng chỉ có user_id.
+     */
+    public static function colorNameById($uid, $fallback = '')
+    {
+        static $cache = [];
+        $uid = (int) $uid;
+        if (!isset($cache[$uid])) {
+            $user = self::findOne($uid);
+            $cache[$uid] = $user ? $user->colorName : Html::encode((string) $fallback);
         }
-        return "<span class=\"{$tmp} rated-user\">{$nickname}</span>";
+        return $cache[$uid];
+    }
+
+    /**
+     * Lịch nộp bài theo ngày kiểu GitHub (53 tuần gần nhất, bắt đầu Chủ nhật).
+     * Chỉ tính các bài nộp hiển thị (hidden=0).
+     */
+    public function getSubmissionCalendar($weeks = 53)
+    {
+        $weeks = max(1, (int) $weeks);
+        $tz = new \DateTimeZone(Yii::$app->timeZone);
+        $today = new \DateTimeImmutable('today', $tz);
+        $dayOfWeek = (int) $today->format('w');
+        $thisWeekStart = $today->modify('-' . $dayOfWeek . ' days');
+        $start = $thisWeekStart->modify('-' . ($weeks - 1) . ' weeks');
+        $endExclusive = $today->modify('+1 day');
+
+        $rows = Yii::$app->db->createCommand(
+            'SELECT DATE(created_at) AS d, COUNT(*) AS c FROM {{%solution}}
+             WHERE created_by=:uid AND hidden=0
+               AND created_at >= :start AND created_at < :end
+             GROUP BY DATE(created_at)',
+            [
+                ':uid' => $this->id,
+                ':start' => $start->format('Y-m-d 00:00:00'),
+                ':end' => $endExclusive->format('Y-m-d 00:00:00'),
+            ]
+        )->queryAll();
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(string) $row['d']] = (int) $row['c'];
+        }
+
+        $weeksData = [];
+        $monthLabels = [];
+        $cursor = $start;
+        $total = 0;
+        $max = 0;
+        $lastLabelMonth = null;
+        for ($w = 0; $w < $weeks; $w++) {
+            $week = [];
+            for ($d = 0; $d < 7; $d++) {
+                $dateStr = $cursor->format('Y-m-d');
+                $future = $cursor > $today;
+                $count = $future ? 0 : (isset($counts[$dateStr]) ? $counts[$dateStr] : 0);
+                if (!$future) {
+                    $total += $count;
+                    $max = max($max, $count);
+                }
+                if ($count <= 0) {
+                    $level = 0;
+                } elseif ($count <= 2) {
+                    $level = 1;
+                } elseif ($count <= 5) {
+                    $level = 2;
+                } elseif ($count <= 9) {
+                    $level = 3;
+                } else {
+                    $level = 4;
+                }
+                $week[] = [
+                    'date' => $dateStr,
+                    'label' => $cursor->format('d/m/Y'),
+                    'day' => (int) $cursor->format('j'),
+                    'month' => (int) $cursor->format('n'),
+                    'count' => $count,
+                    'level' => $level,
+                    'future' => $future,
+                ];
+                $cursor = $cursor->modify('+1 day');
+            }
+            $weeksData[] = $week;
+
+            $labelMonth = $w === 0 ? (int) $start->format('n') : null;
+            if ($w > 0) {
+                foreach ($week as $day) {
+                    if (!$day['future'] && $day['day'] === 1) {
+                        $labelMonth = $day['month'];
+                        break;
+                    }
+                }
+            }
+            if ($labelMonth !== null && $labelMonth !== $lastLabelMonth) {
+                $monthLabels[$w] = 'T' . $labelMonth;
+                $lastLabelMonth = $labelMonth;
+            }
+        }
+
+        return [
+            'weeks' => $weeksData,
+            'month_labels' => $monthLabels,
+            'total' => $total,
+            'max' => $max,
+            'start' => $start,
+            'end' => $today,
+        ];
     }
 
     public function isAdmin()

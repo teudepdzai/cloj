@@ -20,17 +20,11 @@ for (var i in contests_json) {
         max_score = contests_json[i].total;
     data1.push([
         contests_json[i].start_time * 1000,
-        contests_json[i].total, //1
-        988, //2
+        contests_json[i].total,
         contests_json[i].title,
-        contests_json[i].title,
-        contests_json[i].rating_change,  //5
-        contests_json[i].rank, //6
-        contests_json[i].url,
-        contests_json[i].level, //8
-        contests_json[i].level,
-        "1571360",
-        contests_json[i].title,
+        contests_json[i].rating_change,
+        contests_json[i].rank,
+        contests_json[i].url
     ]);
     data2.push([
         contests_json[i].start_time * 1000, contests_json[i].total
@@ -41,24 +35,12 @@ var datas = [
     {clickable: false, hoverable: false, color: "red", data: data2}
 ];
 
-var markings = [
-    { color: '#a00', lineWidth: 1, yaxis: { from: 3000 } },
-    { color: '#f33', lineWidth: 1, yaxis: { from: 2600, to: 2999 } },
-    { color: '#f77', lineWidth: 1, yaxis: { from: 2400, to: 2599 } },
-    { color: '#ffcc88', lineWidth: 1, yaxis: { from: 2150, to: 2399 } },
-    { color: '#f8f', lineWidth: 1, yaxis: { from: 1900, to: 2149 } },
-    { color: '#aaf', lineWidth: 1, yaxis: { from: 1650, to: 1899 } },
-    { color: '#77ddbb', lineWidth: 1, yaxis: { from: 1400, to: 1649 } },
-    { color: '#7f7', lineWidth: 1, yaxis: { from: 1150, to: 1399 } },
-    { color: '#ccc', lineWidth: 1, yaxis: { from: 0, to: 1149 } },
-];
-
 var options = {
     lines: { show: true },
     points: { show: true },
     xaxis: { mode: "time" },
-    yaxis: { min: min_score - 400, max: max_score + 600, ticks: [1150, 1400, 1650, 1900, 2150, 2300, 2400, 2600, 3000] },
-    grid: { hoverable: true, markings: markings }
+    yaxis: { min: min_score - 400, max: max_score + 600 },
+    grid: { hoverable: true }
 };
 
 var plot = $.plot($("#placeholder"), datas, options);
@@ -77,8 +59,6 @@ function showTooltip(x, y, contents) {
     }).appendTo("body").fadeIn(200);
 }
 
-var ctx = plot.getCanvas().getContext("2d");
-
 var prev = -1;
 $("#placeholder").bind("plothover", function (event, pos, item) {
     if (item) {
@@ -86,12 +66,11 @@ $("#placeholder").bind("plothover", function (event, pos, item) {
             $("#tooltip").remove();
             var params = data1[item.dataIndex];
             var total = params[1];
-            var change = params[5] > 0 ? "+" + params[5] : params[5];
-            var contestName = params[11];
-            var contestUrl = params[7];
-            var rank = params[6];
-            var title = params[8];
-            var html = "= " + total + " (" + change + "), " + title + "<br/>"
+            var change = params[3] > 0 ? "+" + params[3] : params[3];
+            var contestName = params[2];
+            var contestUrl = params[5];
+            var rank = params[4];
+            var html = "= " + total + " (" + change + ")<br/>"
                             + "Rank: " + rank + "<br/>"
                             + "<a href='" + contestUrl + "'>" + contestName + "</a>";
             showTooltip(item.pageX, item.pageY, html);
@@ -112,13 +91,17 @@ $this->registerJs($plotJS);
     <?php $rankInfo = $model->getRankInfo(); ?>
     <h1><?= $model->getColorName() ?> <small><?= \app\models\User::rankBadgeHtml($rankInfo) ?></small></h1>
     <p class="text-muted">
-        Đã giải <b><?= $rankInfo['solved'] ?></b> bài · Tham gia <b><?= $rankInfo['contests'] ?></b> contest
-        · Rating: <b><?= $model->rating === null ? 'Chưa có' : $model->rating ?></b>
+        Đã giải <b><?= $rankInfo['solved'] ?></b>/<b><?= $rankInfo['total'] ?></b> bài
+        (<?= $rankInfo['percent'] ?>%) · Tham gia <b><?= $rankInfo['contests'] ?></b> contest
+        · Rating Elo: <b><?= $model->rating === null ? 'Chưa có' : $model->rating ?></b>
         <?php if ($rankInfo['next_title']): ?>
-            · Còn <b><?= $rankInfo['need_solved'] ?></b> bài hoặc
-            <b><?= $rankInfo['need_contests'] ?></b> contest để lên <b><?= Html::encode($rankInfo['next_title']) ?></b>
+            · Còn <b><?= $rankInfo['need_solved'] ?></b> bài để lên
+            <span class="user-<?= Html::encode($rankInfo['next_type']) ?>"><b><?= Html::encode($rankInfo['next_title']) ?></b></span>
         <?php endif; ?>
     </p>
+    <hr>
+    <h3>Bài nộp theo ngày</h3>
+    <?= $this->render('_submission_calendar', ['calendar' => $calendar]) ?>
     <hr>
     <?php if ($model->role != \app\models\User::ROLE_PLAYER): ?>
         <div class="row">

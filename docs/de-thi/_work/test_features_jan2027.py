@@ -3,13 +3,16 @@
 """E2E đợt tính năng 01/2027:
    1. Tags = contest + liên kết "Thuộc contest" trang bài
    2. Tỉ lệ accept (danh sách + trang bài)
-   3. Trang trạng thái judge + link footer
+   3. Trang trạng thái judge + link footer (khách bị chặn, học sinh xem được)
    4. BXH theo số bài giải (sửa lỗi không tính bài nộp contest)
    5. calRating: sửa abort/undefined-index (contest tạm, khôi phục rating)
    6. Virtual contest: tạo shadow, idempotent, chặn người khác, nộp bài thật,
       không tốn lượt nộp, không lộ ở danh sách công khai
    7. So sánh 2 bài nộp (admin)
+   8. Danh hiệu + màu tên kiểu CodeFun, lịch nộp bài GitHub trên /user/view
+   9. Chặn khách mọi trang trừ trang chủ + đăng nhập/xác thực
    Mọi dữ liệu tạm đều được dọn sạch (solution/contest/rating/AUTO_INCREMENT/cache)."""
+import datetime
 import json
 import os
 import pwd
@@ -53,19 +56,51 @@ def csrf_of(text):
     return m.group(1) if m else ""
 
 
+def auto_increment(cur, table):
+    cur.execute(f"SHOW TABLE STATUS LIKE '{table}'")
+    row = cur.fetchone()
+    return int(row["Auto_increment"]) if row and row.get("Auto_increment") else None
+
+
+def php_percent(ratio):
+    return ("%.2f" % (ratio * 100)).rstrip("0").rstrip(".")
+
+
+def rank_by_ratio(ratio):
+    tiers = [
+        (0.90, "grandmaster", "Grandmaster"),
+        (0.55, "hacker", "Hacker"),
+        (0.375, "master", "Master"),
+        (0.25, "expert", "Expert"),
+        (0.10, "coder", "Coder"),
+        (0.05, "novice", "Novice"),
+        (0.02, "beginner", "Beginner"),
+        (0.0, "newbie", "Newbie"),
+    ]
+    for min_ratio, typ, title in tiers:
+        if ratio >= min_ratio:
+            return typ, title
+    return "newbie", "Newbie"
+
+
 def main():
+    global ok
     conn = pymysql.connect(**DB)
     conn.autocommit(True)
     cur = conn.cursor()
     sessions_files = []
     tmp = {"contest": None, "shadow": None, "sols": [], "ratings": {}, "ai": None}
     try:
-        cur.execute("SELECT COALESCE(MAX(id),0) m FROM solution")
-        tmp["ai"] = cur.fetchone()["m"]
+        cur.execute("SELECT COUNT(*) n, COALESCE(MAX(id),0) m FROM solution")
+        sol0 = cur.fetchone()
+        tmp["base_count"] = int(sol0["n"])
+        tmp["base_max"] = int(sol0["m"])
+        tmp["ai"] = tmp["base_max"]
+        tmp["solution_ai"] = auto_increment(cur, "solution")
+        tmp["contest_ai"] = auto_increment(cur, "contest")
         cur.execute("SELECT id, auth_key, rating FROM user WHERE id IN (1,2,3,4)")
         users = {r["id"]: r for r in cur.fetchall()}
         tmp["ratings"] = {i: users[i]["rating"] for i in (1, 2, 3, 4)}
-        tmp["base_max"] = tmp["ai"]
         cur.execute("SELECT id, submit, accepted, solved FROM problem WHERE id IN (1234, 1273)")
         tmp["problem_counters"] = {r["id"]: r for r in cur.fetchall()}
 
@@ -105,10 +140,13 @@ def main():
         # ============ 3. TRẠNG THÁI JUDGE ============
         cur.execute("SELECT COUNT(*) n FROM solution WHERE result<2")
         waiting = cur.fetchone()["n"]
-        r = guest.get(BASE + "/site/judge-status", timeout=30)
         need = "Hàng đợi chấm trống" if waiting == 0 else "đang chờ chấm"
+        r = guest.get(BASE + "/site/judge-status", timeout=30, allow_redirects=False)
+        check(r.status_code in (302, 303) and "/site/login" in r.headers.get("Location", ""),
+              f"khách xem /site/judge-status bị chuyển hướng đăng nhập ({r.status_code})")
+        r = stu2.get(BASE + "/site/judge-status", timeout=30)
         check(r.status_code == 200 and need in r.text,
-              f"trang /site/judge-status 200 + thông báo đúng (waiting={waiting})")
+              f"học sinh xem /site/judge-status 200 + thông báo đúng (waiting={waiting})")
         r = guest.get(BASE + "/", timeout=30)
         check("Trạng thái hệ thống chấm bài" in r.text, "footer có link trạng thái judge")
 
@@ -191,8 +229,12 @@ def main():
             cur.execute("SELECT COUNT(*) n FROM contest WHERE virtual_of=18 AND created_by=3")
             check(cur.fetchone()["n"] == 1, "bấm 2 lần chỉ tạo 1 shadow")
             # danh sách công khai KHÔNG hiện shadow
-            check("[Ảo]" not in guest.get(BASE + "/contest/index", timeout=30).text,
-                  "khách: /contest/index không hiện contest ảo")
+            r_guest_contests = guest.get(BASE + "/contest/index", timeout=30, allow_redirects=False)
+            check(r_guest_contests.status_code in (302, 303)
+                  and "/site/login" in r_guest_contests.headers.get("Location", ""),
+                  "khách: /contest/index bị chặn -> chuyển hướng đăng nhập")
+            check("[Ảo]" not in stu2.get(BASE + "/contest/index", timeout=30).text,
+                  "user2: /contest/index không hiện contest ảo của user3")
             check("[Ảo]" not in guest.get(BASE + "/", timeout=30).text,
                   "khách: trang chủ không hiện contest ảo")
             check("[Ảo]" not in adm.get(BASE + "/admin/problem/update?id=1238", timeout=30).text,
@@ -253,25 +295,113 @@ def main():
             r = stu2.get(BASE + "/contest/standing?id=18", timeout=30)
             check(r.status_code == 200, "BXH contest thật 18 vẫn xem bình thường sau khi có virtual")
 
-        # ============ 6b. DANH HIỆU THEO BÀI GIẢI / CONTEST ============
-        cur.execute("""SELECT COUNT(DISTINCT s.contest_id) n FROM solution s
-                       JOIN contest c ON c.id=s.contest_id AND c.virtual_of=0
-                       WHERE s.created_by=2 AND s.hidden=0 AND s.result=4""")
-        c2 = cur.fetchone()["n"]
+        # ============ 6b. DANH HIỆU CODEFUN + MÀU TÊN + LỊCH NỘP BÀI ============
+        cur.execute("SELECT COUNT(*) n FROM problem WHERE status=1")
+        total_problems = cur.fetchone()["n"]
         cur.execute("""SELECT COUNT(DISTINCT problem_id) n FROM solution
                        WHERE created_by=2 AND hidden=0 AND result=4""")
         s2 = cur.fetchone()["n"]
+        cur.execute("""SELECT COUNT(DISTINCT s.contest_id) n FROM solution s
+                       JOIN contest c ON c.id=s.contest_id AND c.virtual_of=0
+                       WHERE s.created_by=2 AND s.hidden=0 AND s.contest_id IS NOT NULL""")
+        c2 = cur.fetchone()["n"]
+        ratio2 = (s2 / total_problems) if total_problems else 0.0
+        typ2, title2 = rank_by_ratio(ratio2)
+        pct2 = php_percent(ratio2)
+        print(f"    (baseline user2: {s2}/{total_problems} = {pct2}% -> {title2})")
+
         r = stu2.get(BASE + "/rating/index", timeout=30)
-        check(r.status_code == 200 and "Danh hiệu" in r.text and "Theo số bài" in r.text
-              and "Bạc" in r.text,
-              "trang /rating có cột Danh hiệu + giải thích + user2 đạt Bạc (22 bài)")
+        check(r.status_code == 200 and "Hệ thống xếp hạng kiểu CodeFun" in r.text
+              and "Danh hiệu" in r.text and "Tỉ lệ" in r.text,
+              "trang /rating có giải thích CodeFun + cột Danh hiệu/Tỉ lệ")
+        check(f'class="user-{typ2} rated-user"' in r.text
+              and f'rank-badge user-{typ2}' in r.text
+              and f"<td>{s2}/{total_problems}</td>" in r.text
+              and f"<td>{pct2}%</td>" in r.text,
+              f"/rating hiện user2 là {title2} đúng màu + {s2}/{total_problems} ({pct2}%)")
+        check(all(old not in r.text for old in ("Tân binh", "Huyền thoại", "Kim cương", "Bạch kim")),
+              "/rating không còn các bậc danh hiệu cũ")
+        check('class="user-admin rated-user"' in r.text, "/rating tô màu admin (user-admin)")
+
         r = stu2.get(BASE + "/rating/problem", timeout=30)
-        check(r.status_code == 200 and "Danh hiệu" in r.text and "Bạc" in r.text,
-              "trang BXH số bài có cột Danh hiệu")
+        check(r.status_code == 200 and "Danh hiệu" in r.text
+              and "Hệ thống xếp hạng kiểu CodeFun" in r.text
+              and f'class="user-{typ2} rated-user"' in r.text,
+              "trang BXH số bài có cột Danh hiệu + tên màu CodeFun")
+        check(all(old not in r.text for old in ("Tân binh", "Huyền thoại", "Kim cương", "Bạch kim")),
+              "/rating/problem không còn các bậc danh hiệu cũ")
+
         r = stu2.get(BASE + "/user/view?id=2", timeout=30)
-        check(r.status_code == 200 and "Đã giải" in r.text and f"<b>{s2}</b> bài" in r.text
-              and f"<b>{c2}</b> contest" in r.text and "Bạc" in r.text,
-              f"trang user2 hiện danh hiệu + {s2} bài + {c2} contest")
+        check(r.status_code == 200 and f'class="user-{typ2} rated-user"' in r.text
+              and f'rank-badge user-{typ2}' in r.text
+              and f"<b>{s2}</b>/<b>{total_problems}</b>" in r.text
+              and f"({pct2}%)" in r.text
+              and f"<b>{c2}</b> contest" in r.text,
+              f"trang user2 hiện danh hiệu {title2} + {s2}/{total_problems} ({pct2}%) + {c2} contest")
+        check(all(old not in r.text for old in ("Tân binh", "Huyền thoại", "Kim cương", "Bạch kim")),
+              "/user/view không còn các bậc danh hiệu cũ")
+
+        r = stu2.get(BASE + "/user/view?id=1", timeout=30)
+        check(r.status_code == 200 and 'class="user-admin rated-user"' in r.text
+              and 'rank-badge user-admin' in r.text,
+              "trang admin user1 hiện màu admin (maroon) + badge Admin")
+        r = stu2.get(BASE + "/contest/standing?id=15", timeout=30)
+        check(r.status_code == 200 and f'class="user-{typ2} rated-user"' in r.text,
+              "BXH contest IOI 15 tô màu tên theo danh hiệu CodeFun")
+
+        # Lịch nộp bài kiểu GitHub
+        cur.execute("SELECT CURDATE() AS d")
+        today = cur.fetchone()["d"]
+        if isinstance(today, str):
+            today = datetime.date.fromisoformat(today)
+        week_start = today - datetime.timedelta(days=(today.weekday() + 1) % 7)
+        cal_start = week_start - datetime.timedelta(weeks=52)
+        cur.execute("""SELECT DATE(created_at) d, COUNT(*) c FROM solution
+                       WHERE created_by=2 AND hidden=0
+                         AND created_at >= %s AND created_at < %s
+                       GROUP BY DATE(created_at)""",
+                    (cal_start.isoformat() + " 00:00:00",
+                     (today + datetime.timedelta(days=1)).isoformat() + " 00:00:00"))
+        cal_rows = cur.fetchall()
+        cal_total = sum(int(x["c"]) for x in cal_rows)
+        r = stu2.get(BASE + "/user/view?id=2", timeout=30)
+        check(r.status_code == 200, "GET /user/view?id=2 cho kiểm tra lịch -> 200")
+        check("submission-calendar" in r.text and "calendar-grid" in r.text
+              and "calendar-month" in r.text,
+              "trang user2 có lịch nộp bài kiểu GitHub (lưới + nhãn tháng)")
+        check(f"Tổng cộng <b>{cal_total}</b> bài nộp trong 12 tháng qua" in r.text,
+              f"lịch hiện tổng cộng {cal_total} bài nộp")
+        expected_days = (today - cal_start).days + 1
+        check(len(re.findall(r'data-date="', r.text)) == expected_days,
+              f"lịch có đủ {expected_days} ô ngày từ {cal_start} đến {today}")
+        check("width: 739px" in r.text, "lưới lịch đúng 53 tuần")
+        all_cells_ok = True
+        for row in cal_rows:
+            d = row["d"]
+            if not isinstance(d, str):
+                d = d.isoformat()
+            c = int(row["c"])
+            if c <= 0:
+                lvl = 0
+            elif c <= 2:
+                lvl = 1
+            elif c <= 5:
+                lvl = 2
+            elif c <= 9:
+                lvl = 3
+            else:
+                lvl = 4
+            pat = (rf'class="calendar-cell level-{lvl}"\s+data-date="{re.escape(d)}"\s+'
+                   rf'data-count="{c}"\s+title="{c} bài nộp ngày ')
+            if not re.search(pat, r.text):
+                all_cells_ok = False
+                print("    missing calendar cell:", d, c, lvl)
+        check(all_cells_ok and bool(cal_rows),
+              f"từng ô ngày khớp số bài nộp thật ({len(cal_rows)} ngày có bài nộp)")
+        check(re.search(r'class="calendar-cell level-0"\s+data-date="[^"]+"\s+data-count="0"\s+'
+                        r'title="0 bài nộp ngày ', r.text) is not None,
+              "ngày không nộp bài có ô level-0 + tooltip 0 bài nộp")
+        check("Ít" in r.text and "Nhiều" in r.text, "lịch có chú giải Ít → Nhiều")
 
         # ============ 7. SO SÁNH BÀI NỘP (ADMIN) ============
         r = adm.get(BASE + "/admin/solution/compare?a=251&b=253", timeout=30)
@@ -284,13 +414,50 @@ def main():
         check(r.status_code == 200 and "Nhập mã hai bài nộp" in r.text,
               "trang so sánh không tham số: hiện form hướng dẫn")
 
+        # ============ 8. CHẶN KHÁCH ============
+        for path in ("/", "/site/login", "/site/request-password-reset",
+                     "/site/resend-verification-email"):
+            r = guest.get(BASE + path, timeout=30, allow_redirects=False)
+            check(r.status_code == 200, f"khách xem được {path} -> {r.status_code}")
+
+        gated = [
+            "/problem/index", "/p/1238", "/contest/index", "/contest/view?id=15",
+            "/contest/standing?id=15", "/contest/standing2?id=15",
+            "/solution/index", "/solution/result?id=1",
+            "/rating/index", "/rating/problem", "/user/view?id=2", "/user/setting",
+            "/discuss/update", "/discuss/view?id=1", "/wiki/index",
+            "/homework/update", "/group/index", "/site/judge-status", "/site/about",
+            "/site/contact", "/site/news?id=1", "/site/print", "/site/construction",
+            "/admin", "/polygon", "/polygon/default/index", "/polygon/problem/index",
+        ]
+        for path in gated:
+            r = guest.get(BASE + path, timeout=30, allow_redirects=False)
+            loc = r.headers.get("Location", "")
+            check(r.status_code in (302, 303) and "/site/login" in loc,
+                  f"khách bị chặn {path} -> {r.status_code} {loc or '-'}")
+        r = guest.get(BASE + "/page-khong-ton-tai-xyz", timeout=30, allow_redirects=False)
+        check(r.status_code == 404, f"khách vào trang không tồn tại -> 404 (thực tế {r.status_code})")
+        r = guest.get(BASE + "/robots.txt", timeout=30)
+        check(r.status_code == 200 and "Disallow: /admin" in r.text,
+              "robots.txt tĩnh vẫn truy cập được bởi khách")
+        r = guest.post(BASE + "/discuss/view?id=1",
+                       data={"Discuss[content]": "zz guest probe"}, timeout=30,
+                       allow_redirects=False)
+        check(r.status_code in (302, 303)
+              and "/site/login" in r.headers.get("Location", ""),
+              "khách POST thảo luận bị chặn bằng redirect login")
+
         # ============ dọn dẹp ============
-        cleanup(cur, tmp, conn)
+        if not cleanup(cur, tmp, conn):
+            ok = False
     finally:
-        try:
-            cleanup(cur, tmp, conn)
-        except Exception as e:
-            print("  LỖI cleanup:", e)
+        if not tmp.get("cleaned"):
+            try:
+                if not cleanup(cur, tmp, conn):
+                    ok = False
+            except Exception as e:
+                print("  LỖI cleanup:", e)
+                ok = False
         conn.close()
         for pth in sessions_files:
             try:
@@ -326,12 +493,24 @@ def cleanup(cur, tmp, conn):
     for pid, c in (tmp.get("problem_counters") or {}).items():
         cur.execute("UPDATE problem SET submit=%s, accepted=%s, solved=%s WHERE id=%s",
                     (c["submit"], c["accepted"], c["solved"], int(pid)))
-    cur.execute("SELECT COALESCE(MAX(id),0) mx FROM solution")
-    cur.execute("ALTER TABLE solution AUTO_INCREMENT = %s", (int(cur.fetchone()["mx"]) + 1,))
+    if tmp.get("solution_ai"):
+        cur.execute("ALTER TABLE solution AUTO_INCREMENT = %s", (int(tmp["solution_ai"]),))
+    else:
+        cur.execute("SELECT COALESCE(MAX(id),0) mx FROM solution")
+        cur.execute("ALTER TABLE solution AUTO_INCREMENT = %s", (int(cur.fetchone()["mx"]) + 1,))
+    if tmp.get("contest_ai"):
+        cur.execute("ALTER TABLE contest AUTO_INCREMENT = %s", (int(tmp["contest_ai"]),))
     cur.execute("SELECT COUNT(*) n, COALESCE(MAX(id),0) mx FROM solution")
     row = cur.fetchone()
-    if row["n"] == 112 and row["mx"] == 275:
+    clean_ok = (int(row["n"]) == int(tmp.get("base_count", -1))
+                and int(row["mx"]) == int(tmp.get("base_max", -1)))
+    if clean_ok:
         print(f"  cleanup OK: solution về {row['n']}/{row['mx']}")
+        tmp["cleaned"] = True
+    else:
+        print(f"  FAIL cleanup: solution {row['n']}/{row['mx']} khác baseline "
+              f"{tmp.get('base_count')}/{tmp.get('base_max')}")
+    return clean_ok
 
 
 if __name__ == "__main__":

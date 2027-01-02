@@ -89,6 +89,9 @@ def main():
     baseline = cur.fetchone()
     cur.execute("SELECT COALESCE(MAX(id),0) AS m FROM solution")
     max_before = cur.fetchone()["m"]
+    cur.execute("SHOW TABLE STATUS LIKE 'solution'")
+    ai_row = cur.fetchone()
+    solution_ai = int(ai_row["Auto_increment"]) if ai_row and ai_row.get("Auto_increment") else max_before + 1
     cur.execute("SELECT COUNT(*) AS n FROM solution_info si LEFT JOIN solution s ON s.id=si.solution_id WHERE s.id IS NULL")
     orphans_before = cur.fetchone()["n"]
     print("baseline problem", baseline, "max solution", max_before, "orphans", orphans_before)
@@ -114,7 +117,7 @@ def main():
         # insert one temporary submission in contest 14, already WA -> judge won't pick it up
         cur.execute(
             "INSERT INTO solution (problem_id,time,memory,created_at,source,result,language,contest_id,status,hidden,code_length,score,pass_info,created_by) "
-            "VALUES (%s,10,100,NOW(),%s,6,3,%s,1,0,%s,0,'1/15',1)",
+            "VALUES (%s,10,100,NOW(),%s,6,3,%s,1,0,%s,0,'1/15',2)",
             (TEST_PID, SOURCE, TEST_CONTEST, len(SOURCE)))
         test_id = cur.lastrowid
         print("inserted temporary test solution", test_id)
@@ -142,16 +145,19 @@ def main():
         check(f"/solution/detail?id={test_id}" in r.text and "/admin/solution/hide" in r.text, "admin-module contest status shows test submission actions")
 
         # --- public pages before hide ---
-        r = guest.get(BASE + f"/solution/detail?id={test_id}", timeout=30)
-        check(r.status_code == 200, "guest solution detail before hide -> 200")
-        check("/admin/solution/delete" not in r.text, "guest detail page has no admin action links")
+        r = guest.get(BASE + f"/solution/detail?id={test_id}", timeout=30, allow_redirects=False)
+        check(r.status_code in (302, 303) and "/site/login" in r.headers.get("Location", ""),
+              "guest solution detail bi chuyen huong dang nhap")
+        r = player.get(BASE + f"/solution/detail?id={test_id}", timeout=30)
+        check(r.status_code == 200, "player solution detail before hide -> 200")
+        check("/admin/solution/delete" not in r.text, "player detail page has no admin action links")
         r = player.get(BASE + f"/contest/status?id={TEST_CONTEST}", timeout=30)
         check(r.status_code == 200, "contest participant contest status -> 200")
         check(f"/solution/detail?id={test_id}" in r.text, "contest participant contest status shows visible test submission")
-        r = guest.get(BASE + "/solution/index", timeout=30)
-        check(r.status_code == 200 and f"/solution/detail?id={test_id}" in r.text, "guest global status shows visible test submission")
-        r = guest.get(BASE + f"/solution/verdict?id={test_id}", timeout=30)
-        check(r.status_code == 200, "guest verdict endpoint before hide -> 200")
+        r = player.get(BASE + "/solution/index", timeout=30)
+        check(r.status_code == 200 and f"/solution/detail?id={test_id}" in r.text, "player global status shows visible test submission")
+        r = player.get(BASE + f"/solution/verdict?id={test_id}", timeout=30)
+        check(r.status_code == 200, "player verdict endpoint before hide -> 200")
 
         # --- authorization / CSRF / verb tests ---
         r = guest.post(BASE + f"/admin/solution/hide?id={test_id}&hidden=1", timeout=30, allow_redirects=False)
@@ -181,18 +187,21 @@ def main():
         cur.execute("SELECT hidden FROM solution WHERE id=%s", (test_id,))
         check(cur.fetchone()["hidden"] == 1, "DB hidden=1 after hide")
 
-        r = guest.get(BASE + f"/solution/detail?id={test_id}", timeout=30)
-        check(r.status_code == 404, f"guest detail of hidden -> 404 (got {r.status_code})")
-        r = guest.get(BASE + f"/solution/verdict?id={test_id}", timeout=30)
-        check(r.status_code == 404, f"guest verdict of hidden -> 404 (got {r.status_code})")
-        r = guest.get(BASE + f"/solution/source?id={test_id}", timeout=30)
-        check(r.status_code == 404, f"guest source of hidden -> 404 (got {r.status_code})")
-        r = guest.get(BASE + f"/solution/result?id={test_id}", timeout=30)
-        check(r.status_code == 404, f"guest result of hidden -> 404 (got {r.status_code})")
+        r = guest.get(BASE + f"/solution/detail?id={test_id}", timeout=30, allow_redirects=False)
+        check(r.status_code in (302, 303) and "/site/login" in r.headers.get("Location", ""),
+              "guest detail of hidden -> redirect login")
+        r = player.get(BASE + f"/solution/detail?id={test_id}", timeout=30)
+        check(r.status_code == 404, f"player detail of hidden -> 404 (got {r.status_code})")
+        r = player.get(BASE + f"/solution/verdict?id={test_id}", timeout=30)
+        check(r.status_code == 404, f"player verdict of hidden -> 404 (got {r.status_code})")
+        r = player.get(BASE + f"/solution/source?id={test_id}", timeout=30)
+        check(r.status_code == 404, f"player source of hidden -> 404 (got {r.status_code})")
+        r = player.get(BASE + f"/solution/result?id={test_id}", timeout=30)
+        check(r.status_code == 404, f"player result of hidden -> 404 (got {r.status_code})")
         r = player.get(BASE + f"/contest/status?id={TEST_CONTEST}", timeout=30)
         check(f"/solution/detail?id={test_id}" not in r.text, "contest participant contest status excludes hidden submission")
-        r = guest.get(BASE + "/solution/index", timeout=30)
-        check(f"/solution/detail?id={test_id}" not in r.text, "guest global status excludes hidden submission")
+        r = player.get(BASE + "/solution/index", timeout=30)
+        check(f"/solution/detail?id={test_id}" not in r.text, "player global status excludes hidden submission")
 
         r = admin.get(BASE + f"/contest/status?id={TEST_CONTEST}", timeout=30)
         check(r.status_code == 200 and f"/solution/detail?id={test_id}" in r.text and "Đang ẩn" in r.text, "admin still sees hidden submission with label in contest status")
@@ -210,8 +219,8 @@ def main():
         check(cur.fetchone()["hidden"] == 0, "DB hidden=0 after unhide")
         r = player.get(BASE + f"/contest/status?id={TEST_CONTEST}", timeout=30)
         check(f"/solution/detail?id={test_id}" in r.text, "contest participant contest status shows submission after unhide")
-        r = guest.get(BASE + "/solution/index", timeout=30)
-        check(f"/solution/detail?id={test_id}" in r.text, "guest global status shows submission after unhide")
+        r = player.get(BASE + "/solution/index", timeout=30)
+        check(f"/solution/detail?id={test_id}" in r.text, "player global status shows submission after unhide")
 
         # hide again, then rejudge while hidden
         r = admin.post(
@@ -247,7 +256,8 @@ def main():
         check(info_count >= 1, "solution_info written after rejudge")
         cur.execute("SELECT accepted,submit FROM problem WHERE id=%s", (TEST_PID,))
         cnt = cur.fetchone()
-        check(cnt["accepted"] == 1 and cnt["submit"] == 1, f"problem counters updated after rejudge ({cnt})")
+        check(cnt["accepted"] == baseline["accepted"] + 1 and cnt["submit"] == baseline["submit"] + 1,
+              f"problem counters updated after rejudge ({cnt}, baseline {baseline})")
 
         # --- bulk rejudge via existing admin Rejudge page (run_id) ---
         r = admin.get(BASE + "/admin/rejudge/index", timeout=30)
@@ -304,7 +314,7 @@ def main():
             cur.execute("DELETE FROM solution WHERE id=%s", (test_id,))
         cur.execute("UPDATE problem SET solved=%s, submit=%s, accepted=%s WHERE id=%s",
                     (baseline["solved"], baseline["submit"], baseline["accepted"], TEST_PID))
-        cur.execute("DELETE si FROM solution_info si LEFT JOIN solution s ON s.id=si.solution_id WHERE s.id IS NULL")
+        cur.execute("ALTER TABLE solution AUTO_INCREMENT = %s", (solution_ai,))
         for _, path in sessions.values():
             try:
                 os.unlink(path)

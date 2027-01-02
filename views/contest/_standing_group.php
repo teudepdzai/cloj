@@ -56,7 +56,7 @@ $submit_count = $rankResult['submit_count'];
                 ?>
             </th>
             <th>
-                <?= Html::a(Html::encode($rank['nickname']), ['/user/view', 'id' => $rank['user_id']]) ?>
+                <?= Html::a(\app\models\User::colorNameById($rank['user_id'], $rank['nickname']), ['/user/view', 'id' => $rank['user_id']]) ?>
             </th>
             <th class="score-solved">
                 <?= $rank['solved'] ?>

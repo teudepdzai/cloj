@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Smoke test toàn bộ các route chính của CLOJ với 3 vai trò: khách, học sinh, admin.
-Báo lỗi 5xx, trang trống, dấu vết exception trong response."""
+Báo lỗi 5xx, trang trống, dấu vết exception trong response.
+Khách chỉ được xem trang chủ + luồng đăng nhập/xác thực; mọi trang nội dung phải
+chuyển hướng về /site/login."""
 import os
 import pwd
 import re
@@ -47,15 +49,15 @@ def main():
     created = [path_s, path_a]
     results = []
 
-    def hit(role, path, expect=(200,), note=""):
+    def hit(role, path, expect=(200,), note="", allow_redirects=True):
         s = sessions[role]
-        t0 = time.time()
+        t0 = time.monotonic()
         try:
-            r = s.get(BASE + path, timeout=30, allow_redirects=True)
+            r = s.get(BASE + path, timeout=30, allow_redirects=allow_redirects)
         except Exception as e:
             results.append((role, path, "EXC", str(e)[:80], note))
             return
-        dt = time.time() - t0
+        dt = time.monotonic() - t0
         status = r.status_code
         body = r.text
         flag = "OK " if status in expect else "BAD"
@@ -71,22 +73,28 @@ def main():
                 detail = m.group(0)[:60]
         elif len(body) < 20 and status == 200:
             flag = "WARN"; detail = "empty body"
+        if (role == "guest" and status in (302, 303)
+                and "/site/login" not in r.headers.get("Location", "")):
+            flag = "BAD"; detail = "Location thiếu /site/login"
         if dt > 10:
             flag = "SLOW" if flag == "OK " else flag
             detail += f" {dt:.1f}s"
         results.append((role, path, flag, f"{status} {detail}".strip(), note))
 
     # ---------- GUEST ----------
-    for p in ["/", "/site/about", "/site/contact", "/contest/index",
-              "/problem/index", "/p/1238", "/site/login", "/site/judge-status",
-              "/site/request-password-reset", "/solution/index",
-              "/page-khong-ton-tai-xyz"]:
-        expect = (404,) if "khong-ton-tai" in p else (200,)
-        hit("guest", p, expect)
-    hit("guest", "/contest/view?id=15", (200, 302, 403), "chưa đăng ký -> phải 403/redirect đẹp")
-    hit("guest", "/contest/standing?id=15", (200, 302, 403))
-    hit("guest", "/admin", (200, 302, 403), "admin cho khách -> redirect login")
-    hit("guest", "/user/setting", (200, 302, 403), "chưa login -> redirect login")
+    for p in ["/", "/site/login", "/site/request-password-reset",
+              "/site/resend-verification-email"]:
+        hit("guest", p, (200,), allow_redirects=False)
+    for p in ["/site/about", "/site/contact", "/site/judge-status",
+              "/site/print", "/site/construction", "/site/news?id=1",
+              "/contest/index", "/contest/view?id=15", "/contest/standing?id=15",
+              "/problem/index", "/p/1238", "/solution/index", "/solution/result?id=1",
+              "/rating/index", "/rating/problem", "/user/view?id=2",
+              "/discuss/update", "/discuss/view?id=1", "/wiki/index",
+              "/homework/update", "/group/index", "/user/setting",
+              "/admin", "/polygon", "/polygon/problem/index"]:
+        hit("guest", p, (302, 303), "khách -> chuyển hướng login", allow_redirects=False)
+    hit("guest", "/page-khong-ton-tai-xyz", (404,), "route lạ giữ 404", allow_redirects=False)
 
     # ---------- STUDENT (user2) ----------
     for cid in (15, 16, 17, 18):
@@ -115,10 +123,13 @@ def main():
     hit("student", "/user/view?id=3")
     hit("student", "/user/setting")
     hit("student", "/rating/index", (200, 302, 404))
+    hit("student", "/rating/problem", (200, 302, 404))
+    hit("student", "/site/judge-status")
     hit("student", "/wiki/index", (200, 302, 404))
     hit("student", "/discuss/index", (200, 302, 404))
     hit("student", "/homework/index", (200, 302, 404))
     hit("student", "/group/index", (200, 302, 404))
+    hit("student", "/polygon", (200, 302, 403))
     hit("student", "/admin", (200, 302, 403), "học sinh vào admin -> 403")
     hit("student", "/admin/problem/index", (200, 302, 403), "học sinh vào admin -> 403")
 
@@ -129,6 +140,8 @@ def main():
               "/admin/setting/index", "/admin/news/index",
               "/admin/rejudge/index", "/admin/update/index"]:
         hit("admin", p, (200, 302))
+    hit("admin", "/user/view?id=1")
+    hit("admin", "/rating/index")
 
     try:
         print(f"{'ROLE':8} {'PATH':46} {'FLAG':5} STATUS/DETAIL")
